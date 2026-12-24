@@ -27,9 +27,9 @@ function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 4000);
 }
 // Pistes que YouTube refuse sur cet appareil (les droits varient selon le pays) : on passe alors à la piste de secours.
-var refused = store.get('refusees', {});
+var refused = store.get('refus', {});
 function ytOf(s) { var c = s && checks[s.id]; return (c && c.yt) || (s && s.alt && refused[s.yt] && s.alt) || (s && s.yt) || ''; }
-function setRefused(v, yes) { if (yes) refused[v] = 1; else delete refused[v]; store.set('refusees', refused); }
+function setRefused(v, yes) { if (yes) refused[v] = 1; else delete refused[v]; store.set('refus', refused); }
 function phone() { return window.matchMedia('(max-width:719px),(max-height:500px) and (max-width:959px)').matches; }
 
 /* ---------- Liste et recherche ---------- */
@@ -222,15 +222,13 @@ function initPlayer() {
         onReady: function () { player.ready = true; var s = byId[player.id]; if (s) load(s, player.wanted); },
         onStateChange: function (e) {
           var P = window.YT.PlayerState;
-          if (trial) { if (e.data === P.PLAYING) trial.done(true); return; }
           if (e.data === P.PLAYING && refused[player.cued]) setRefused(player.cued, false);
-          if (e.data === P.PLAYING) { player.playing = true; player.wanted = true; }
+          if (e.data === P.PLAYING) { player.playing = true; player.wanted = true; soundOn(); }
           if (e.data === P.PAUSED || e.data === P.ENDED) { player.playing = false; player.wanted = false; }
           renderPlayer();
         },
         onError: function (e) {
           var asked = player.wanted, v = player.cued, s = byId[player.id];
-          if (trial) { trial.done(false); return; }
           if (v && (e.data === 100 || e.data === 101 || e.data === 150)) {
             setRefused(v, true);
             if (s && ytOf(s) !== v) { load(s, asked); renderPlayer(); return; }
@@ -246,55 +244,37 @@ function initPlayer() {
   document.head.appendChild(el);
 }
 
-// Essai de lecture, sans le son, de chaque piste sur cet appareil.
-var trial = null;
-function tryAll() {
-  if (trial) { trial.stop = true; trial.done(null); return; }
-  if (!navigator.onLine) { toast('Pas de connexion : l’essai demande internet.'); return; }
-  if (!player.ready) { initPlayer(); toast('Le lecteur se charge : réessayez dans quelques secondes.'); return; }
-  var ids = [], i = 0, silent = 0, timer;
-  SONGS.forEach(function (s) { [ytOf(s), s.yt, s.alt].forEach(function (v) { if (v && ids.indexOf(v) < 0) ids.push(v); }); });
-  var show = function () { var b = view.querySelector('[data-act=try]'); if (b) b.textContent = trial ? 'Arrêter (' + i + '/' + ids.length + ')' : 'Tester la lecture'; };
-  var next = function () {
-    if (trial.stop || i >= ids.length) {
-      var end = trial.stop ? 'Essai arrêté.' : 'Essai terminé.';
-      trial = null; player.api.stopVideo(); player.api.unMute(); player.cued = null; player.playing = false; player.wanted = false;
-      checkFilter = 'refusees';
-      if (location.hash === '#/verifier') renderCheck();
-      renderPlayer();
-      toast(end + ' Pistes refusées : ' + ids.filter(function (v) { return refused[v]; }).length + (silent ? ' ; sans réponse : ' + silent : '') + '.');
-      return;
-    }
-    var v = ids[i++], over = false; show();
-    trial.done = function (ok) {
-      if (over) return;
-      over = true; clearTimeout(timer);
-      if (ok === true) setRefused(v, false); else if (ok === false) setRefused(v, true); else if (!trial.stop) silent++;
-      setTimeout(next, 150);
-    };
-    timer = setTimeout(function () { trial.done(null); }, 8000);
-    player.api.loadVideoById(v);
-  };
-  trial = { stop: false, done: function () {} };
-  player.api.mute(); next();
+// Lecture demandée mais rien ne part (lecture bloquée par le téléphone, YouTube muet) : on montre la vidéo, un appui la lance.
+var watchTimer;
+function watch() {
+  clearTimeout(watchTimer);
+  watchTimer = setTimeout(function () {
+    if (!player.wanted || player.playing) return;
+    if (!player.ready) { toast('YouTube ne répond pas. Vérifiez la connexion, puis rechargez la page.'); return; }
+    if (player.api.getPlayerState() === 3) return;   // en cours de chargement
+    $('video').classList.add('on'); $('p-video').setAttribute('aria-pressed', 'true');
+    toast('La lecture n’a pas démarré : touchez la vidéo pour la lancer.');
+  }, 7000);
 }
+// YouTube garde le son coupé d'une visite à l'autre : on le rétablit à chaque lecture demandée.
+function soundOn() { if (player.api.isMuted && player.api.isMuted()) player.api.unMute(); if (player.api.getVolume && player.api.getVolume() === 0) player.api.setVolume(100); }
 
 function load(s, autoplay) {
-  if (trial) return;
   var v = ytOf(s);
   player.id = s.id; player.wanted = autoplay;
+  if (autoplay) watch();
   if (!player.ready || !v) { initPlayer(); return; }
   player.cued = v;
+  if (autoplay) soundOn();
   player.api[autoplay ? 'loadVideoById' : 'cueVideoById'](v);
 }
 
 function toggle() {
-  if (trial) { toast('Essai des pistes en cours : arrêtez-le d’abord.'); return; }
   var s = barSong();
   if (!s || !ytOf(s)) return;
   if (!navigator.onLine) { toast('Pas de connexion : l’audio demande internet. Les paroles restent disponibles.'); return; }
   if (player.id === s.id && player.ready && player.cued === ytOf(s)) {
-    if (player.playing) player.api.pauseVideo(); else { player.wanted = true; player.api.playVideo(); }
+    if (player.playing) player.api.pauseVideo(); else { player.wanted = true; watch(); soundOn(); player.api.playVideo(); }
   } else {
     load(s, true);
     if (!player.ready) toast('Chargement du lecteur…');
@@ -403,8 +383,8 @@ function checkItems() {
 function renderCheck() {
   var items = checkItems();
   var f = function (k, l) { return '<button type="button" class="chip" data-filter="' + k + '" aria-pressed="' + (checkFilter === k) + '">' + l + '</button>'; };
-  view.innerHTML = '<article class="page"><header class="shead"><a class="ibtn" href="#/reglages" aria-label="Retour aux réglages">' + icon('back') + '</a><div class="h"><h1>Vérifier les pistes</h1><p>« Tester la lecture » essaie toutes les pistes sans le son, en quelques minutes : gardez cette page ouverte. Vos réponses restent sur cet appareil jusqu’à ce que vous copiiez le rapport.</p></div></header>' +
-    '<div class="toolbar wrap">' + f('confirmer', 'À confirmer') + f('toutes', 'Toutes') + f('sans', 'Sans piste') + f('mauvaises', 'Signalées') + f('refusees', 'Refusées ici') + '<div class="tools"><button type="button" data-act="try">' + (trial ? 'Arrêter' : 'Tester la lecture') + '</button><button type="button" data-act="report">Copier le rapport</button></div></div>' +
+  view.innerHTML = '<article class="page"><header class="shead"><a class="ibtn" href="#/reglages" aria-label="Retour aux réglages">' + icon('back') + '</a><div class="h"><h1>Vérifier les pistes</h1><p>Les pistes que YouTube refuse sur cet appareil sont notées toutes seules quand vous les écoutez. Vos réponses restent sur cet appareil jusqu’à ce que vous copiiez le rapport.</p></div></header>' +
+    '<div class="toolbar wrap">' + f('confirmer', 'À confirmer') + f('toutes', 'Toutes') + f('sans', 'Sans piste') + f('mauvaises', 'Signalées') + f('refusees', 'Refusées ici') + '<div class="tools"><button type="button" data-act="report">Copier le rapport</button></div></div>' +
     '<textarea id="report" readonly hidden aria-label="Rapport"></textarea>' +
     (items.length ? items.map(function (s) {
       var c = checks[s.id] || {};
@@ -481,9 +461,49 @@ function openSearch() {
   if (state.nav === 'chants' && location.hash !== '#/chants') location.hash = '#/chants';
 }
 
+/* ---------- Défilement : court = une page, rapide = plusieurs pages d'élan ---------- */
+
+var flow = { list: null, at: 0, left: 0, timer: null };
+function flowItems() {
+  if (state.paper) { var l = []; for (var n = 1; n <= PAGES; n++) l.push(n); return { list: l, at: state.paper - 1 }; }
+  var pool = state.nav === 'favoris' && favs.has(state.song.id) ? SONGS.filter(function (x) { return favs.has(x.id); }) : SONGS;
+  return { list: pool, at: pool.indexOf(state.song) };
+}
+function flowShow() {
+  var x = flow.list[flow.at], paper = typeof x === 'number', s = paper ? songOnPage(x) : x;
+  $('flow').innerHTML = '<b>' + (paper ? printed(x) : 'Page ' + x.page) + '</b><span>' + (s ? esc(s.title) : '') + '</span>';
+  $('flow').hidden = false;
+}
+function flowEnd() {
+  clearTimeout(flow.timer);
+  if (!flow.list) return;
+  var x = flow.list[flow.at]; flow.list = null; flow.left = 0; $('flow').hidden = true;
+  if (typeof x === 'number') { if (x !== state.paper) go('#/carnet/' + x, true); }
+  else if (x !== state.song) go('#/chant/' + x.id, true);
+}
+// L'élan : les titres défilent de moins en moins vite ; toucher l'écran arrête sur le titre affiché.
+function flowRun(steps) {
+  if (!flow.list) { var f = flowItems(); flow.list = f.list; flow.at = f.at; }
+  flow.left = steps;
+  clearTimeout(flow.timer);
+  (function tick() {
+    var to = flow.at + Math.sign(flow.left);
+    if (!flow.left || !flow.list[to]) { flow.timer = setTimeout(flowEnd, 260); return; }
+    flow.at = to; flow.left -= Math.sign(flow.left); flowShow();
+    flow.timer = setTimeout(tick, Math.min(170, 25 + 420 / (Math.abs(flow.left) + 1)));
+  })();
+}
+// Touche maintenue ou appuyée très vite : on avance d'un cran, la page s'ouvre quand on s'arrête.
+function flowStep(d) {
+  if (!flow.list) { var f = flowItems(); flow.list = f.list; flow.at = f.at; }
+  flow.at = Math.max(0, Math.min(flow.list.length - 1, flow.at + d)); flowShow();
+  clearTimeout(flow.timer); flow.timer = setTimeout(flowEnd, 300);
+}
+
 /* ---------- Navigation ---------- */
 
 function render() {
+  clearTimeout(flow.timer); flow.list = null; $('flow').hidden = true;
   var parts = location.hash.replace(/^#\/?/, '').split('/'), page = parts[0] || 'accueil';
   if (['accueil', 'chants', 'favoris', 'chant', 'carnet', 'reglages', 'verifier'].indexOf(page) < 0) page = 'chants';
   var prev = state.song;
@@ -564,7 +584,6 @@ document.addEventListener('click', function (e) {
     case 'good': case 'bad':
       checks[id] = Object.assign({}, checks[id], { ok: d.act === 'good' }); store.set('pistes', checks); renderCheck(); break;
     case 'report': report(); break;
-    case 'try': tryAll(); break;
   }
 });
 
@@ -594,6 +613,7 @@ q.addEventListener('keydown', function (e) {
 document.addEventListener('keydown', function (e) {
   if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if (e.key === '/') { e.preventDefault(); q.focus(); }
+  else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && (state.paper || state.song) && (e.repeat || flow.list)) flowStep(e.key === 'ArrowLeft' ? -1 : 1);
   else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && state.paper) {
     var to = state.paper + (e.key === 'ArrowLeft' ? -1 : 1);
     if (to >= 1 && to <= PAGES) go('#/carnet/' + to, true);
@@ -604,18 +624,38 @@ document.addEventListener('keydown', function (e) {
   }
 });
 
-// Glisser à gauche ou à droite pour changer de chant (hors partition, qui défile).
+// Glisser à gauche ou à droite change de page (hors partition, qui défile).
+// Geste court ou lent : une page. Geste vif : plusieurs pages, selon la vitesse ; répéter le geste relance l'élan.
 var touch = null;
-view.addEventListener('touchstart', function (e) { touch = e.touches.length === 1 && !e.target.closest('.score,.sheet.zoomed,input,textarea') ? e.touches[0] : null; }, { passive: true });
-view.addEventListener('touchend', function (e) {
-  if (!touch || !(state.song || state.paper)) return;
-  var dx = e.changedTouches[0].clientX - touch.clientX, dy = e.changedTouches[0].clientY - touch.clientY;
-  if (Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy) * 2) {
-    if (state.paper) { var to = state.paper + (dx > 0 ? -1 : 1); if (to >= 1 && to <= PAGES) go('#/carnet/' + to, true); }
-    else { var n = neighbours(state.song)[dx > 0 ? 0 : 1]; if (n) go('#/chant/' + n.id, true); }
-  }
+view.addEventListener('touchstart', function (e) {
   touch = null;
+  if (e.touches.length !== 1 || !(state.song || state.paper) || e.target.closest('.score,.sheet.zoomed,input,textarea,select')) return;
+  var t = e.touches[0];
+  touch = { x: t.clientX, y: t.clientY, left: flow.left, flowing: !!flow.list, pts: [[e.timeStamp, t.clientX]] };
+  if (flow.list) { clearTimeout(flow.timer); flow.left = 0; }   // le doigt posé arrête l'élan
 }, { passive: true });
+view.addEventListener('touchmove', function (e) {
+  if (!touch) return;
+  if (e.touches.length > 1) { if (touch.flowing) flowEnd(); touch = null; return; }
+  touch.pts.push([e.timeStamp, e.touches[0].clientX]);
+  if (touch.pts.length > 12) touch.pts.shift();
+}, { passive: true });
+view.addEventListener('touchcancel', function () { if (touch && touch.flowing) flowEnd(); touch = null; }, { passive: true });
+view.addEventListener('touchend', function (e) {
+  if (!touch) return;
+  var t = touch, end = e.changedTouches[0], dx = end.clientX - t.x, dy = end.clientY - t.y;
+  touch = null;
+  // vitesse sur le dernier dixième de seconde, en pixels par milliseconde
+  var from = t.pts.filter(function (p) { return e.timeStamp - p[0] <= 100; })[0] || [e.timeStamp, end.clientX];
+  var speed = Math.abs(end.clientX - from[1]) / Math.max(16, e.timeStamp - from[0]);
+  var side = Math.abs(dx) > Math.abs(dy) * 2 && (Math.abs(dx) > 80 || (Math.abs(dx) > 40 && speed > 0.4));
+  if (!side) { if (t.flowing) { if (e.cancelable) e.preventDefault(); flowEnd(); } return; }
+  var dir = dx > 0 ? -1 : 1, fast = speed > 1.6 || (t.flowing && speed > 0.6);
+  if (!fast) { if (t.flowing) flowRun(dir); else { var f = flowItems(), x = f.list[f.at + dir]; if (x) go(state.paper ? '#/carnet/' + x : '#/chant/' + x.id, true); } return; }
+  var steps = Math.min(25, Math.max(3, Math.round((speed - 1) * 6)));
+  if (t.flowing && Math.sign(t.left) === dir) steps = Math.min(60, steps + Math.abs(t.left) + 5);
+  flowRun(dir * steps);
+});
 
 var resizeTimer, wasPhone = phone(), lastWidth = window.innerWidth;
 window.addEventListener('resize', function () {

@@ -35,4 +35,6 @@ node tools/tests/e2e.js          # essai de bout en bout (Playwright)
 
 La version Google Apps Script (`gas/`) garde son ancienne interface ; la construction ci-dessus ne fait que lire ses fichiers de paroles (`gas/Data*.html`).
 
-Pistes de secours : `data/audio-secours.json`, jouées seulement si YouTube refuse la piste principale dans le pays de l'utilisateur. « Réglages > Vérifier les pistes > Tester la lecture » essaie toutes les pistes sur l'appareil.
+Pistes de secours : `data/audio-secours.json`, jouées seulement si YouTube refuse la piste principale dans le pays de l'utilisateur. Les refus rencontrés à l'écoute sont notés dans « Réglages > Vérifier les pistes > Refusées ici ». Ne pas charger toutes les pistes à la suite : YouTube peut alors bloquer l'appareil.
+
+Défilement : un geste court ou lent tourne une page, un geste vif en passe plusieurs (`flow` dans `assets/app.js`).
