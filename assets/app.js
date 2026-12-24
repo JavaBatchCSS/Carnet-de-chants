@@ -214,12 +214,29 @@ var apiLoading = false;
 function initPlayer() {
   if (player.api || apiLoading) return;
   apiLoading = true;
-  window.onYouTubeIframeAPIReady = function () {
+  if (window.YT && window.YT.Player) { makePlayer(); return; }
+  window.onYouTubeIframeAPIReady = makePlayer;
+  var el = document.createElement('script');
+  el.src = 'https://www.youtube.com/iframe_api';
+  el.onerror = function () { apiLoading = false; el.remove(); if (player.wanted) toast('Pas de connexion : l’audio demande internet. Les paroles restent disponibles.'); };
+  document.head.appendChild(el);
+}
+
+// Si le lecteur ne répond pas (réseau faible), on le recrée, au plus trois fois, en patientant plus longtemps.
+var makes = 0;
+function makePlayer() {
+    var n = ++makes, box = $('video');
+    box.innerHTML = '<div id="yt"></div>';
+    setTimeout(function () {
+      if (player.ready || n !== makes) return;
+      if (n < 4 && navigator.onLine) makePlayer();
+      else { player.api = null; apiLoading = false; makes = 0; if (player.wanted) { player.wanted = false; toast('YouTube ne répond pas. Vérifiez la connexion, puis réessayez.'); } renderPlayer(); }
+    }, 5000 + 3000 * n);
     player.api = new window.YT.Player('yt', {
       host: 'https://www.youtube-nocookie.com',
       playerVars: { playsinline: 1, rel: 0, origin: location.origin },
       events: {
-        onReady: function () { player.ready = true; var s = byId[player.id]; if (s) load(s, player.wanted); },
+        onReady: function () { if (n !== makes) return; player.ready = true; var s = byId[player.id]; if (s) load(s, player.wanted); },
         onStateChange: function (e) {
           var P = window.YT.PlayerState;
           if (e.data === P.PLAYING && refused[player.cued]) setRefused(player.cued, false);
@@ -237,11 +254,6 @@ function initPlayer() {
         }
       }
     });
-  };
-  var el = document.createElement('script');
-  el.src = 'https://www.youtube.com/iframe_api';
-  el.onerror = function () { apiLoading = false; el.remove(); if (player.wanted) toast('Pas de connexion : l’audio demande internet. Les paroles restent disponibles.'); };
-  document.head.appendChild(el);
 }
 
 // Lecture demandée mais rien ne part (lecture bloquée par le téléphone, YouTube muet) : on montre la vidéo, un appui la lance.
@@ -250,7 +262,7 @@ function watch() {
   clearTimeout(watchTimer);
   watchTimer = setTimeout(function () {
     if (!player.wanted || player.playing) return;
-    if (!player.ready) { toast('YouTube ne répond pas. Vérifiez la connexion, puis rechargez la page.'); return; }
+    if (!player.ready) { toast('YouTube tarde à répondre, nouvel essai…'); watch(); return; }
     if (player.api.getPlayerState() === 3) return;   // en cours de chargement
     $('video').classList.add('on'); $('p-video').setAttribute('aria-pressed', 'true');
     toast('La lecture n’a pas démarré : touchez la vidéo pour la lancer.');
