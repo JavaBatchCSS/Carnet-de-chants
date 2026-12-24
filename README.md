@@ -13,6 +13,8 @@ node tools/build-app.js          # après toute modification de données
 python3 tools/verifier-pdf.py    # les paroles affichées correspondent-elles au PDF ?
 python3 -m http.server 8765      # essayer en local
 node tools/tests/e2e.js          # essai de bout en bout (Playwright)
+node tools/tests/lecteur.js      # lecteur : publicité, son coupé, piste refusée
+node tools/tests/defilement.js   # défilement court et rapide
 ```
 
 `data/carnet-data.js` et `sw.js` sont générés : ne pas les modifier à la main.

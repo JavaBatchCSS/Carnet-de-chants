@@ -256,17 +256,17 @@ function makePlayer() {
     });
 }
 
-// Lecture demandée mais rien ne part (lecture bloquée par le téléphone, YouTube muet) : on montre la vidéo, un appui la lance.
-var watchTimer;
-function watch() {
-  clearTimeout(watchTimer);
-  watchTimer = setTimeout(function () {
-    if (!player.wanted || player.playing) return;
-    if (!player.ready) { toast('YouTube tarde à répondre, nouvel essai…'); watch(); return; }
-    if (player.api.getPlayerState() === 3) return;   // en cours de chargement
-    $('video').classList.add('on'); $('p-video').setAttribute('aria-pressed', 'true');
-    toast('La lecture n’a pas démarré : touchez la vidéo pour la lancer.');
-  }, 7000);
+// Lecture demandée mais le chant ne part pas : publicité YouTube, ou lecture bloquée par le téléphone.
+// On montre alors la vidéo, pour pouvoir passer la publicité ou lancer la lecture ; elle se range quand le chant démarre.
+var waiting = 0, autoShown = false;
+function showVideo(on) { $('video').classList.toggle('on', on); $('p-video').setAttribute('aria-pressed', String(on)); }
+function watch() { waiting = 0; }
+function watchTick(real) {
+  if (real === 1) { waiting = 0; if (autoShown) { autoShown = false; showVideo(false); } return; }
+  if (!player.wanted || real === 3) { waiting = 0; return; }
+  if (++waiting !== 4) return;   // deux secondes
+  if (!$('video').classList.contains('on')) { autoShown = true; showVideo(true); }
+  toast('Publicité YouTube avant le chant : passez-la dans la vidéo. Si rien ne bouge, touchez la vidéo.');
 }
 // YouTube garde le son coupé d'une visite à l'autre : on le rétablit à chaque lecture demandée.
 function soundOn() { if (player.api.isMuted && player.api.isMuted()) player.api.unMute(); if (player.api.getVolume && player.api.getVolume() === 0) player.api.setVolume(100); }
@@ -325,6 +325,7 @@ setInterval(function () {
   // Un message de YouTube peut se perdre : l'état réel du lecteur fait foi.
   if (player.ready && player.api.getPlayerState) {
     var real = player.api.getPlayerState();
+    watchTick(real);
     if ((real === 1) !== player.playing && (real === 1 || real === 2 || real === 0)) {
       player.playing = real === 1; player.wanted = player.playing;
       if (player.playing) soundOn();
@@ -343,6 +344,7 @@ $('p-play').addEventListener('click', toggle);
 $('p-seek').addEventListener('input', function () { player.seeking = true; if (player.ready) $('p-cur').textContent = fmt(this.value / 1000 * player.api.getDuration()); });
 $('p-seek').addEventListener('change', function () { if (player.ready) player.api.seekTo(this.value / 1000 * player.api.getDuration(), true); player.seeking = false; });
 $('p-video').addEventListener('click', function () {
+  autoShown = false;
   var on = $('video').classList.toggle('on');
   this.setAttribute('aria-pressed', on);
   var s = barSong();
