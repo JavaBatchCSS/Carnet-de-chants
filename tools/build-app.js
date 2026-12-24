@@ -44,6 +44,7 @@ function sectionsOf(html) {
 }
 
 const problems = [];
+const spare = new Map(json('data/audio-secours.json').pistes.map((t) => [key(t.page, t.titre), t.youtubeId]));
 const ids = new Set();
 const songs = win.songs_index_data.map((e) => {
   const page = e.page;
@@ -58,6 +59,7 @@ const songs = win.songs_index_data.map((e) => {
   const yt = track && /^[\w-]{11}$/.test(track.youtubeId) ? track.youtubeId : '';
   const song = { id, page, title: e.title, section: e.sectionName || 'Textes', html, text: toText(html) };
   if (yt) song.yt = yt;
+  if (yt && spare.has(key(page, e.title))) song.alt = spare.get(key(page, e.title));
   if (yt && toConfirm.has(key(page, e.title))) song.check = true;
   const h = histories.get(key(page, e.title));
   if (h) song.history = { text: h.histoire, sources: h.sources || [] };
@@ -89,7 +91,7 @@ for (const [i, a] of json('data/annexes.json').chants.entries()) {
   if (last < 0) { console.error(`annexe ${label} : partie inconnue « ${a.partie} »`); process.exit(1); }
   songs.splice(last + 1, 0, song);
 }
-for (const [name, map] of [['histoire', histories], ['partition', scores]]) {
+for (const [name, map] of [['histoire', histories], ['piste de secours', spare], ['partition', scores]]) {
   for (const k of map.keys()) if (!songs.some((s) => key(s.page, s.title) === k)) problems.push(`${name} sans chant : ${k}`);
 }
 // Une piste dont le titre ne correspond à aucun chant de sa page serait perdue sans bruit.
@@ -105,7 +107,7 @@ const out = `// Généré par tools/build-app.js — ne pas modifier à la main.
 fs.writeFileSync(path.join(root, 'data/carnet-data.js'), out);
 
 // La version du cache hors connexion change dès qu'un fichier de l'application change.
-const files = ['index.html', 'assets/style.css', 'assets/app.js', 'data/carnet-data.js', 'assets/vendor/abcjs-basic-min.js'];
+const files = ['index.html', 'assets/style.css', 'assets/app.js', 'data/carnet-data.js', 'assets/vendor/abcjs-basic-min.js', 'manifest.webmanifest'];
 const version = crypto.createHash('sha1').update(files.map(read).join('\0')).digest('hex').slice(0, 10);
 fs.writeFileSync(path.join(root, 'sw.js'), read('tools/src/sw.js').replace('__VERSION__', version));
 

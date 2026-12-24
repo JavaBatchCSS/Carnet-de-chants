@@ -1,0 +1,65 @@
+{
+ "_doc": "Pistes de secours, choisies sur leur titre : l'application les joue seulement si YouTube refuse la piste principale (droits variables selon le pays).",
+ "pistes": [
+  {
+   "page": 29,
+   "titre": "Va, scout de France !",
+   "youtubeId": "xOrYZZxD0So"
+  },
+  {
+   "page": 37,
+   "titre": "Chant des adieux",
+   "youtubeId": "-3uMzQQjj5Q"
+  },
+  {
+   "page": 41,
+   "titre": "Vagabonde",
+   "youtubeId": "Bch8r5MsSqk"
+  },
+  {
+   "page": 44,
+   "titre": "Le Chat noir",
+   "youtubeId": "Vd52O3EP8ZY"
+  },
+  {
+   "page": 53,
+   "titre": "Chante au danger",
+   "youtubeId": "VPpyK0llzzU"
+  },
+  {
+   "page": 64,
+   "titre": "Marchons dans le vent",
+   "youtubeId": "zhz4jZYmzJw"
+  },
+  {
+   "page": 103,
+   "titre": "La Marseillaise des Blancs",
+   "youtubeId": "q3gUnl0B--A"
+  },
+  {
+   "page": 108,
+   "titre": "Les mouchoirs de Cholet",
+   "youtubeId": "f6hg8kS3Qqg"
+  },
+  {
+   "page": 179,
+   "titre": "Contre les Viets",
+   "youtubeId": "_ohLjfz7wzo"
+  },
+  {
+   "page": 191,
+   "titre": "Marche des tirailleurs",
+   "youtubeId": "my6F4ojCJjQ"
+  },
+  {
+   "page": 206,
+   "titre": "Colchiques dans les prés",
+   "youtubeId": "5EfZ_8wDB10"
+  },
+  {
+   "page": 212,
+   "titre": "L'homme de Cro-Magnon",
+   "youtubeId": "iM6cMMmnVpE"
+  }
+ ]
+}

@@ -4,7 +4,7 @@ Application web (et installable sur téléphone) du carnet de chants : paroles, 
 
 ## La référence
 
-`Carnet chants version déf 2024.pdf` fait foi : numéros de page (page imprimée = page du PDF − 2), ordre, parties et découpage des paragraphes. La vue « Carnet » montre la page telle qu'elle est imprimée.
+`Carnet chants version déf 2024.pdf` fait foi : numéros de page (page imprimée = page du PDF − 2), ordre, parties et découpage des paragraphes. L'accueil propose deux entrées : les chants (version interactive) et le carnet papier (`data/carnet/N.webp`, une image par page du PDF).
 
 ## Construire
 
@@ -34,3 +34,5 @@ node tools/tests/e2e.js          # essai de bout en bout (Playwright)
 - **Pistes audio** : celles listées dans `data/audio-a-confirmer.json` ont été choisies sur leur titre, sans écoute. Réglages → « Vérifier les pistes » permet de les contrôler et de copier un rapport.
 
 La version Google Apps Script (`gas/`) garde son ancienne interface ; la construction ci-dessus ne fait que lire ses fichiers de paroles (`gas/Data*.html`).
+
+Pistes de secours : `data/audio-secours.json`, jouées seulement si YouTube refuse la piste principale dans le pays de l'utilisateur. « Réglages > Vérifier les pistes > Tester la lecture » essaie toutes les pistes sur l'appareil.

@@ -26,7 +26,10 @@ function toast(msg) {
   var t = $('toast'); t.textContent = msg; t.hidden = false;
   clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, 4000);
 }
-function ytOf(s) { var c = s && checks[s.id]; return (c && c.yt) || (s && s.yt) || ''; }
+// Pistes que YouTube refuse sur cet appareil (les droits varient selon le pays) : on passe alors à la piste de secours.
+var refused = store.get('refusees', {});
+function ytOf(s) { var c = s && checks[s.id]; return (c && c.yt) || (s && s.alt && refused[s.yt] && s.alt) || (s && s.yt) || ''; }
+function setRefused(v, yes) { if (yes) refused[v] = 1; else delete refused[v]; store.set('refusees', refused); }
 function phone() { return window.matchMedia('(max-width:719px),(max-height:500px) and (max-width:959px)').matches; }
 
 /* ---------- Liste et recherche ---------- */
@@ -71,7 +74,8 @@ function search(query) {
 
 function row(s, snip) {
   var cur = state.song === s ? ' aria-current="page"' : '';
-  return '<a class="row" href="#/chant/' + s.id + '"' + cur + '><span class="num">' + s.page + '</span><span class="t"><b>' + esc(s.title) + '</b>' +
+  var href = state.nav === 'carnet' && !s.annexe ? '#/carnet/' + (s.page + 2) : '#/chant/' + s.id;
+  return '<a class="row" href="' + href + '"' + cur + '><span class="num">' + s.page + '</span><span class="t"><b>' + esc(s.title) + '</b>' +
     (snip ? '<small>' + esc(snip) + '</small>' : '') + '</span><span class="tags">' +
     (favs.has(s.id) ? '<span title="Favori">' + icon('star') + '</span>' : '') +
     (ytOf(s) ? '<span title="Avec audio">' + icon('music') + '</span>' : '') + '</span></a>';
@@ -106,10 +110,10 @@ function renderSong() {
   var s = state.song, n = neighbours(s);
   var mode = state.mode === 'partition' && !s.score ? 'paroles' : state.mode === 'histoire' && !s.history ? 'paroles' : state.mode;
   if (state.forced === s.id) mode = state.forcedMode;
+  if (mode === 'carnet') mode = 'paroles';
   var tab = function (k, label, has) {
     return '<button type="button" role="tab" data-mode="' + k + '" aria-selected="' + (mode === k) + '"' + (has ? '' : ' class="none"') + '>' + label + '</button>';
   };
-  if (mode === 'carnet' && s.annexe) mode = 'paroles';
   var fitted = prefs.fit !== false;
   var tools = '';
   if (mode === 'paroles') tools = '<button type="button" data-act="smaller" class="opt" aria-label="Texte plus petit">A−</button>' +
@@ -120,9 +124,6 @@ function renderSong() {
   var body;
   if (mode === 'paroles') {
     body = '<div class="lyrics' + (s.center ? ' center' : '') + '">' + s.html + '</div>';
-  } else if (mode === 'carnet') {
-    body = '<button type="button" class="sheet' + (state.zoomed ? ' zoomed' : '') + '" data-act="zoom" aria-label="Agrandir ou réduire la page"><img src="data/pages/' + s.page + '.webp" alt="Page ' + s.page + ' du carnet : ' + esc(s.title) + '" width="1127" height="809"></button>' +
-      '<p class="note">La page telle qu’elle est imprimée. Touchez-la pour l’agrandir.</p>';
   } else if (mode === 'partition') {
     body = s.score
       ? '<div class="score" id="score"><p class="note">Chargement de la partition…</p></div><p class="note">Source : <a href="' + esc(s.score.source) + '" target="_blank" rel="noopener">voir la partition d’origine</a> · ' + esc(s.score.licence) + (s.score.note ? '<br>' + esc(s.score.note) : '') + '</p>'
@@ -137,10 +138,11 @@ function renderSong() {
     '<a class="ibtn back" href="#/' + state.nav + '" aria-label="Retour à la liste">' + icon('back') + '</a>' +
     '<div class="h"><h1>' + esc(s.title) + '</h1><p>' + (s.annexe ? '<span class="badge">Annexe ' + esc(s.page) + '</span> ' : 'Page ' + s.page + ' · ') + esc(s.section) + '</p></div>' +
     '<button type="button" class="ibtn" data-act="fav" aria-pressed="' + favs.has(s.id) + '" aria-label="Favori">' + icon('star') + '</button>' +
+    '<button type="button" class="ibtn phone" data-act="search" aria-label="Rechercher un chant">' + icon('search') + '</button>' +
     '<button type="button" class="ibtn opt2" data-act="share" aria-label="Partager">' + icon('share') + '</button>' +
     '<button type="button" class="ibtn opt" data-act="print" aria-label="Imprimer">' + icon('print') + '</button></header>' +
     '<div class="toolbar">' + arrow(n[0], 'back', 'Chant précédent') +
-    '<div class="seg" role="tablist">' + tab('paroles', 'Paroles', true) + (s.annexe ? '' : tab('carnet', 'Carnet', true)) + tab('partition', 'Partition', !!s.score) + tab('histoire', 'Histoire', !!s.history) + '</div>' +
+    '<div class="seg" role="tablist">' + tab('paroles', 'Paroles', true) + tab('partition', 'Partition', !!s.score) + tab('histoire', 'Histoire', !!s.history) + '</div>' +
     (tools ? '<div class="tools">' + tools + '</div>' : '') + arrow(n[1], 'next', 'Chant suivant') +
     (ytOf(s) && player.id && player.id !== s.id && player.playing ? '<button type="button" class="listen" data-act="listen">' + icon('play') + 'Écouter ce chant</button>' : '') +
     '</div>' + body + '</article>';
@@ -151,9 +153,8 @@ function renderSong() {
 /* Ajuste la taille et le nombre de colonnes pour que le chant tienne entier à l'écran.
    S'il est trop long pour rester lisible, on garde une taille confortable et on fait défiler. */
 function fit() {
-  var box = view.querySelector('.lyrics'), img = view.querySelector('.sheet img');
+  var box = view.querySelector('.lyrics');
   var room = function (el) { return view.clientHeight - (el.getBoundingClientRect().top - view.getBoundingClientRect().top + view.scrollTop) - parseFloat(getComputedStyle(el.closest('.page')).paddingBottom) - 4; };
-  if (img) img.parentNode.style.setProperty('--room', Math.max(200, room(img.parentNode)) + 'px');
   if (!box) return;
   box.classList.remove('fit', 'split');
   box.style.fontSize = box.style.columnCount = '';
@@ -221,11 +222,21 @@ function initPlayer() {
         onReady: function () { player.ready = true; var s = byId[player.id]; if (s) load(s, player.wanted); },
         onStateChange: function (e) {
           var P = window.YT.PlayerState;
+          if (trial) { if (e.data === P.PLAYING) trial.done(true); return; }
+          if (e.data === P.PLAYING && refused[player.cued]) setRefused(player.cued, false);
           if (e.data === P.PLAYING) { player.playing = true; player.wanted = true; }
           if (e.data === P.PAUSED || e.data === P.ENDED) { player.playing = false; player.wanted = false; }
           renderPlayer();
         },
-        onError: function () { var asked = player.wanted; player.playing = false; player.wanted = false; player.cued = null; renderPlayer(); if (asked) toast('Cette vidéo ne peut pas être lue ici. Ouvrez-la sur YouTube avec la flèche à droite.'); }
+        onError: function (e) {
+          var asked = player.wanted, v = player.cued, s = byId[player.id];
+          if (trial) { trial.done(false); return; }
+          if (v && (e.data === 100 || e.data === 101 || e.data === 150)) {
+            setRefused(v, true);
+            if (s && ytOf(s) !== v) { load(s, asked); renderPlayer(); return; }
+          }
+          player.playing = false; player.wanted = false; player.cued = null; renderPlayer(); if (asked) toast('Cette vidéo ne peut pas être lue ici. Ouvrez-la sur YouTube avec la flèche à droite.');
+        }
       }
     });
   };
@@ -235,7 +246,41 @@ function initPlayer() {
   document.head.appendChild(el);
 }
 
+// Essai de lecture, sans le son, de chaque piste sur cet appareil.
+var trial = null;
+function tryAll() {
+  if (trial) { trial.stop = true; trial.done(null); return; }
+  if (!navigator.onLine) { toast('Pas de connexion : l’essai demande internet.'); return; }
+  if (!player.ready) { initPlayer(); toast('Le lecteur se charge : réessayez dans quelques secondes.'); return; }
+  var ids = [], i = 0, silent = 0, timer;
+  SONGS.forEach(function (s) { [ytOf(s), s.yt, s.alt].forEach(function (v) { if (v && ids.indexOf(v) < 0) ids.push(v); }); });
+  var show = function () { var b = view.querySelector('[data-act=try]'); if (b) b.textContent = trial ? 'Arrêter (' + i + '/' + ids.length + ')' : 'Tester la lecture'; };
+  var next = function () {
+    if (trial.stop || i >= ids.length) {
+      var end = trial.stop ? 'Essai arrêté.' : 'Essai terminé.';
+      trial = null; player.api.stopVideo(); player.api.unMute(); player.cued = null; player.playing = false; player.wanted = false;
+      checkFilter = 'refusees';
+      if (location.hash === '#/verifier') renderCheck();
+      renderPlayer();
+      toast(end + ' Pistes refusées : ' + ids.filter(function (v) { return refused[v]; }).length + (silent ? ' ; sans réponse : ' + silent : '') + '.');
+      return;
+    }
+    var v = ids[i++], over = false; show();
+    trial.done = function (ok) {
+      if (over) return;
+      over = true; clearTimeout(timer);
+      if (ok === true) setRefused(v, false); else if (ok === false) setRefused(v, true); else if (!trial.stop) silent++;
+      setTimeout(next, 150);
+    };
+    timer = setTimeout(function () { trial.done(null); }, 8000);
+    player.api.loadVideoById(v);
+  };
+  trial = { stop: false, done: function () {} };
+  player.api.mute(); next();
+}
+
 function load(s, autoplay) {
+  if (trial) return;
   var v = ytOf(s);
   player.id = s.id; player.wanted = autoplay;
   if (!player.ready || !v) { initPlayer(); return; }
@@ -244,6 +289,7 @@ function load(s, autoplay) {
 }
 
 function toggle() {
+  if (trial) { toast('Essai des pistes en cours : arrêtez-le d’abord.'); return; }
   var s = barSong();
   if (!s || !ytOf(s)) return;
   if (!navigator.onLine) { toast('Pas de connexion : l’audio demande internet. Les paroles restent disponibles.'); return; }
@@ -257,13 +303,16 @@ function toggle() {
 }
 
 // La barre montre le chant en cours de lecture, sinon le chant ouvert.
-function barSong() { return player.playing || !state.song ? byId[player.id] || state.song : state.song; }
+function barSong() {
+  var here = state.song || (state.paper && songOnPage(state.paper));
+  return player.playing || !here ? byId[player.id] || here : here;
+}
 
 function fmt(t) { t = Math.floor(t || 0); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
 
 function renderPlayer() {
   var s = barSong(), bar = $('player');
-  bar.hidden = !s;
+  bar.hidden = !s || (document.body.classList.contains('on-home') && !player.playing);
   if (!s) return;
   var v = ytOf(s), mine = player.id === s.id && player.cued === v;
   var title = $('p-title');
@@ -322,14 +371,14 @@ function renderSettings() {
     '<div class="field"><span>Taille des paroles : ' + Math.round((prefs.size || 1) * 100) + ' %</span><span><button type="button" class="btn" data-act="smaller">A−</button> <button type="button" class="btn" data-act="bigger">A+</button></span></div>' +
     (navigator.wakeLock ? '<div class="field"><span>Garder l’écran allumé</span><button type="button" class="btn" data-act="awake" aria-pressed="' + !!prefs.awake + '">' + (prefs.awake ? 'Activé' : 'Désactivé') + '</button></div>' : '') + '</div>' +
     '<div class="card"><h2>Pistes audio</h2><p class="note">Écoutez les chants, signalez les mauvaises pistes et proposez un meilleur lien.</p><a class="btn" href="#/verifier">' + icon('music') + 'Vérifier les pistes</a></div>' +
-    '<div class="card"><h2>Hors connexion</h2><p class="note">Après une première visite, les paroles et les partitions s’ouvrent sans réseau. L’audio demande internet. Pour installer le carnet : menu du navigateur, puis « Ajouter à l’écran d’accueil » ou « Installer ».</p>' + (window.caches ? '<button type="button" class="btn" data-act="offline">Enregistrer toutes les pages du carnet (environ 10 Mo)</button>' : '') + '</div></article>';
+    '<div class="card"><h2>Hors connexion</h2><p class="note">Après une première visite, les paroles et les partitions s’ouvrent sans réseau. L’audio demande internet. Pour installer le carnet : menu du navigateur, puis « Ajouter à l’écran d’accueil » ou « Installer ».</p>' + (window.caches ? '<button type="button" class="btn" data-act="offline">Enregistrer le carnet papier (environ 10 Mo)</button>' : '') + '</div></article>';
 }
 
 // Met toutes les pages du carnet en mémoire pour les consulter sans réseau.
 function downloadPages(btn) {
   if (!window.caches) return;
-  var urls = SONGS.filter(function (s) { return !s.annexe; }).map(function (s) { return 'data/pages/' + s.page + '.webp'; });
-  urls = urls.filter(function (u, i) { return urls.indexOf(u) === i; });
+  var urls = [];
+  for (var n = 1; n <= PAGES; n++) urls.push('data/carnet/' + n + '.webp');
   var done = 0;
   btn.disabled = true;
   caches.open('carnet-pages').then(function (cache) {
@@ -346,6 +395,7 @@ function checkItems() {
     var c = checks[s.id] || {};
     if (checkFilter === 'confirmer') return s.check && c.ok !== true;
     if (checkFilter === 'mauvaises') return c.ok === false;
+    if (checkFilter === 'refusees') return !!(refused[s.yt] || refused[ytOf(s)]);
     if (checkFilter === 'sans') return !ytOf(s) && s.section !== 'Textes';
     return !!ytOf(s);
   });
@@ -353,21 +403,21 @@ function checkItems() {
 function renderCheck() {
   var items = checkItems();
   var f = function (k, l) { return '<button type="button" class="chip" data-filter="' + k + '" aria-pressed="' + (checkFilter === k) + '">' + l + '</button>'; };
-  view.innerHTML = '<article class="page"><header class="shead"><a class="ibtn" href="#/reglages" aria-label="Retour aux réglages">' + icon('back') + '</a><div class="h"><h1>Vérifier les pistes</h1><p>Vos réponses restent sur cet appareil jusqu’à ce que vous copiiez le rapport.</p></div></header>' +
-    '<div class="toolbar">' + f('confirmer', 'À confirmer') + f('toutes', 'Toutes') + f('sans', 'Sans piste') + f('mauvaises', 'Signalées') + '<div class="tools"><button type="button" data-act="report">Copier le rapport</button></div></div>' +
+  view.innerHTML = '<article class="page"><header class="shead"><a class="ibtn" href="#/reglages" aria-label="Retour aux réglages">' + icon('back') + '</a><div class="h"><h1>Vérifier les pistes</h1><p>« Tester la lecture » essaie toutes les pistes sans le son, en quelques minutes : gardez cette page ouverte. Vos réponses restent sur cet appareil jusqu’à ce que vous copiiez le rapport.</p></div></header>' +
+    '<div class="toolbar wrap">' + f('confirmer', 'À confirmer') + f('toutes', 'Toutes') + f('sans', 'Sans piste') + f('mauvaises', 'Signalées') + f('refusees', 'Refusées ici') + '<div class="tools"><button type="button" data-act="try">' + (trial ? 'Arrêter' : 'Tester la lecture') + '</button><button type="button" data-act="report">Copier le rapport</button></div></div>' +
     '<textarea id="report" readonly hidden aria-label="Rapport"></textarea>' +
     (items.length ? items.map(function (s) {
       var c = checks[s.id] || {};
-      return '<div class="check" data-id="' + s.id + '"><span class="t"><b>' + esc(s.title) + '</b> <span class="note">p. ' + s.page + '</span></span>' +
+      return '<div class="check" data-id="' + s.id + '"><span class="t"><b>' + esc(s.title) + '</b> <span class="note">p. ' + s.page + (refused[ytOf(s)] ? ' · refusée ici' : refused[s.yt] ? ' · remplacée par la piste de secours' : '') + '</span></span>' +
         (ytOf(s) ? '<button type="button" class="btn" data-act="hear">' + icon('play') + 'Écouter</button><button type="button" class="btn" data-act="good" aria-pressed="' + (c.ok === true) + '">Bonne</button><button type="button" class="btn" data-act="bad" aria-pressed="' + (c.ok === false) + '">Mauvaise</button>'
           : '<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(s.title + ' chant') + '">Chercher sur YouTube</a>') +
         (c.ok === false || !ytOf(s) || c.yt ? '<input type="url" placeholder="Coller un meilleur lien YouTube" value="' + (c.yt ? 'https://youtu.be/' + c.yt : '') + '" aria-label="Meilleur lien pour ' + esc(s.title) + '">' : '') + '</div>';
     }).join('') : '<p class="empty">Rien à afficher ici.</p>') + '</article>';
 }
 function report() {
-  var lines = SONGS.filter(function (s) { return checks[s.id]; }).map(function (s) {
-    var c = checks[s.id];
-    return 'p.' + s.page + ' | ' + s.title + ' | ' + (c.ok === true ? 'bonne' : c.ok === false ? 'mauvaise' : 'sans avis') + ' | actuelle : ' + (s.yt || 'aucune') + (c.yt ? ' | proposée : ' + c.yt : '');
+  var lines = SONGS.filter(function (s) { return checks[s.id] || refused[s.yt] || refused[ytOf(s)]; }).map(function (s) {
+    var c = checks[s.id] || {};
+    return 'p.' + s.page + ' | ' + s.title + ' | ' + (c.ok === true ? 'bonne' : c.ok === false ? 'mauvaise' : 'sans avis') + ' | actuelle : ' + (s.yt || 'aucune') + (refused[s.yt] ? ' (refusée)' : '') + (s.alt && refused[s.yt] ? ' | secours : ' + s.alt + (refused[s.alt] ? ' (refusée)' : '') : '') + (c.yt ? ' | proposée : ' + c.yt : '');
   });
   if (!lines.length) { toast('Rien à copier pour le moment.'); return; }
   var text = lines.join('\n'), box = $('report');
@@ -376,24 +426,85 @@ function report() {
   else box.select();
 }
 
+/* ---------- Accueil et carnet papier ---------- */
+
+var PAGES = 246;   // pages du PDF ; la page imprimée N est la page N + 2 du fichier
+var PDF = 'Carnet chants version déf 2024.pdf';
+function printed(n) { return n === 1 ? 'Couverture' : n === 2 ? 'Page de garde' : 'Page ' + (n - 2); }
+function songOnPage(n) {
+  var on = SONGS.filter(function (s) { return s.page === n - 2; });
+  return on.filter(ytOf)[0] || on[0] || null;
+}
+
+function renderHome() {
+  view.innerHTML = '<div class="page home"><img src="assets/img/fsggb.png" alt="" width="72" height="72"><h1>Carnet de chants</h1><p class="note">Que voulez-vous ouvrir ?</p><div class="doors">' +
+    '<a class="door" href="#/chants"><span class="d-ic">' + icon('music') + '</span><b>Les chants</b><span>Version interactive : recherche, audio, partitions, histoire.</span></a>' +
+    '<a class="door" href="#/carnet"><span class="d-ic gold">' + icon('book') + '</span><b>Le carnet papier</b><span>Le carnet tel qu’il est imprimé, page après page.</span></a></div>' +
+    '<button type="button" class="btn" data-act="search">' + icon('search') + 'Rechercher un chant</button></div>';
+}
+
+function renderPaper(n) {
+  state.paper = n;
+  state.song = null;
+  store.set('page', n);
+  var starts = sections.map(function (name) {
+    var first = SONGS.filter(function (s) { return s.section === name && !s.annexe; })[0];
+    return first ? { name: name, n: name === 'Textes' ? first.page + 2 : first.page + 1 } : null;
+  }).filter(Boolean);
+  var s = songOnPage(n);
+  var btn = function (to, name, label) { return to >= 1 && to <= PAGES ? '<a class="ibtn" href="#/carnet/' + to + '" data-replace aria-label="' + label + '">' + icon(name) + '</a>' : '<span class="ibtn"></span>'; };
+  view.innerHTML = '<div class="paper"><div class="p-bar">' +
+    '<a class="ibtn phone" href="#/accueil" aria-label="Accueil">' + icon('back') + '</a>' +
+    '<select id="p-part" aria-label="Aller à une partie"><option value="">Sommaire</option><option value="1">Couverture</option>' +
+    starts.map(function (x) { return '<option value="' + x.n + '">' + esc(x.name) + '</option>'; }).join('') + '</select>' +
+    '<label class="p-num">p. <input id="p-go" type="number" inputmode="numeric" min="1" max="' + (PAGES - 2) + '" value="' + (n > 2 ? n - 2 : '') + '" aria-label="Numéro de page"></label>' +
+    (s ? '<a class="btn" href="#/chant/' + s.id + '">' + icon('music') + '<span>Fiche du chant</span></a>' : '') +
+    '<span class="p-end"><button type="button" class="ibtn phone" data-act="search" aria-label="Rechercher un chant">' + icon('search') + '</button>' +
+    '<a class="ibtn" href="' + encodeURI(PDF) + '" target="_blank" rel="noopener" aria-label="Ouvrir le PDF">' + icon('ext') + '</a></span></div>' +
+    '<div class="p-stage">' + btn(n - 1, 'back', 'Page précédente') +
+    '<button type="button" class="sheet' + (state.zoomed ? ' zoomed' : '') + '" data-act="zoom" aria-label="Agrandir ou réduire la page"><img src="data/carnet/' + n + '.webp" alt="' + printed(n) + ' du carnet' + (s ? ' : ' + esc(s.title) : '') + '"></button>' +
+    btn(n + 1, 'next', 'Page suivante') + '</div></div>';
+  [n - 1, n + 1].forEach(function (x) { if (x >= 1 && x <= PAGES) new Image().src = 'data/carnet/' + x + '.webp'; });
+  $('p-part').addEventListener('change', function () { if (this.value) go('#/carnet/' + this.value, true); });
+  $('p-go').addEventListener('change', function () {
+    var v = Math.round(Number(this.value));
+    if (v >= 1 && v <= PAGES - 2) go('#/carnet/' + (v + 2), true); else toast('Ce carnet va de la page 1 à la page ' + (PAGES - 2) + '.');
+  });
+}
+
+function openSearchKeeping() { var v = q.value; openSearch(); q.value = v; renderList(); }
+function openSearch() {
+  // Tout se fait dans le même geste, sinon le téléphone n'ouvre pas le clavier.
+  document.body.classList.remove('reading', 'on-home', 'on-paper');
+  if (state.nav !== 'carnet') state.nav = 'chants';
+  q.value = ''; renderList(); q.focus();
+  if (state.nav === 'chants' && location.hash !== '#/chants') location.hash = '#/chants';
+}
+
 /* ---------- Navigation ---------- */
 
 function render() {
-  var parts = location.hash.replace(/^#\/?/, '').split('/'), page = parts[0] || 'chants';
+  var parts = location.hash.replace(/^#\/?/, '').split('/'), page = parts[0] || 'accueil';
+  if (['accueil', 'chants', 'favoris', 'chant', 'carnet', 'reglages', 'verifier'].indexOf(page) < 0) page = 'chants';
   var prev = state.song;
-  state.song = null;
+  state.song = null; state.paper = null;
   if (page === 'chant' && byId[parts[1]]) state.song = byId[parts[1]];
-  else if (page === 'favoris' || page === 'chants') state.nav = page;
-  if (page === 'reglages' || page === 'verifier') state.nav = 'reglages';
-  else if (state.nav === 'reglages') state.nav = 'chants';
-  document.body.classList.toggle('reading', !!state.song || page === 'reglages' || page === 'verifier');
+  if (page === 'chant' && state.nav !== 'favoris') state.nav = 'chants';
+  else if (page !== 'chant') state.nav = page === 'verifier' ? 'reglages' : page;
+
+  var body = document.body.classList;
+  body.toggle('reading', !!state.song || page === 'reglages' || page === 'verifier');
+  body.toggle('on-home', page === 'accueil');
+  body.toggle('on-paper', page === 'carnet');
   document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.dataset.nav === state.nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 
   if (state.song !== prev) { state.transpose = 0; state.forced = null; state.zoomed = false; }
   renderChips(); renderList();
 
-  if (page === 'reglages') renderSettings();
+  if (page === 'accueil') renderHome();
+  else if (page === 'reglages') renderSettings();
   else if (page === 'verifier') renderCheck();
+  else if (page === 'carnet') renderPaper(Math.min(PAGES, Math.max(1, Math.round(Number(parts[1])) || store.get('page', 1))));
   else {
     // Sur grand écran, on ouvre directement un chant plutôt qu'une page vide.
     if (!state.song && !phone()) { state.song = prev || byId[store.get('dernier', '')] || SONGS.filter(function (s) { return s.section !== 'Textes'; })[0]; renderList(); }
@@ -436,6 +547,7 @@ document.addEventListener('click', function (e) {
       break;
     }
     case 'print': window.print(); break;
+    case 'search': openSearch(); break;
     case 'zoom': state.zoomed = !state.zoomed; el.classList.toggle('zoomed', state.zoomed); break;
     case 'offline': downloadPages(el); break;
     case 'fit': prefs.fit = prefs.fit === false; savePrefs(); state.forced = s.id; state.forcedMode = 'paroles'; renderSong(); break;
@@ -452,6 +564,7 @@ document.addEventListener('click', function (e) {
     case 'good': case 'bad':
       checks[id] = Object.assign({}, checks[id], { ok: d.act === 'good' }); store.set('pistes', checks); renderCheck(); break;
     case 'report': report(); break;
+    case 'try': tryAll(); break;
   }
 });
 
@@ -469,7 +582,9 @@ view.addEventListener('change', function (e) {
 });
 
 q.addEventListener('input', function () {
-  if (document.body.classList.contains('reading') && phone()) go('#/chants');
+  var b = document.body.classList;
+  if (b.contains('on-home') && !phone()) go('#/chants');
+  else if (phone() && (b.contains('reading') || b.contains('on-home') || b.contains('on-paper'))) openSearchKeeping();
   renderList(); list.scrollTop = 0;
 });
 q.addEventListener('keydown', function (e) {
@@ -479,6 +594,10 @@ q.addEventListener('keydown', function (e) {
 document.addEventListener('keydown', function (e) {
   if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if (e.key === '/') { e.preventDefault(); q.focus(); }
+  else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && state.paper) {
+    var to = state.paper + (e.key === 'ArrowLeft' ? -1 : 1);
+    if (to >= 1 && to <= PAGES) go('#/carnet/' + to, true);
+  }
   else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && state.song) {
     var n = neighbours(state.song)[e.key === 'ArrowLeft' ? 0 : 1];
     if (n) go('#/chant/' + n.id, true);
@@ -489,9 +608,12 @@ document.addEventListener('keydown', function (e) {
 var touch = null;
 view.addEventListener('touchstart', function (e) { touch = e.touches.length === 1 && !e.target.closest('.score,.sheet.zoomed,input,textarea') ? e.touches[0] : null; }, { passive: true });
 view.addEventListener('touchend', function (e) {
-  if (!touch || !state.song) return;
+  if (!touch || !(state.song || state.paper)) return;
   var dx = e.changedTouches[0].clientX - touch.clientX, dy = e.changedTouches[0].clientY - touch.clientY;
-  if (Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy) * 2) { var n = neighbours(state.song)[dx > 0 ? 0 : 1]; if (n) go('#/chant/' + n.id, true); }
+  if (Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy) * 2) {
+    if (state.paper) { var to = state.paper + (dx > 0 ? -1 : 1); if (to >= 1 && to <= PAGES) go('#/carnet/' + to, true); }
+    else { var n = neighbours(state.song)[dx > 0 ? 0 : 1]; if (n) go('#/chant/' + n.id, true); }
+  }
   touch = null;
 }, { passive: true });
 

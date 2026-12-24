@@ -120,6 +120,8 @@ a{color:var(--accent)}
 .btn{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--line-2);border-radius:9px;background:var(--panel);font-weight:600;font-size:13px;text-decoration:none;color:var(--ink)}
 .btn:hover{border-color:var(--gold);background:var(--gold-l)}
 .btn[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.toolbar.wrap,.toolbar.wrap .tools{flex-wrap:wrap}
+.toolbar.wrap .tools button{width:auto;padding:0 12px;white-space:nowrap}
 .check{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
 .check .t{flex:1 1 220px;min-width:0}
 .check input{flex:1 1 200px;min-width:0;padding:8px 10px;border:1px solid var(--line-2);border-radius:9px;background:var(--panel);font-size:16px}
@@ -140,6 +142,32 @@ textarea{width:100%;min-height:140px;padding:10px;border:1px solid var(--line-2)
 .video.on{left:auto;right:12px;bottom:calc(var(--player-h) + 12px + env(safe-area-inset-bottom));box-shadow:var(--shadow-l)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;max-width:min(92vw,460px);padding:11px 16px;border-radius:11px;background:var(--navy);color:#fff;box-shadow:var(--shadow-l);z-index:20;font-size:14px;text-align:center}
 
+/* Accueil : deux portes d'entrée. Carnet papier : la page prend toute la place. */
+body.on-home .panel,body.on-paper .panel{display:none}
+body.on-home .view,body.on-paper .view{grid-column:2/-1}
+.home{text-align:center;padding-top:clamp(16px,6vh,64px)}
+.home h1{margin:8px 0 0;font:700 clamp(28px,4vw,40px) var(--serif);color:var(--accent)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.door{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);color:var(--muted);text-decoration:none}
+.door:hover{border-color:var(--gold)}
+.door b{font-size:19px;color:var(--accent)}
+.d-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:var(--navy);color:#fff}
+.d-ic.gold{background:var(--gold);color:#000761}
+.d-ic .ic{width:28px;height:28px}
+.paper{display:flex;flex-direction:column;height:100%}
+.p-bar{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+.p-bar select,.p-num input{height:36px;border:1px solid var(--line-2);border-radius:9px;background:var(--panel);font-size:16px}
+.p-bar select{min-width:0;max-width:220px;padding:0 6px}
+.p-num{white-space:nowrap;font-size:13px;color:var(--muted)}
+.p-num input{width:66px;padding:0 6px}
+.p-end{display:flex;margin-left:auto}
+.p-stage{flex:1;min-height:0;display:flex;align-items:center;gap:4px;padding:8px}
+.p-stage .sheet{flex:1;height:100%;min-width:0;border:0;background:none;display:flex}
+.p-stage .sheet img{width:100%;height:100%;max-height:100%;object-fit:contain;margin:auto}
+.p-stage .sheet.zoomed{display:block;max-height:100%}
+.p-stage .sheet.zoomed img{width:230%;height:auto;max-width:none;max-height:none}
+.ibtn.phone{display:none}
+
 @media (max-width:1023px){
   .app{grid-template-columns:68px 270px minmax(0,1fr)}
   .searchbox kbd{display:none}
@@ -158,6 +186,15 @@ textarea{width:100%;min-height:140px;padding:10px;border:1px solid var(--line-2)
   .rail a[data-nav=reglages]{margin-top:0}
   .player{order:2;gap:8px}
   body.reading .menubar,body.reading .panel,body.reading .rail{display:none}
+  body.on-home .view,body.on-paper .view{display:block}
+  body.on-paper .menubar{display:none}
+  body.on-paper .view{padding-top:env(safe-area-inset-top)}
+  .ibtn.phone{display:inline-grid}
+  .p-bar{gap:4px;padding:4px 6px}
+  .p-bar select{flex:1 1 80px}
+  .p-bar .btn{padding:8px}.p-bar .btn span{display:none}
+  .p-stage{padding:4px 0;gap:0}
+  .p-stage > .ibtn{display:none}
   body.reading .view{display:block}
   body.reading .view{padding-top:env(safe-area-inset-top)}
   body.reading .player{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
@@ -171,7 +208,8 @@ textarea{width:100%;min-height:140px;padding:10px;border:1px solid var(--line-2)
   .shead p{font-size:12px}
   .shead .ibtn{height:38px}
   .shead .opt{display:none}
-  .toolbar{flex-wrap:nowrap;gap:4px;margin:2px 0 8px;padding:4px 0}
+  .toolbar.wrap{position:static}
+  .toolbar:not(.wrap){flex-wrap:nowrap;gap:4px;margin:2px 0 8px;padding:4px 0}
   .ibtn.nav{width:28px;margin:0 -4px}
   .seg{flex:1;min-width:0}.seg button{flex:1;padding:7px 2px;font-size:12.5px}
   .tools{margin-left:0;gap:3px}
