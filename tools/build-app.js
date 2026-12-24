@@ -92,6 +92,12 @@ for (const [i, a] of json('data/annexes.json').chants.entries()) {
 for (const [name, map] of [['histoire', histories], ['partition', scores]]) {
   for (const k of map.keys()) if (!songs.some((s) => key(s.page, s.title) === k)) problems.push(`${name} sans chant : ${k}`);
 }
+// Une piste dont le titre ne correspond à aucun chant de sa page serait perdue sans bruit.
+for (const [page, tracks] of Object.entries(audio)) {
+  for (const t of tracks) {
+    if (/^[\w-]{11}$/.test(t.youtubeId) && !songs.some((s) => key(s.page, s.title) === key(page, t.title))) problems.push(`piste sans chant : page ${page} « ${t.title} »`);
+  }
+}
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 
 const safe = (s) => s.replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
