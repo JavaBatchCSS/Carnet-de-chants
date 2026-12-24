@@ -1,1 +1,210 @@
-[]
+[
+ {
+  "page": 36,
+  "title": "Chef de patrouille",
+  "file": "36-chef-de-patrouille.abc",
+  "source_url": "https://abcnotation.com/tunePage?a=tapazovaldoten.altervista.org/canzoni/cadet_rousselle/cadet_rousselle_abc/0001",
+  "licence": "Traditionnel (domaine public) ; transcription G. M. Navillod (tapazovaldoten), licence non précisée dans le fichier",
+  "note": "Le carnet indique « Sur l'air de Cadet-Roussel » : air de Cadet Rousselle, sans paroles sous la portée."
+ },
+ {
+  "page": 37,
+  "title": "Chant des adieux",
+  "file": "37-chant-des-adieux.abc",
+  "source_url": "https://de.wikipedia.org/wiki/Auld_Lang_Syne",
+  "licence": "Air traditionnel écossais (domaine public) ; paroles françaises J. Sevin (mort en 1951) ; partition Wikipédia CC BY-SA 4.0",
+  "note": "Le rattachement à Auld Lang Syne est attesté par https://en.wikipedia.org/wiki/Auld_Lang_Syne (Sevin, 1920, « Ce n'est qu'un au revoir »). Le rythme français chanté peut différer légèrement."
+ },
+ {
+  "page": 73,
+  "title": "La Danaé",
+  "file": "73-la-danae.abc",
+  "source_url": "http://anamnese.online.fr/site2/abc/davenson_ps.abc",
+  "licence": "Air traditionnel (domaine public) ; transcription (c) Eric Forgeot, CC BY-NC-SA 2.0 FR",
+  "note": "D'après le Livre des chansons d'H. Davenson n°77. Paroles concordantes."
+ },
+ {
+  "page": 74,
+  "title": "Le Corsaire le grand coureur",
+  "file": "74-le-corsaire-le-grand-coureur.abc",
+  "source_url": "http://anamnese.online.fr/site2/abc/gallia_ps.abc",
+  "licence": "Air traditionnel (domaine public) ; transcription (c) Eric Forgeot, CC BY-NC-SA 2.0 FR",
+  "note": "Paroles concordantes. Mesure indiquée 3/4 par la source mais écrite à 2/4 : corrigée."
+ },
+ {
+  "page": 75,
+  "title": "Au trente et un du mois d’août",
+  "file": "75-au-trente-et-un-du-mois-d-aout.abc",
+  "source_url": "http://anamnese.online.fr/site2/abc/davenson_ps.abc",
+  "licence": "Air traditionnel (domaine public) ; transcription (c) Eric Forgeot, CC BY-NC-SA 2.0 FR",
+  "note": "Version Davenson n°14."
+ },
+ {
+  "page": 76,
+  "title": "Les trois marins de Groix",
+  "file": "76-les-trois-marins-de-groix.abc",
+  "source_url": "https://abcnotation.com/tunePage?a=trillian.mit.edu/~jc/music/abc/mirror/diato.ifrance.com/Les3MarinsDeGroix_1/0000",
+  "licence": "Air traditionnel (domaine public) ; transcription Bernard Loffet, licence non précisée",
+  "note": "Mélodie extraite d'une tablature diatonique (basses retirées, notes tenues sur les basses). Titre identique, pas de paroles dans la source : à écouter."
+ },
+ {
+  "page": 82,
+  "title": "Santiano",
+  "file": "82-santiano.abc",
+  "source_url": "https://abcnotation.com/tunePage?a=trillian.mit.edu/~jc/music/abc/mirror/diato.ifrance.com/Santiano_1/0000",
+  "licence": "Air traditionnel (domaine public) ; transcription Bernard Loffet, licence non précisée",
+  "note": "Air traditionnel de marin (Santiano), mélodie extraite d'une tablature diatonique (basses retirées). La version française de H. Aufray est sous droits : paroles non mises, à confirmer."
+ },
+ {
+  "page": 83,
+  "title": "Ceux qu’ont nommé les bancs",
+  "file": "83-ceux-qu-ont-nomme-les-bancs.abc",
+  "source_url": "http://www.tradfrance.com/aaa/wp-content/uploads/2021/05/matf02.txt",
+  "licence": "Air traditionnel (domaine public) ; transcription tradfrance.com, sans licence explicite",
+  "note": "Titre identique (Normandie). La source ne donne pas de paroles : concordance par le titre seulement."
+ },
+ {
+  "page": 87,
+  "title": "Il était un petit navire",
+  "file": "87-il-etait-un-petit-navire.abc",
+  "source_url": "https://fr.wikipedia.org/wiki/Il_%C3%A9tait_un_petit_navire",
+  "licence": "Air traditionnel (domaine public) ; partition LilyPond de Wikipédia, CC BY-SA 4.0",
+  "note": "Paroles concordantes."
+ },
+ {
+  "page": 92,
+  "title": "Brave marin",
+  "file": "92-brave-marin.abc",
+  "source_url": "http://anamnese.online.fr/site2/abc/davenson_ps.abc",
+  "licence": "Air traditionnel (domaine public) ; transcription (c) Eric Forgeot, CC BY-NC-SA 2.0 FR",
+  "note": "Davenson n°22 « Le retour du marin ». Le transcripteur signale avoir corrigé l'avant-dernière mesure."
+ },
+ {
+  "page": 103,
+  "title": "La Marseillaise des Blancs",
+  "file": "103-la-marseillaise-des-blancs.abc",
+  "source_url": "https://abcnotation.com/tunePage?a=serpent.serpentpublications.org/~lconrad/music/delisle/marseillaise/0000",
+  "licence": "Rouget de Lisle (mort en 1836), domaine public ; transcription serpentpublications.org (L. Conrad)",
+  "note": "Mêmes paroles calquées sur La Marseillaise (« Aux armes Vendéens ») : air de La Marseillaise, sans paroles sous la portée."
+ },
+ {
+  "page": 119,
+  "title": "Pelot d'Hennebont",
+  "file": "119-pelot-d-hennebont.abc",
+  "source_url": "http://anamnese.online.fr/site2/abc/gallia_ps.abc",
+  "licence": "Air traditionnel (domaine public) ; transcription (c) Eric Forgeot, CC BY-NC-SA 2.0 FR",
+  "note": "Source : « Tri Yann / Trad ». Tonalité d'origine indiquée en La bémol. Deux barres de mesure manquantes ajoutées."
+ },
+ {
+  "page": 120,
+  "title": "Malbrough s'en va-t-en guerre",
+  "file": "120-malbrough-s-en-va-t-en-guerre.abc",
+  "source_url": "https://fr.wikipedia.org/wiki/Malbrough_s%27en_va-t-en_guerre",
+  "licence": "Air traditionnel (domaine public) ; partition LilyPond de Wikipédia, CC BY-SA 4.0",
+  "note": "Paroles concordantes."
+ },
+ {
+  "page": 122,
+  "title": "Le vieux Joe",
+  "file": "122-le-vieux-joe.abc",
+  "source_url": "http://trillian.mit.edu/~jc/music/book/EverydaySongBook/186_Old_Black_Joe.abc",
+  "licence": "Stephen Foster (mort en 1864), domaine public ; mélodie extraite de The Everyday Song Book (1927), transcription J. Chambers",
+  "note": "« Old Black Joe » : le refrain français en est la traduction (« J'entends leurs douces voix... vieux Joe »). Voix supérieure de l'harmonisation seulement. Une croche surnuméraire sans syllabe (mesure 2) retirée."
+ },
+ {
+  "page": 125,
+  "title": "Fleur d'épine",
+  "file": "125-fleur-d-epine.abc",
+  "source_url": "https://abcnotation.com/tunePage?a=trillian.mit.edu/~jc/music/abc/mirror/galouvielle.free.fr/Chansons%2520pour%2520Elisabeth/0019",
+  "licence": "Traditionnel (domaine public) ; transcription M. Bellon (galouvielle), licence non précisée",
+  "note": "ATTENTION : concordance par le titre seulement, la source n'a pas de paroles. À écouter avant publication."
+ },
+ {
+  "page": 127,
+  "title": "La Piémontaise",
+  "file": "127-la-piemontaise.abc",
+  "source_url": "http://anamnese.online.fr/site2/abc/davenson_ps.abc",
+  "licence": "Air traditionnel (domaine public) ; transcription (c) Eric Forgeot, CC BY-NC-SA 2.0 FR",
+  "note": "Davenson n°55 « Le départ pour l'armée » : mêmes paroles (Que je suis à mon aise...)."
+ },
+ {
+  "page": 133,
+  "title": "Les gars de Locminé",
+  "file": "133-les-gars-de-locmine.abc",
+  "source_url": "https://abcnotation.com/tunePage?a=trillian.mit.edu/~jc/music/abc/mirror/diato.ifrance.com/LesgarsdeLocmin_1/0000",
+  "licence": "Air traditionnel (domaine public) ; transcription Bernard Loffet, licence non précisée",
+  "note": "Mélodie extraite d'une tablature diatonique (basses retirées). Titre identique, pas de paroles dans la source. Une autre variante (Orain 1902) existe."
+ },
+ {
+  "page": 142,
+  "title": "Le Roy Renaud",
+  "file": "142-le-roy-renaud.abc",
+  "source_url": "http://anamnese.online.fr/site2/abc/davenson_ps.abc",
+  "licence": "Air traditionnel (domaine public) ; transcription (c) Eric Forgeot, CC BY-NC-SA 2.0 FR",
+  "note": "Davenson n°1 (Le Roi Renaud), deux phrases mélodiques. Une durée incohérente corrigée (fin de la 1re phrase)."
+ },
+ {
+  "page": 145,
+  "title": "Vive Henri IV",
+  "file": "145-vive-henri-iv.abc",
+  "source_url": "http://anamnese.online.fr/site2/abc/davenson_ps.abc",
+  "licence": "Air traditionnel (domaine public) ; transcription (c) Eric Forgeot, CC BY-NC-SA 2.0 FR",
+  "note": "Davenson n°129."
+ },
+ {
+  "page": 148,
+  "title": "Monsieur de Turenne",
+  "file": "148-monsieur-de-turenne.abc",
+  "source_url": "https://fr.wikipedia.org/wiki/La_Marche_des_rois",
+  "licence": "Air traditionnel (domaine public) ; partition LilyPond de Wikipédia, CC BY-SA 4.0",
+  "note": "Le carnet indique « Sur l'air de la Marche des Rois ». Sans paroles sous la portée."
+ },
+ {
+  "page": 152,
+  "title": "Déjà mal mariée",
+  "file": "152-deja-mal-mariee.abc",
+  "source_url": "http://anamnese.online.fr/site2/abc/gallia_ps.abc",
+  "licence": "Air traditionnel (domaine public) ; transcription (c) Eric Forgeot, CC BY-NC-SA 2.0 FR",
+  "note": "Paroles concordantes."
+ },
+ {
+  "page": 156,
+  "title": "Cadet Rousselle",
+  "file": "156-cadet-rousselle.abc",
+  "source_url": "https://abcnotation.com/tunePage?a=tapazovaldoten.altervista.org/canzoni/cadet_rousselle/cadet_rousselle_abc/0001",
+  "licence": "Traditionnel (domaine public) ; transcription G. M. Navillod (tapazovaldoten), licence non précisée dans le fichier",
+  "note": "Recueil Plon 1858. Paroles concordantes."
+ },
+ {
+  "page": 157,
+  "title": "La laine des moutons",
+  "file": "157-la-laine-des-moutons.abc",
+  "source_url": "http://anamnese.online.fr/site2/abc/davenson_ps.abc",
+  "licence": "Air traditionnel (domaine public) ; transcription (c) Eric Forgeot, CC BY-NC-SA 2.0 FR",
+  "note": "Davenson n°97. Barres de mesure mal placées dans la source, déplacées pour respecter 3/4 (notes inchangées)."
+ },
+ {
+  "page": 169,
+  "title": "Sarie Mares",
+  "file": "169-sarie-mares.abc",
+  "source_url": "https://abcnotation.com/tunePage?a=thesession.org/tunes/12099.no-ext/0001",
+  "licence": "Traditionnel (domaine public) ; transcription thesession.org (ODbL)",
+  "note": "« Sarie Marais » ; https://en.wikipedia.org/wiki/Sarie_Marais confirme la traduction française. Titre et air concordants, pas de paroles dans la source."
+ },
+ {
+  "page": 213,
+  "title": "Singing aye !",
+  "file": "213-singing-aye.abc",
+  "source_url": "https://abcnotation.com/tunePage?a=trillian.mit.edu/~jc/music/abc/mirror/LesterBailey/melnets_big_abc_file/11835",
+  "licence": "Traditionnel américain (domaine public) ; transcription F. Nordberg (musicaviva.com), licence non précisée",
+  "note": "Air de « She'll be coming round the mountain » ; https://www.mamalisa.com/?t=es&p=124 cite la version française « Elle descend de la montagne ». Sans paroles sous la portée."
+ },
+ {
+  "page": 228,
+  "title": "Hymne à la joie",
+  "file": "228-hymne-a-la-joie.abc",
+  "source_url": "https://fr.wikipedia.org/wiki/Ode_%C3%A0_la_joie",
+  "licence": "Beethoven (mort en 1827), domaine public ; partition Wikipédia CC BY-SA 4.0",
+  "note": "Thème de la 9e symphonie. Les paroles françaises du carnet ne sont pas dans la source (pas de w:)."
+ }
+]
