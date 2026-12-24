@@ -1,77 +1,75 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#183059">
-    <title>Carnet de Chants</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/style.css?v=d36973c7">
-    
-    <style>
-      /* Use the same side spacing as the search bar and avoid a hard 100px margin.
-        Allow horizontal scrolling if tabs overflow so nothing gets hidden. */
-      /* Center the nav and give it a limited max width so it floats with side margins */
-      .wrap-nav { width: auto !important; padding: 0 1rem !important; margin: 0.35rem auto !important; box-sizing: border-box; }
-      .wrap-nav .bar { width: 100% !important; max-width: 1500px !important; margin: 0 auto !important; padding: 0.35rem 0.5rem !important; display: flex; align-items: center; justify-content: space-between; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-
-      /* Reduce the space between the tab bar and the search bar */
-      .search-bar { margin-top: 0.25rem !important; padding-top: 0.25rem !important; }
-
-      /* Remove side padding on header container so nav reaches edges */
-      #global-header { padding-left: 0 !important; padding-right: 0 !important; }
-
-      /* Slightly tighten tab spacing and ensure tabs are visible (scroll if needed) */
-      .wrap-nav .bar .tab { margin: 0 0.25rem !important; padding: 0.45rem 0.5rem !important; white-space: nowrap; flex-shrink: 0; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000761">
+<meta name="description" content="Carnet de chants : paroles, partitions, audio et histoire des chants.">
+<title>Carnet de chants</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<a class="skip" href="#view">Aller au chant</a>
+<header class="menubar">
+  <a class="brand" href="#/chants"><img src="assets/img/fsggb.png" alt="" width="30" height="30"><span>Carnet de chants</span></a>
+  <div class="searchbox">
+    <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Titre, numéro ou paroles…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Rechercher un chant">
+    <kbd>/</kbd>
+  </div>
+</header>
 
-    <div id="global-header">
-        <!-- Navigation principale : onglets lus dans le projet « barre » (mise à jour automatique), rendu par App.html -->
-        <nav class="wrap-nav" id="siteNav" data-current-tab="documentation" aria-label="Navigation principale">
-          <div class="bar" id="siteNavBar"></div>
-        </nav>
+<div class="app">
+  <nav class="rail" aria-label="Navigation">
+    <a href="#/chants" data-nav="chants"><svg class="ic"><use href="#i-music"/></svg><span>Chants</span></a>
+    <a href="#/favoris" data-nav="favoris"><svg class="ic"><use href="#i-star"/></svg><span>Favoris</span></a>
+    <a href="#/reglages" data-nav="reglages"><svg class="ic"><use href="#i-gear"/></svg><span>Réglages</span></a>
+  </nav>
+  <aside class="panel" aria-label="Liste des chants">
+    <div class="chips" id="chips"></div>
+    <div class="list" id="list"></div>
+  </aside>
+  <main class="view" id="view" tabindex="-1"></main>
+</div>
 
-        <!-- Barre de recherche -->
-        <header class="search-bar">
-            <div class="search-container">
-                <input type="text" id="search-input" placeholder="Rechercher un chant, une parole ou une page…  ( / )" autocomplete="off" spellcheck="false" aria-label="Rechercher un chant, une parole ou une page" role="combobox" aria-expanded="false" aria-controls="search-results">
-                <button id="search-btn" type="button" aria-label="Rechercher">🔍</button>
-            </div>
-            <!-- Search Results (hidden by default) -->
-            <div id="search-results" class="search-results hidden" role="listbox" aria-label="Résultats"></div>
-        </header>
+<div class="player" id="player" hidden>
+  <button class="play" id="p-play" type="button" aria-label="Lire"><svg class="ic"><use href="#i-play"/></svg></button>
+  <div class="p-main">
+    <a class="p-title" id="p-title" href="#/chants"></a>
+    <div class="p-line">
+      <span id="p-cur">0:00</span>
+      <input id="p-seek" type="range" min="0" max="1000" value="0" aria-label="Position dans la piste">
+      <span id="p-dur">–:––</span>
     </div>
+  </div>
+  <button class="ibtn" id="p-video" type="button" aria-label="Afficher la vidéo" aria-pressed="false"><svg class="ic"><use href="#i-video"/></svg></button>
+  <a class="ibtn" id="p-yt" target="_blank" rel="noopener" aria-label="Ouvrir sur YouTube"><svg class="ic"><use href="#i-ext"/></svg></a>
+</div>
+<div class="video" id="video"><div id="yt"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-    <main id="book-container" class="book-container" tabindex="-1">
-        <div id="loading" class="loading-msg">Chargement du carnet…</div>
-    </main>
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1-4.5-4.3 6.1-.8z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.500 5H17v14h-3.500z" fill="currentColor"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v8h14v-8"/></symbol>
+</svg>
 
-    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-
-    <!-- Panneau de contrôle flottant -->
-    <div id="floating-controls" class="floating-controls hidden-control">
-        <div class="controls-current-song">
-            <span class="music-icon">🎵</span>
-            <span id="current-song-title">Sélectionnez un chant</span>
-        </div>
-        <div class="controls-buttons">
-            <button id="floating-play-btn" class="control-btn-play" title="Écouter le chant actuel">
-                <span>▶</span> Écouter
-            </button>
-        </div>
-        <div id="floating-audio-panel" class="floating-audio-panel hidden"></div>
-    </div>
-
-    <script>
-      window.CARNET_START_PAGE = Number(new URLSearchParams(location.search).get('p')) || 0;
-      window.CARNET_BASE_URL = location.origin + location.pathname;
-      window.__NAV__ = null;
-      window.CARNET_CFG = {"textPages":[1,2,3,4,6],"ytHost":"https://www.youtube-nocookie.com","playerSource":"hidden","navTab":"documentation","navBase":"https://script.google.com/macros/s/AKfycbw2ZbmN4o1EO5kfj5MLHtzgPXwTEWYU1s3n37ew2WzuGEDtRcXn-jXjxEbi2U0cUI-z/exec","navDomain":"fsggb.fr","navFallback":[{"cle":"accueil","libelle":"Accueil","url":"https://sites.google.com/fsggb.fr/principal/","groupe":"gauche","icone":"maison"},{"cle":"archives","libelle":"Archives","url":"https://sites.google.com/fsggb.fr/archives","groupe":"gauche","icone":"archive"},{"cle":"documentation","libelle":"Documentation","url":"https://sites.google.com/fsggb.fr/documentation","groupe":"gauche","icone":"doc"},{"cle":"ecole","libelle":"Site de l’école","url":"https://www.saintjosephdescarmes.com/","groupe":"droite","icone":"externe"},{"cle":"federation","libelle":"Site de la Fédération","url":"https://www.fsggb.fr/","groupe":"droite","icone":"externe"}],"imgBase":"data/pdf-pages/"};
-      window.CARNET_ANNEX = null;
-    </script>
-    <script src="data/carnet-data.js?v=ed0eeea9"></script>
-    <script src="assets/app.js?v=3fc890d3"></script>
+<script src="data/carnet-data.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,25 @@
+{
+ "_doc": "Écarts constatés entre la reconstruction des paroles et le PDF (la référence). Chaque « avant » doit exister, sinon la construction échoue.",
+ "corrections": [
+  {
+   "page": 3,
+   "avant": "<div class=\"verse nonum\">A vous Scouts<br>A vous Scouts<br>A vous Scouts</div>",
+   "apres": ""
+  },
+  {
+   "page": 3,
+   "avant": "<br>qui avez choisi",
+   "apres": "<br>A vous Scouts qui avez choisi"
+  },
+  {
+   "page": 3,
+   "avant": "<br>qui avez paraphé",
+   "apres": "<br>A vous Scouts qui avez paraphé"
+  },
+  {
+   "page": 3,
+   "avant": "<br>qui votre vie durant",
+   "apres": "<br>A vous Scouts qui votre vie durant"
+  }
+ ]
+}

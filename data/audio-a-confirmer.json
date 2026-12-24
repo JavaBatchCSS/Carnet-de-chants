@@ -1,0 +1,65 @@
+{
+ "_doc": "Pistes choisies sans écoute (titre et chaîne seulement) : à confirmer dans l'application, Réglages > Vérifier les pistes.",
+ "pistes": [
+  {
+   "page": 8,
+   "titre": "Ô Jésus, reste avec nous !",
+   "youtubeId": "W-Sg0UHEQ9E",
+   "raison": "ajout : premier vers identique dans le titre"
+  },
+  {
+   "page": 21,
+   "titre": "Mater Alma",
+   "youtubeId": "gtiFb12UZDA",
+   "raison": "remplace un motet latin de Victoria (autres paroles)"
+  },
+  {
+   "page": 26,
+   "titre": "Ô ma troupe",
+   "youtubeId": "ysOU00W8iRk",
+   "raison": "remplace une vidéo qui refuse la lecture intégrée"
+  },
+  {
+   "page": 38,
+   "titre": "Je suis un peu fou",
+   "youtubeId": "YvC7EsD3aug",
+   "raison": "remplace une vidéo qui refuse la lecture intégrée"
+  },
+  {
+   "page": 56,
+   "titre": "Sur mon honneur",
+   "youtubeId": "19Sy0OyXk58",
+   "raison": "ajout : version de 1921, paroles à comparer"
+  },
+  {
+   "page": 87,
+   "titre": "Il était un petit navire",
+   "youtubeId": "X5LjqNOLlKw",
+   "raison": "ajout"
+  },
+  {
+   "page": 91,
+   "titre": "Les cannibales",
+   "youtubeId": "iRSZOPef_5Y",
+   "raison": "ajout : titre seul, à comparer"
+  },
+  {
+   "page": 159,
+   "titre": "Kergariou",
+   "youtubeId": "lv9GQDHSMlM",
+   "raison": "remplace la vidéo d’un camping"
+  },
+  {
+   "page": 183,
+   "titre": "La Galette",
+   "youtubeId": "9r1KyjB-UIE",
+   "raison": "remplace une vidéo sur un tableau de Renoir"
+  },
+  {
+   "page": 220,
+   "titre": "Les retrouvailles",
+   "youtubeId": "67muAx0Jrs8",
+   "raison": "remplace un podcast"
+  }
+ ]
+}

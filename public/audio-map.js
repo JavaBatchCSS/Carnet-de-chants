@@ -38,13 +38,13 @@ window.audio_map_data = {
   "8": [
     {
       "title": "Ô Jésus, reste avec nous !",
-      "youtubeId": "NONE"
+      "youtubeId": "W-Sg0UHEQ9E"
     }
   ],
   "9": [
     {
       "title": "Écoute la prière",
-      "youtubeId": "NZ0H7JVZKy4"
+      "youtubeId": "NONE"
     },
     {
       "title": "Voguons au vent de mer",
@@ -108,7 +108,7 @@ window.audio_map_data = {
   "19": [
     {
       "title": "Vierge des chemins de France",
-      "youtubeId": "fMQKV1OiB7M"
+      "youtubeId": "8IJYw6d3hwc"
     }
   ],
   "20": [
@@ -120,13 +120,13 @@ window.audio_map_data = {
   "21": [
     {
       "title": "Mater Alma",
-      "youtubeId": "9K7mxZaKZ40"
+      "youtubeId": "gtiFb12UZDA"
     }
   ],
   "22": [
     {
       "title": "Je mets ma confiance",
-      "youtubeId": "NONE"
+      "youtubeId": "RTtp0_Dg0JY"
     }
   ],
   "23": [
@@ -144,7 +144,7 @@ window.audio_map_data = {
   "26": [
     {
       "title": "Ô ma troupe",
-      "youtubeId": "I7HAtcEet3g"
+      "youtubeId": "ysOU00W8iRk"
     }
   ],
   "27": [
@@ -216,7 +216,7 @@ window.audio_map_data = {
   "38": [
     {
       "title": "Je suis un peu fou",
-      "youtubeId": "TVcgqPoCY60"
+      "youtubeId": "YvC7EsD3aug"
     }
   ],
   "39": [
@@ -264,7 +264,7 @@ window.audio_map_data = {
   "46": [
     {
       "title": "L'appel scout",
-      "youtubeId": "NONE"
+      "youtubeId": "JYIUT7kKF6o"
     }
   ],
   "47": [
@@ -324,7 +324,7 @@ window.audio_map_data = {
   "56": [
     {
       "title": "Sur mon honneur",
-      "youtubeId": "NONE"
+      "youtubeId": "19Sy0OyXk58"
     },
     {
       "title": "Montjoie",
@@ -508,7 +508,7 @@ window.audio_map_data = {
   "87": [
     {
       "title": "Il était un petit navire",
-      "youtubeId": "NONE"
+      "youtubeId": "X5LjqNOLlKw"
     }
   ],
   "88": [
@@ -526,13 +526,13 @@ window.audio_map_data = {
   "90": [
     {
       "title": "Cruelle berceuse",
-      "youtubeId": "NONE"
+      "youtubeId": "TOs5ZpaL-18"
     }
   ],
   "91": [
     {
       "title": "Les cannibales",
-      "youtubeId": "NONE"
+      "youtubeId": "iRSZOPef_5Y"
     }
   ],
   "92": [
@@ -938,7 +938,7 @@ window.audio_map_data = {
   "159": [
     {
       "title": "Kergariou",
-      "youtubeId": "2MeqhZdyO0E"
+      "youtubeId": "lv9GQDHSMlM"
     }
   ],
   "162": [
@@ -1022,7 +1022,7 @@ window.audio_map_data = {
   "175": [
     {
       "title": "Eugénie",
-      "youtubeId": "eJ4HQx9mp7E"
+      "youtubeId": "33W59OlJj-I"
     }
   ],
   "176": [
@@ -1070,7 +1070,7 @@ window.audio_map_data = {
   "183": [
     {
       "title": "La Galette",
-      "youtubeId": "3FymJcIhjxE"
+      "youtubeId": "9r1KyjB-UIE"
     }
   ],
   "184": [
@@ -1278,7 +1278,7 @@ window.audio_map_data = {
   "220": [
     {
       "title": "Les retrouvailles",
-      "youtubeId": "nBBPtww3lMU"
+      "youtubeId": "67muAx0Jrs8"
     }
   ],
   "221": [

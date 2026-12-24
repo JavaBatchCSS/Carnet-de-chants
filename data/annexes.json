@@ -1,0 +1,4 @@
+{
+  "_doc": "Chants ajoutés hors du carnet imprimé. Ils sont numérotés A1, A2… dans l'ordre de cette liste (ne pas réordonner), marqués « Annexe » et rangés à la fin de leur partie, sans toucher à la pagination du PDF. Modèle : { \"titre\": \"…\", \"partie\": \"Chants de marche\", \"paroles\": \"Refrain :\\n…\\n\\n1. …\", \"youtubeId\": \"\" }",
+  "chants": []
+}
