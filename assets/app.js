@@ -322,6 +322,15 @@ function renderPlayer() {
 }
 
 setInterval(function () {
+  // Un message de YouTube peut se perdre : l'état réel du lecteur fait foi.
+  if (player.ready && player.api.getPlayerState) {
+    var real = player.api.getPlayerState();
+    if ((real === 1) !== player.playing && (real === 1 || real === 2 || real === 0)) {
+      player.playing = real === 1; player.wanted = player.playing;
+      if (player.playing) soundOn();
+      renderPlayer();
+    }
+  }
   var s = barSong();
   if (!player.ready || !s || player.id !== s.id || !player.api.getDuration) return;
   var d = player.api.getDuration(), t = player.api.getCurrentTime();
@@ -592,7 +601,7 @@ document.addEventListener('click', function (e) {
     case 'up': case 'down': state.transpose = Math.max(-11, Math.min(11, state.transpose + (d.act === 'up' ? 1 : -1))); state.forced = s.id; state.forcedMode = 'partition'; renderSong(); break;
     case 'awake': prefs.awake = !prefs.awake; savePrefs(); keepAwake(); renderSettings(); break;
     case 'listen': load(s, true); el.remove(); break;
-    case 'hear': load(byId[id], true); player.playing = true; renderPlayer(); break;
+    case 'hear': load(byId[id], true); renderPlayer(); break;
     case 'good': case 'bad':
       checks[id] = Object.assign({}, checks[id], { ok: d.act === 'good' }); store.set('pistes', checks); renderCheck(); break;
     case 'report': report(); break;
