@@ -3,7 +3,7 @@ const { chromium } = require('playwright'); const assert = require('assert');
 const FAUX = `window.F={state:5,muted:true,refus:[],quiet:false,ad:false};
 window.YT={PlayerState:{ENDED:0,PLAYING:1,PAUSED:2},Player:function(id,o){var ev=o.events,me=this;F.set=function(s){F.state=s;if(!F.quiet)ev.onStateChange({data:s})};
 me.getPlayerState=()=>F.state;me.isMuted=()=>F.muted;me.unMute=()=>{F.muted=false};me.getVolume=()=>100;me.setVolume=()=>{};me.getDuration=()=>100;me.getCurrentTime=()=>1;me.seekTo=()=>{};
-me.cueVideoById=v=>{F.id=v;F.set(5)};me.loadVideoById=v=>{F.id=v;if(F.refus.includes(v)){setTimeout(()=>ev.onError({data:150}),50);return}F.set(-1);if(!F.ad)setTimeout(()=>F.set(1),100)};me.playVideo=()=>me.loadVideoById(F.id);me.pauseVideo=()=>F.set(2);
+me.cueVideoById=v=>{F.id=v;F.set(-1);F.cue=true;setTimeout(()=>{F.cue=false;F.set(5)},F.lent||0)};me.loadVideoById=v=>{F.id=v;if(F.rate){F.rate--;setTimeout(()=>ev.onError({data:5}),20);return}if(F.refus.includes(v)){setTimeout(()=>ev.onError({data:150}),50);return}F.set(-1);if(!F.ad)setTimeout(()=>F.set(1),100)};me.playVideo=()=>{if(F.cue){ev.onError({data:5});return}me.loadVideoById(F.id)};me.pauseVideo=()=>F.set(2);me.stopVideo=()=>{F.arret=true;F.set(5)};
 setTimeout(()=>ev.onReady(),50)}};window.onYouTubeIframeAPIReady();`;
 (async () => {
   const b = await chromium.launch(); const U = 'http://localhost:8765/';
@@ -14,11 +14,13 @@ setTimeout(()=>ev.onReady(),50)}};window.onYouTubeIframeAPIReady();`;
   await Promise.all([
     (async () => { const p = await open('82-santiano'); await p.click('#p-play'); await p.waitForTimeout(400); assert.equal(await label(p), 'Mettre en pause'); assert.equal(await p.evaluate(() => F.muted), false, 'son rétabli');
       await p.waitForTimeout(2600); assert.equal(await vue(p), false, 'vidéo cachée en lecture'); await p.click('#p-play'); await p.waitForTimeout(3000); assert.equal(await vue(p), false, 'pause : rien ne s ouvre'); assert.deepEqual(p.errs, []); })(),
-    (async () => { const p = await open('82-santiano'); await p.evaluate(() => { F.ad = true; }); await p.click('#p-play'); await p.waitForTimeout(3000); assert(await vue(p), 'publicité visible'); assert((await p.textContent('#toast')).includes('Publicité'));
-      const r = await p.evaluate(() => { const v = document.getElementById('video').getBoundingClientRect(), q = document.getElementById('player').getBoundingClientRect(); return v.left >= 0 && v.right <= innerWidth && v.top >= 0 && v.bottom <= q.top + 1; }); assert(r, 'vidéo entière à l écran');
-      await p.evaluate(() => F.set(1)); await p.waitForTimeout(800); assert.equal(await vue(p), false, 'rangée après la publicité'); assert.deepEqual(p.errs, []); })(),
+    (async () => { const p = await open('82-santiano'); await p.evaluate(() => { F.ad = true; }); await p.click('#p-play'); await p.waitForTimeout(3000); assert.equal(await vue(p), false, 'publicité jamais affichée'); assert((await p.textContent('#toast')).includes('publicité')); assert.equal(await p.getAttribute('#p-play','aria-busy'),'true','roue');
+      await p.click('#p-play'); await p.waitForTimeout(100); await p.click('#p-play'); await p.waitForTimeout(700); assert(await p.evaluate(() => F.arret), 'on peut arrêter la publicité'); assert.equal(await p.getAttribute('#p-play','aria-busy'),'false');
+      await p.evaluate(() => { F.ad = false; }); await p.click('#p-play'); await p.waitForTimeout(700); assert.equal(await label(p), 'Mettre en pause', 'relance'); assert.equal(await vue(p), false); assert.deepEqual(p.errs, []); })(),
     (async () => { const p = await open('82-santiano'); await p.evaluate(() => { F.quiet = true; }); await p.click('#p-play'); await p.waitForTimeout(1200); assert.equal(await label(p), 'Mettre en pause', 'message perdu'); })(),
     (async () => { const p = await open('41-vagabonde'); const v = await p.evaluate(() => { F.refus.push(F.id); return F.id; }); await p.click('#p-play'); await p.waitForTimeout(700); assert.notEqual(await p.evaluate(() => F.id), v, 'piste de secours'); assert.equal(await label(p), 'Mettre en pause'); })(),
+    (async () => { const p = await open('82-santiano'); await p.evaluate(() => { F.lent = 600; location.hash = '#/chant/10-chant-de-la-promesse'; }); await p.waitForTimeout(150); await p.click('#p-play'); await p.waitForTimeout(1100); assert.equal(await label(p), 'Mettre en pause', 'appui pendant la préparation'); })(),
+    (async () => { const p = await open('82-santiano'); await p.evaluate(() => { F.rate = 2; }); await p.click('#p-play'); await p.waitForTimeout(1500); assert.equal(await label(p), 'Mettre en pause', 'erreur passagère'); })(),
   ]);
   console.log('lecteur OK'); await b.close();
 })().catch((e) => { console.error(e.message); process.exit(1); });

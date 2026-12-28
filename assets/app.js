@@ -231,7 +231,7 @@ function makePlayer() {
       if (player.ready || n !== makes) return;
       if (n < 4 && navigator.onLine) makePlayer();
       else { player.api = null; apiLoading = false; makes = 0; if (player.wanted) { player.wanted = false; toast('YouTube ne répond pas. Vérifiez la connexion, puis réessayez.'); } renderPlayer(); }
-    }, 5000 + 3000 * n);
+    }, 2000 + 3000 * n);
     player.api = new window.YT.Player('yt', {
       host: 'https://www.youtube-nocookie.com',
       playerVars: { playsinline: 1, rel: 0, origin: location.origin },
@@ -239,6 +239,8 @@ function makePlayer() {
         onReady: function () { if (n !== makes) return; player.ready = true; var s = byId[player.id]; if (s) load(s, player.wanted); },
         onStateChange: function (e) {
           var P = window.YT.PlayerState;
+          if (e.data === 5) { player.cueing = false; if (player.wanted) player.api.playVideo(); }   // préparé : on joue l'appui mémorisé
+          if (e.data === P.PLAYING) player.errors = 0;
           if (e.data === P.PLAYING && refused[player.cued]) setRefused(player.cued, false);
           if (e.data === P.PLAYING) { player.playing = true; player.wanted = true; soundOn(); }
           if (e.data === P.PAUSED || e.data === P.ENDED) { player.playing = false; player.wanted = false; }
@@ -250,6 +252,13 @@ function makePlayer() {
             setRefused(v, true);
             if (s && ytOf(s) !== v) { load(s, asked); renderPlayer(); return; }
           }
+          player.cueing = false;
+          if (asked && s && e.data !== 100 && e.data !== 101 && (player.errors = (player.errors || 0) + 1) <= 2) {
+            console.warn('YouTube, erreur ' + e.data + ' : nouvel essai');
+            setTimeout(function () { if (player.wanted && player.id === s.id) load(s, true); }, 300 * player.errors);
+            return;
+          }
+          player.errors = 0;
           player.playing = false; player.wanted = false; player.cued = null; renderPlayer(); if (asked) toast('Cette vidéo ne peut pas être lue ici. Ouvrez-la sur YouTube avec la flèche à droite.');
         }
       }
@@ -257,39 +266,39 @@ function makePlayer() {
 }
 
 // Lecture demandée mais le chant ne part pas : publicité YouTube, ou lecture bloquée par le téléphone.
-// On montre alors la vidéo, pour pouvoir passer la publicité ou lancer la lecture ; elle se range quand le chant démarre.
-var waiting = 0, autoShown = false;
-function showVideo(on) { $('video').classList.toggle('on', on); $('p-video').setAttribute('aria-pressed', String(on)); }
+// La vidéo ne s'ouvre jamais toute seule : un message suffit, et le bouton « Vidéo » reste là pour qui veut la voir.
+var waiting = 0, retried = false;
 function watch() { waiting = 0; }
 function watchTick(real) {
-  if (real === 1) { waiting = 0; if (autoShown) { autoShown = false; showVideo(false); } return; }
-  if (!player.wanted || real === 3) { waiting = 0; return; }
-  if (++waiting !== 4) return;   // deux secondes
-  if (!$('video').classList.contains('on')) { autoShown = true; showVideo(true); }
-  toast('Publicité YouTube avant le chant : passez-la dans la vidéo. Si rien ne bouge, touchez la vidéo.');
+  if (real === 1 || real === 3 || !player.wanted) { waiting = 0; return; }
+  if (++waiting === 5) toast('YouTube passe sans doute une publicité : le chant suit. Si rien ne vient, appuyez de nouveau sur le bouton.');
 }
+
 // YouTube garde le son coupé d'une visite à l'autre : on le rétablit à chaque lecture demandée.
 function soundOn() { if (player.api.isMuted && player.api.isMuted()) player.api.unMute(); if (player.api.getVolume && player.api.getVolume() === 0) player.api.setVolume(100); }
 
 function load(s, autoplay) {
   var v = ytOf(s);
   player.id = s.id; player.wanted = autoplay;
-  if (autoplay) watch();
+  if (autoplay) { watch(); retried = false; }
   if (!player.ready || !v) { initPlayer(); return; }
   player.cued = v;
   if (autoplay) soundOn();
+  player.cueing = !autoplay;
   player.api[autoplay ? 'loadVideoById' : 'cueVideoById'](v);
 }
 
 function toggle() {
   var s = barSong();
   if (!s || !ytOf(s)) return;
+  player.errors = 0;
   if (!navigator.onLine) { toast('Pas de connexion : l’audio demande internet. Les paroles restent disponibles.'); return; }
   if (player.id === s.id && player.ready && player.cued === ytOf(s)) {
-    if (player.playing) player.api.pauseVideo(); else { player.wanted = true; watch(); soundOn(); player.api.playVideo(); }
+    if (player.playing) player.api.pauseVideo();
+    else if (player.wanted && retried) { player.wanted = false; player.cued = null; player.api.stopVideo(); }   // encore bloqué : on arrête tout, publicité comprise
+    else { retried = player.wanted; player.wanted = true; watch(); soundOn(); if (!player.cueing || retried) player.api.playVideo(); }
   } else {
     load(s, true);
-    if (!player.ready) toast('Chargement du lecteur…');
   }
   renderPlayer();
 }
@@ -312,6 +321,8 @@ function renderPlayer() {
   title.href = '#/chant/' + s.id;
   var btn = $('p-play');
   btn.disabled = !v;
+  var busy = player.id === s.id && player.wanted && !player.playing;   // demandé, pas encore parti
+  btn.classList.toggle('busy', busy); btn.setAttribute('aria-busy', String(busy));
   btn.innerHTML = icon(player.playing && mine ? 'pause' : 'play');
   btn.setAttribute('aria-label', player.playing && mine ? 'Mettre en pause' : 'Écouter ' + s.title);
   var yt = $('p-yt');
@@ -344,7 +355,6 @@ $('p-play').addEventListener('click', toggle);
 $('p-seek').addEventListener('input', function () { player.seeking = true; if (player.ready) $('p-cur').textContent = fmt(this.value / 1000 * player.api.getDuration()); });
 $('p-seek').addEventListener('change', function () { if (player.ready) player.api.seekTo(this.value / 1000 * player.api.getDuration(), true); player.seeking = false; });
 $('p-video').addEventListener('click', function () {
-  autoShown = false;
   var on = $('video').classList.toggle('on');
   this.setAttribute('aria-pressed', on);
   var s = barSong();
@@ -703,6 +713,9 @@ applyPrefs();
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyPrefs);
 window.addEventListener('hashchange', render);
 render();
+// Le lecteur se prépare dès l'ouverture, pour que le premier chant parte sans attendre.
+if (navigator.onLine) initPlayer();
+window.addEventListener('online', initPlayer);
 keepAwake();
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
