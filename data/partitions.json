@@ -911,5 +911,59 @@
   "licence": "Auteur inconnu",
   "note": "La source ne donne pas l’air du début du refrain (« Ah ! vraiment oui c’est épatant… ») : ces paroles restent en texte.",
   "paroles": true
+ },
+ {
+  "page": 110,
+  "title": "Jean Cottereau",
+  "file": "110-jean-cottereau.abc",
+  "source_url": "https://archive.org/details/labonnechansonre6191unse/page/n238",
+  "licence": "Théodore Botrel (1868-1925), seul nom crédité",
+  "note": "Refrain : paroles de la source (trois « Hou »).",
+  "paroles": true
+ },
+ {
+  "page": 76,
+  "title": "Les trois marins de Groix",
+  "file": "76-les-trois-marins-de-groix.abc",
+  "source_url": "https://archive.org/details/chantspopulaire00tiergoog/page/n58",
+  "licence": "Mélodie populaire bretonne, notée par Julien Tiersot (1857-1936)",
+  "note": "Recopié d’un recueil ancien.",
+  "paroles": true
+ },
+ {
+  "page": 133,
+  "title": "Les gars de Locminé",
+  "file": "133-les-gars-de-locmine.abc",
+  "source_url": "https://archive.org/details/GlossairePatoisDuDpartementDille-et-vilaine/page/n260",
+  "licence": "Traditionnel, publié par Adolphe Orain (1834-1918)",
+  "note": "Recopié d’un recueil ancien, impression épaisse.",
+  "paroles": true
+ },
+ {
+  "page": 136,
+  "title": "Le Roy Louis",
+  "file": "136-le-roy-louis.abc",
+  "source_url": "https://archive.org/details/leromancropopula00donc/page/n532",
+  "licence": "Air traditionnel « La fille du roi Loys » ; paroles modernes du Chœur de la Joyeuse Garde",
+  "note": "Air identifié avec une confiance moyenne : à vérifier à l’oreille.",
+  "paroles": true
+ },
+ {
+  "page": 112,
+  "title": "La Catholique",
+  "file": "112-la-catholique.abc",
+  "source_url": "https://archive.org/details/rondesetchansons00verr/page/n256",
+  "licence": "Air de La Carmagnole, anonyme, 1792",
+  "note": "Air de La Carmagnole, identifié avec une confiance moyenne : à vérifier à l’oreille. Paroles en dessous.",
+  "paroles": false
+ },
+ {
+  "page": 82,
+  "title": "Santiano",
+  "file": "82-santiano.abc",
+  "source_url": "https://archive.org/details/sea-songs-ships-shanties/page/n101",
+  "licence": "Chant de marins traditionnel « Santy Anna / The Plains of Mexico », noté par W. B. Whall",
+  "note": "Air traditionnel anglais « Santy Anna » : il diffère de la chanson française, dont les paroles ne se placent pas dessus.",
+  "paroles": false
  }
 ]
