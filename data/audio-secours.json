@@ -2,6 +2,11 @@
  "_doc": "Pistes de secours, choisies sur leur titre : l'application les joue seulement si YouTube refuse la piste principale (droits variables selon le pays).",
  "pistes": [
   {
+   "page": 26,
+   "titre": "Ô ma troupe",
+   "youtubeId": "ysOU00W8iRk"
+  },
+  {
    "page": 29,
    "titre": "Va, scout de France !",
    "youtubeId": "xOrYZZxD0So"
@@ -32,6 +37,11 @@
    "youtubeId": "zhz4jZYmzJw"
   },
   {
+   "page": 98,
+   "titre": "Monsieur de Charette",
+   "youtubeId": "Jm29bJ2dlMQ"
+  },
+  {
    "page": 103,
    "titre": "La Marseillaise des Blancs",
    "youtubeId": "q3gUnl0B--A"
@@ -39,17 +49,57 @@
   {
    "page": 108,
    "titre": "Les mouchoirs de Cholet",
-   "youtubeId": "f6hg8kS3Qqg"
+   "youtubeId": "dMTgsWQ-qAs"
+  },
+  {
+   "page": 109,
+   "titre": "Chanson de l'armée de Charette",
+   "youtubeId": "JPJReD7B5g4"
+  },
+  {
+   "page": 110,
+   "titre": "Jean Cottereau",
+   "youtubeId": "CVcY7ty6dwE"
+  },
+  {
+   "page": 114,
+   "titre": "La Saint Hubert",
+   "youtubeId": "kAyMvoVotzQ"
+  },
+  {
+   "page": 159,
+   "titre": "Kergariou",
+   "youtubeId": "lv9GQDHSMlM"
+  },
+  {
+   "page": 169,
+   "titre": "Sarie Mares",
+   "youtubeId": "x0JReT_WIRw"
+  },
+  {
+   "page": 174,
+   "titre": "La petite piste",
+   "youtubeId": "yyFItQKu38c"
   },
   {
    "page": 179,
    "titre": "Contre les Viets",
-   "youtubeId": "_ohLjfz7wzo"
+   "youtubeId": "8GHSU7s84g8"
+  },
+  {
+   "page": 190,
+   "titre": "L'Alsace et la Lorraine",
+   "youtubeId": "KK5s6I4nibg"
   },
   {
    "page": 191,
    "titre": "Marche des tirailleurs",
    "youtubeId": "my6F4ojCJjQ"
+  },
+  {
+   "page": 196,
+   "titre": "Cravate verte et képi blanc",
+   "youtubeId": "Lin81I5H4i4"
   },
   {
    "page": 206,
@@ -60,6 +110,11 @@
    "page": 212,
    "titre": "L'homme de Cro-Magnon",
    "youtubeId": "iM6cMMmnVpE"
+  },
+  {
+   "page": 230,
+   "titre": "Un gai luron des Flandres",
+   "youtubeId": "G8tLkHUEwq8"
   }
  ]
 }

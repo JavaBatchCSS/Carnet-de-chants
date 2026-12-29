@@ -8,12 +8,22 @@ const { chromium } = require('playwright'); const assert=require('assert');
     await p.route(/youtube|ytimg|googlevideo|fonts\./, r=>r.abort());
     const U='http://localhost:8765/'; const W=()=>p.waitForTimeout(250);
     await p.goto(U); await W(); assert.equal(await p.locator('.door').count(),2,'accueil');
-    await p.click('[href="#/carnet"].door'); await W(); assert(await p.evaluate(()=>{const i=document.querySelector('.sheet img');return i.complete&&i.naturalWidth>0}),'page du carnet');
-    await p.fill('#p-go','82'); await p.press('#p-go','Enter'); await W(); assert((await p.getAttribute('.sheet img','alt')).includes('Santiano'),'aller à la page');
-    assert.equal((await p.evaluate(()=>location.hash)),'#/carnet/84');
-    const debord = await p.evaluate(()=>document.querySelector('.view').scrollHeight - document.querySelector('.view').clientHeight); assert(debord<=1,'le carnet tient à l écran '+debord);
-    if (n!=='pc') { await p.click('.p-bar [data-act=search]'); await W(); await p.keyboard.type('santiano'); await p.click('#list .row'); await W(); assert.equal(await p.evaluate(()=>location.hash),'#/carnet/84','recherche depuis le carnet'); }
+    // carnet papier : même interface, la page imprimée à la place du texte
+    const h1=()=>p.textContent('.shead h1'), hash=()=>p.evaluate(()=>location.hash), tient=()=>p.evaluate(()=>{const v=document.querySelector('.view');return v.scrollHeight-v.clientHeight});
+    const image=()=>p.waitForFunction(()=>{const i=document.querySelector('.sheet img');return i&&i.complete&&i.naturalWidth>0&&i.style.width});
+    await p.click('[href="#/carnet"].door'); await W(); assert.equal(await p.locator('#list .row').count(),251,'liste du carnet papier'); if (n==='pc') await image();
+    await p.fill('#q','82'); await p.press('#q','Enter'); await W(); await image(); assert.equal(await hash(),'#/carnet/82-santiano'); assert.equal(await h1(),'Santiano');
+    assert((await p.getAttribute('.sheet img','src')).endsWith('/84.webp'),'bonne page'); assert(await tient()<=1,'la page tient à l écran '+await tient()); assert(await p.isVisible('#p-play'),'lecteur aussi dans le carnet papier');
+    const large=()=>p.evaluate(()=>document.querySelector('.sheet img').offsetWidth); const l0=await large(); await p.click('.sheet'); assert(await large()>l0*1.9,'agrandir'); await p.click('.sheet'); assert.equal(await large(),l0,'réduire');
+    await p.goto(U+'#/carnet/84'); await W(); assert.equal(await h1(),'Santiano','ancienne adresse du carnet papier');
+    await p.goto(U+'#/carnet/230-un-gai-luron-des-flandres'); await W(); assert.equal(await p.locator('.mates .chip').count(),3,'trois canons sur la page'); await p.click('.mates .chip >> nth=2'); await W(); assert.equal(await h1(),'J’entends les cornemuses');
+    await p.keyboard.press('ArrowRight'); await W(); assert.equal(await h1(),'Table alphabétique','tourner la page saute à la page suivante'); await p.keyboard.press('ArrowLeft'); await W(); assert.equal(await h1(),'Le cheval de Thomas');
+    if (n!=='pc') { await p.click('.shead [data-act=search]'); await W(); await p.keyboard.type('santiano'); await p.click('#list .row'); await W(); assert.equal(await hash(),'#/carnet/82-santiano','recherche depuis le carnet'); }
+    await p.goto(U+'#/chant/230-canons-de-veillee'); await W(); assert.equal(await h1(),'Le cheval de Thomas','ancienne adresse de la page 230');
     await p.goto(U+'#/chants'); await W();
+    assert(await p.evaluate(()=>{const a=document.querySelector('.searchbox').getBoundingClientRect(),b=document.querySelector('#list').getBoundingClientRect();return a.bottom<=b.top&&b.top-a.bottom<80&&Math.abs(a.left-b.left)<30}),'recherche juste au-dessus de la liste');
+    for (const [faute,titre] of [['santianno','Santiano'],['kergarioux','Kergariou'],['oh ma troupe','Ô ma troupe'],['le danae','La Danaé'],['cavalcde','La Cavalcade'],['youkaidi','Youkaïdi'],['lanksenets','Les Lansquenets'],['silvestric','Silvestrick'],['aurevoir camarade','Au revoir camarade'],['edelweis','L\'Edelweiss']]) { await p.fill('#q',faute); assert.equal(await p.textContent('#list .row b'),titre,'faute de frappe : '+faute); }
+    await p.fill('#q','zzzzzz'); assert.equal(await p.locator('#list .row').count(),0); await p.click('#q-clear'); assert.equal(await p.locator('#list .row').count(),228,'effacer');
     await p.fill('#q','promesse'); assert((await p.textContent('#list .row b')).includes('promesse'),'recherche titre');
     await p.fill('#q','fameux trois mats'); assert((await p.textContent('#list')).includes('Santiano'),'recherche paroles');
     await p.fill('#q','82'); assert.equal(await p.textContent('#list .row b'),'Santiano');
@@ -24,8 +34,11 @@ const { chromium } = require('playwright'); const assert=require('assert');
     }
     assert.equal(await p.locator('[data-mode=carnet]').count(),0,'plus d onglet Carnet');
     if (n!=='pc') { await p.click('.shead [data-act=search]'); await W(); assert(await p.isVisible('#q'),'bouton recherche'); assert.equal(await p.evaluate(()=>document.activeElement.id),'q'); await p.goto(U+'#/chant/82-santiano'); await W(); }
+    for (const id of ['75-au-trente-et-un-du-mois-d-aout','142-le-roy-renaud','228-hymne-a-la-joie']) { await p.goto(U+'#/chant/'+id); await p.click('[data-mode=partition]'); await p.waitForSelector('#score svg'); await W();
+      const d=await p.evaluate(()=>{const b=document.getElementById('score').getBoundingClientRect();return Math.max(...[...document.querySelectorAll('#score svg *')].filter(e=>e.getBBox).map(e=>e.getBoundingClientRect().right))-b.right}); assert(d<=0,n+' partition coupée '+id+' '+d); assert(await p.locator('#score .abcjs-lyric').count()>20,'paroles sous les notes '+id); }
+    await p.goto(U+'#/chant/82-santiano'); await p.click('[data-mode=paroles]'); await W();
     await p.click('[data-act=fav]'); await p.goto(U+'#/favoris'); await W(); assert.equal(await p.locator('#list .row').count(),1,'favoris');
-    await p.goto(U+'#/verifier'); await W(); assert.equal(await p.locator('.check').count(),11,'pistes à confirmer');
+    await p.goto(U+'#/verifier'); await W(); assert.equal(await p.locator('.check').count(),require('../../data/audio-a-confirmer.json').pistes.length,'pistes à confirmer');
     assert(await p.evaluate(()=>{const v=document.querySelector('.view');return v.scrollWidth-v.clientWidth})<=1,'vérification déborde');
     await p.click('.check [data-act=bad]'); await p.fill('.check input','https://youtu.be/abcdefghijk'); await p.press('.check input','Tab'); await W();
     await p.click('[data-act=report]'); assert((await p.inputValue('#report')).includes('mauvaise'),'rapport');

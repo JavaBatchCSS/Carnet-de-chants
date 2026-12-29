@@ -14,10 +14,16 @@
    "raison": "remplace un motet latin de Victoria (autres paroles)"
   },
   {
+   "page": 24,
+   "titre": "Ô Vierge immaculée",
+   "youtubeId": "QDqhNa3j_q8",
+   "raison": "remplace un autre cantique au début semblable ; premier vers identique dans le titre"
+  },
+  {
    "page": 26,
    "titre": "Ô ma troupe",
-   "youtubeId": "ysOU00W8iRk",
-   "raison": "remplace une vidéo qui refuse la lecture intégrée"
+   "youtubeId": "76xeScIQQ94",
+   "raison": "voix plus viriles demandées : camp de chefs de patrouille"
   },
   {
    "page": 38,
@@ -32,6 +38,12 @@
    "raison": "ajout : version de 1921, paroles à comparer"
   },
   {
+   "page": 83,
+   "titre": "Ceux qu’ont nommé les bancs",
+   "youtubeId": "hJoS4dV_7rM",
+   "raison": "chaîne préférée, choisie sur le titre"
+  },
+  {
    "page": 87,
    "titre": "Il était un petit navire",
    "youtubeId": "X5LjqNOLlKw",
@@ -44,10 +56,58 @@
    "raison": "ajout : titre seul, à comparer"
   },
   {
+   "page": 98,
+   "titre": "Monsieur de Charette",
+   "youtubeId": "Qc2TCsGD8IU",
+   "raison": "chaîne préférée, choisie sur le titre"
+  },
+  {
+   "page": 108,
+   "titre": "Les mouchoirs de Cholet",
+   "youtubeId": "f6hg8kS3Qqg",
+   "raison": "chaîne préférée, choisie sur le titre"
+  },
+  {
+   "page": 109,
+   "titre": "Chanson de l'armée de Charette",
+   "youtubeId": "jFo9-G3CUPk",
+   "raison": "chaîne préférée, choisie sur le titre"
+  },
+  {
+   "page": 110,
+   "titre": "Jean Cottereau",
+   "youtubeId": "uyNp9_8wLB8",
+   "raison": "chaîne préférée, choisie sur le titre"
+  },
+  {
+   "page": 114,
+   "titre": "La Saint Hubert",
+   "youtubeId": "YyEkOY6uP2o",
+   "raison": "chaîne préférée, choisie sur le titre"
+  },
+  {
    "page": 159,
    "titre": "Kergariou",
-   "youtubeId": "lv9GQDHSMlM",
-   "raison": "remplace la vidéo d’un camping"
+   "youtubeId": "hHwel50NhX4",
+   "raison": "chaîne préférée, choisie sur le titre"
+  },
+  {
+   "page": 169,
+   "titre": "Sarie Mares",
+   "youtubeId": "cyxbIIvt0Zk",
+   "raison": "chaîne préférée, choisie sur le titre"
+  },
+  {
+   "page": 174,
+   "titre": "La petite piste",
+   "youtubeId": "A2XjaFM0agQ",
+   "raison": "chaîne préférée, choisie sur le titre"
+  },
+  {
+   "page": 179,
+   "titre": "Contre les Viets",
+   "youtubeId": "0Ro97fHysDI",
+   "raison": "chaîne préférée, choisie sur le titre"
   },
   {
    "page": 183,
@@ -56,16 +116,58 @@
    "raison": "remplace une vidéo sur un tableau de Renoir"
   },
   {
+   "page": 190,
+   "titre": "L'Alsace et la Lorraine",
+   "youtubeId": "QIDIfzjggGw",
+   "raison": "chaîne préférée, choisie sur le titre"
+  },
+  {
+   "page": 192,
+   "titre": "L'Edelweiss",
+   "youtubeId": "kqiMhyeQ_rA",
+   "raison": "chaîne préférée, choisie sur le titre"
+  },
+  {
+   "page": 196,
+   "titre": "Cravate verte et képi blanc",
+   "youtubeId": "KGKJ9rGXUFE",
+   "raison": "chaîne préférée, choisie sur le titre"
+  },
+  {
+   "page": 213,
+   "titre": "Singing aye !",
+   "youtubeId": "OjMBH9__Qb0",
+   "raison": "ajout, choisi sur le titre"
+  },
+  {
+   "page": 218,
+   "titre": "Ma Guadeloupe",
+   "youtubeId": "BIRtz94iDPg",
+   "raison": "ajout, choisi sur le titre"
+  },
+  {
    "page": 220,
    "titre": "Les retrouvailles",
    "youtubeId": "67muAx0Jrs8",
    "raison": "remplace un podcast"
   },
   {
-   "page": 24,
-   "titre": "Ô Vierge immaculée",
-   "youtubeId": "QDqhNa3j_q8",
-   "raison": "remplace un autre cantique au début semblable ; premier vers identique dans le titre"
+   "page": 230,
+   "titre": "Le cheval de Thomas",
+   "youtubeId": "rLGFwjT0TaY",
+   "raison": "ajout, choisi sur le titre"
+  },
+  {
+   "page": 230,
+   "titre": "Un gai luron des Flandres",
+   "youtubeId": "8XDuTQ1wo4o",
+   "raison": "ajout, choisi sur le titre"
+  },
+  {
+   "page": 230,
+   "titre": "J’entends les cornemuses",
+   "youtubeId": "KdH2tWg2ypM",
+   "raison": "ajout, choisi sur le titre"
   }
  ]
 }

@@ -1,0 +1,155 @@
+{
+ "_doc": "Structure du carnet imprimé. parties : première page de chaque partie (titre de partie). decoupages : pages dont plusieurs chants n'ont qu'un titre commun ; blocs = numéros des couplets de la page (0 = premier). sansChant : pages du PDF sans chant, montrées seulement dans le carnet papier.",
+ "parties": [
+  [
+   6,
+   "Chants de prières"
+  ],
+  [
+   26,
+   "Chants scouts"
+  ],
+  [
+   70,
+   "Chants marins"
+  ],
+  [
+   98,
+   "Chants de la fleur de lys"
+  ],
+  [
+   114,
+   "Chants de Tradition"
+  ],
+  [
+   162,
+   "Chants de guerre"
+  ],
+  [
+   202,
+   "Chants de veillée"
+  ]
+ ],
+ "decoupages": [
+  {
+   "page": 230,
+   "ensemble": "Canons de veillée",
+   "chants": [
+    {
+     "titre": "Le cheval de Thomas",
+     "blocs": [
+      0
+     ]
+    },
+    {
+     "titre": "Un gai luron des Flandres",
+     "blocs": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "titre": "J’entends les cornemuses",
+     "blocs": [
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "sansChant": [
+  [
+   -1,
+   "Couverture"
+  ],
+  [
+   0,
+   "Page de garde"
+  ],
+  [
+   5,
+   "Chants de prières"
+  ],
+  [
+   25,
+   "Chants scouts"
+  ],
+  [
+   69,
+   "Chants marins"
+  ],
+  [
+   97,
+   "Chants de la fleur de lys"
+  ],
+  [
+   113,
+   "Chants de Tradition"
+  ],
+  [
+   160,
+   "Illustration"
+  ],
+  [
+   161,
+   "Chants de guerre"
+  ],
+  [
+   200,
+   "Illustration"
+  ],
+  [
+   201,
+   "Chants de veillée"
+  ],
+  [
+   231,
+   "Table alphabétique"
+  ],
+  [
+   232,
+   "Table alphabétique (suite)"
+  ],
+  [
+   233,
+   "Table alphabétique (suite)"
+  ],
+  [
+   234,
+   "Table alphabétique (suite)"
+  ],
+  [
+   235,
+   "Table alphabétique (suite)"
+  ],
+  [
+   236,
+   "Table thématique"
+  ],
+  [
+   237,
+   "Table thématique (suite)"
+  ],
+  [
+   238,
+   "Table thématique (suite)"
+  ],
+  [
+   239,
+   "Table thématique (suite)"
+  ],
+  [
+   240,
+   "Table thématique (suite)"
+  ],
+  [
+   242,
+   "Illustration"
+  ],
+  [
+   244,
+   "Achevé d’imprimer"
+  ]
+ ]
+}

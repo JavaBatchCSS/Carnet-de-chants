@@ -5,7 +5,8 @@
   "file": "36-chef-de-patrouille.abc",
   "source_url": "https://abcnotation.com/tunePage?a=tapazovaldoten.altervista.org/canzoni/cadet_rousselle/cadet_rousselle_abc/0001",
   "licence": "Traditionnel (domaine public) ; transcription G. M. Navillod (tapazovaldoten), licence non précisée dans le fichier",
-  "note": "Le carnet indique « Sur l'air de Cadet-Roussel » : air de Cadet Rousselle, sans paroles sous la portée."
+  "note": "Le carnet indique « Sur l'air de Cadet-Roussel » : air de Cadet Rousselle Paroles du carnet placées sous les notes par nos soins : à vérifier en chantant.",
+  "paroles": true
  },
  {
   "page": 37,
@@ -13,7 +14,8 @@
   "file": "37-chant-des-adieux.abc",
   "source_url": "https://de.wikipedia.org/wiki/Auld_Lang_Syne",
   "licence": "Air traditionnel écossais (domaine public) ; paroles françaises J. Sevin (mort en 1951) ; partition Wikipédia CC BY-SA 4.0",
-  "note": "Le rattachement à Auld Lang Syne est attesté par https://en.wikipedia.org/wiki/Auld_Lang_Syne (Sevin, 1920, « Ce n'est qu'un au revoir »). Le rythme français chanté peut différer légèrement."
+  "note": "Le rattachement à Auld Lang Syne est attesté par https://en.wikipedia.org/wiki/Auld_Lang_Syne (Sevin, 1920, « Ce n'est qu'un au revoir »). Le rythme français chanté peut différer légèrement. Paroles du carnet placées sous les notes par nos soins : à vérifier en chantant.",
+  "paroles": true
  },
  {
   "page": 73,
@@ -21,7 +23,8 @@
   "file": "73-la-danae.abc",
   "source_url": "http://anamnese.online.fr/site2/abc/davenson_ps.abc",
   "licence": "Air traditionnel (domaine public) ; transcription (c) Eric Forgeot, CC BY-NC-SA 2.0 FR",
-  "note": "D'après le Livre des chansons d'H. Davenson n°77. Paroles concordantes."
+  "note": "D'après le Livre des chansons d'H. Davenson n°77. Paroles concordantes. Paroles du carnet placées sous les notes par nos soins : à vérifier en chantant.",
+  "paroles": true
  },
  {
   "page": 74,
@@ -37,7 +40,8 @@
   "file": "75-au-trente-et-un-du-mois-d-aout.abc",
   "source_url": "http://anamnese.online.fr/site2/abc/davenson_ps.abc",
   "licence": "Air traditionnel (domaine public) ; transcription (c) Eric Forgeot, CC BY-NC-SA 2.0 FR",
-  "note": "Version Davenson n°14."
+  "note": "Version Davenson n°14. Paroles du carnet placées sous les notes par nos soins : à vérifier en chantant.",
+  "paroles": true
  },
  {
   "page": 76,
@@ -85,7 +89,8 @@
   "file": "103-la-marseillaise-des-blancs.abc",
   "source_url": "https://abcnotation.com/tunePage?a=serpent.serpentpublications.org/~lconrad/music/delisle/marseillaise/0000",
   "licence": "Rouget de Lisle (mort en 1836), domaine public ; transcription serpentpublications.org (L. Conrad)",
-  "note": "Mêmes paroles calquées sur La Marseillaise (« Aux armes Vendéens ») : air de La Marseillaise, sans paroles sous la portée."
+  "note": "Mêmes paroles calquées sur La Marseillaise (« Aux armes Vendéens ») : air de La Marseillaise Paroles du carnet placées sous les notes par nos soins : à vérifier en chantant.",
+  "paroles": true
  },
  {
   "page": 119,
@@ -93,7 +98,8 @@
   "file": "119-pelot-d-hennebont.abc",
   "source_url": "http://anamnese.online.fr/site2/abc/gallia_ps.abc",
   "licence": "Air traditionnel (domaine public) ; transcription (c) Eric Forgeot, CC BY-NC-SA 2.0 FR",
-  "note": "Source : « Tri Yann / Trad ». Tonalité d'origine indiquée en La bémol. Deux barres de mesure manquantes ajoutées."
+  "note": "Source : « Tri Yann / Trad ». Tonalité d'origine indiquée en La bémol. Deux barres de mesure manquantes ajoutées. Paroles du carnet placées sous les notes par nos soins : à vérifier en chantant.",
+  "paroles": true
  },
  {
   "page": 120,
@@ -109,7 +115,8 @@
   "file": "122-le-vieux-joe.abc",
   "source_url": "http://trillian.mit.edu/~jc/music/book/EverydaySongBook/186_Old_Black_Joe.abc",
   "licence": "Stephen Foster (mort en 1864), domaine public ; mélodie extraite de The Everyday Song Book (1927), transcription J. Chambers",
-  "note": "« Old Black Joe » : le refrain français en est la traduction (« J'entends leurs douces voix... vieux Joe »). Voix supérieure de l'harmonisation seulement. Une croche surnuméraire sans syllabe (mesure 2) retirée."
+  "note": "« Old Black Joe » : le refrain français en est la traduction (« J'entends leurs douces voix... vieux Joe »). Voix supérieure de l'harmonisation seulement. Une croche surnuméraire sans syllabe (mesure 2) retirée. Paroles du carnet placées sous les notes par nos soins : à vérifier en chantant.",
+  "paroles": true
  },
  {
   "page": 125,
@@ -125,7 +132,8 @@
   "file": "127-la-piemontaise.abc",
   "source_url": "http://anamnese.online.fr/site2/abc/davenson_ps.abc",
   "licence": "Air traditionnel (domaine public) ; transcription (c) Eric Forgeot, CC BY-NC-SA 2.0 FR",
-  "note": "Davenson n°55 « Le départ pour l'armée » : mêmes paroles (Que je suis à mon aise...)."
+  "note": "Davenson n°55 « Le départ pour l'armée » : mêmes paroles (Que je suis à mon aise...). Paroles du carnet placées sous les notes par nos soins : à vérifier en chantant.",
+  "paroles": true
  },
  {
   "page": 133,
@@ -141,7 +149,8 @@
   "file": "142-le-roy-renaud.abc",
   "source_url": "http://anamnese.online.fr/site2/abc/davenson_ps.abc",
   "licence": "Air traditionnel (domaine public) ; transcription (c) Eric Forgeot, CC BY-NC-SA 2.0 FR",
-  "note": "Davenson n°1 (Le Roi Renaud), deux phrases mélodiques. Une durée incohérente corrigée (fin de la 1re phrase)."
+  "note": "Davenson n°1 (Le Roi Renaud), deux phrases mélodiques. Une durée incohérente corrigée (fin de la 1re phrase). Paroles du carnet placées sous les notes par nos soins : à vérifier en chantant.",
+  "paroles": true
  },
  {
   "page": 145,
@@ -173,7 +182,8 @@
   "file": "156-cadet-rousselle.abc",
   "source_url": "https://abcnotation.com/tunePage?a=tapazovaldoten.altervista.org/canzoni/cadet_rousselle/cadet_rousselle_abc/0001",
   "licence": "Traditionnel (domaine public) ; transcription G. M. Navillod (tapazovaldoten), licence non précisée dans le fichier",
-  "note": "Recueil Plon 1858. Paroles concordantes."
+  "note": "Recueil Plon 1858. Paroles concordantes. Paroles du carnet placées sous les notes par nos soins : à vérifier en chantant.",
+  "paroles": true
  },
  {
   "page": 157,
@@ -181,7 +191,8 @@
   "file": "157-la-laine-des-moutons.abc",
   "source_url": "http://anamnese.online.fr/site2/abc/davenson_ps.abc",
   "licence": "Air traditionnel (domaine public) ; transcription (c) Eric Forgeot, CC BY-NC-SA 2.0 FR",
-  "note": "Davenson n°97. Barres de mesure mal placées dans la source, déplacées pour respecter 3/4 (notes inchangées)."
+  "note": "Davenson n°97. Barres de mesure mal placées dans la source, déplacées pour respecter 3/4 (notes inchangées). Paroles du carnet placées sous les notes par nos soins : à vérifier en chantant.",
+  "paroles": true
  },
  {
   "page": 169,
@@ -197,7 +208,8 @@
   "file": "213-singing-aye.abc",
   "source_url": "https://abcnotation.com/tunePage?a=trillian.mit.edu/~jc/music/abc/mirror/LesterBailey/melnets_big_abc_file/11835",
   "licence": "Traditionnel américain (domaine public) ; transcription F. Nordberg (musicaviva.com), licence non précisée",
-  "note": "Air de « She'll be coming round the mountain » ; https://www.mamalisa.com/?t=es&p=124 cite la version française « Elle descend de la montagne ». Sans paroles sous la portée."
+  "note": "Air de « She'll be coming round the mountain » ; https://www.mamalisa.com/?t=es&p=124 cite la version française « Elle descend de la montagne ». Paroles du carnet placées sous les notes par nos soins : à vérifier en chantant.",
+  "paroles": true
  },
  {
   "page": 228,
@@ -205,6 +217,7 @@
   "file": "228-hymne-a-la-joie.abc",
   "source_url": "https://fr.wikipedia.org/wiki/Ode_%C3%A0_la_joie",
   "licence": "Beethoven (mort en 1827), domaine public ; partition Wikipédia CC BY-SA 4.0",
-  "note": "Thème de la 9e symphonie. Les paroles françaises du carnet ne sont pas dans la source (pas de w:)."
+  "note": "Thème de la 9e symphonie. Les paroles françaises du carnet ne sont pas dans la source Paroles du carnet placées sous les notes par nos soins : à vérifier en chantant.",
+  "paroles": true
  }
 ]

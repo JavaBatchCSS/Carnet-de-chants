@@ -4,7 +4,7 @@ Application web (et installable sur téléphone) du carnet de chants : paroles, 
 
 ## La référence
 
-`Carnet chants version déf 2024.pdf` fait foi : numéros de page (page imprimée = page du PDF − 2), ordre, parties et découpage des paragraphes. L'accueil propose deux entrées : les chants (version interactive) et le carnet papier (`data/carnet/N.webp`, une image par page du PDF).
+`Carnet chants version déf 2024.pdf` fait foi : numéros de page (page imprimée = page du PDF − 2), ordre, parties et découpage des paragraphes. L'accueil propose deux entrées : les chants (version interactive) et le carnet papier. C'est la même interface (`state.paper` dans `assets/app.js`) : dans le carnet papier, l'image de la page (`data/carnet/N.webp`, une par page du PDF) remplace le texte, et les pages sans chant (couverture, tables…) s'ajoutent à la liste.
 
 ## Construire
 
@@ -14,7 +14,7 @@ python3 tools/verifier-pdf.py    # les paroles affichées correspondent-elles au
 python3 -m http.server 8765      # essayer en local
 node tools/tests/e2e.js          # essai de bout en bout (Playwright)
 node tools/tests/lecteur.js      # lecteur : publicité, son coupé, piste refusée
-node tools/tests/defilement.js   # défilement court et rapide
+node tools/tests/defilement.js   # défilement au doigt et au clavier
 ```
 
 `data/carnet-data.js` et `sw.js` sont générés : ne pas les modifier à la main.
@@ -22,6 +22,8 @@ node tools/tests/defilement.js   # défilement court et rapide
 | Pour changer… | Fichier |
 |---|---|
 | une piste audio | `public/audio-map.js` (ou l'éditeur `audio-editor.html`) |
+| un enregistrement MP3 | déposer le fichier dans `data/audio/`, l'ajouter à `data/audio-mp3.json` (il passe avant YouTube) |
+| les parties, une page qui réunit plusieurs chants | `data/structure.json` |
 | une parole qui diffère du PDF | `data/corrections.json` |
 | un chant ajouté hors carnet | `data/annexes.json` |
 | l'histoire d'un chant (avec ses sources) | `data/histoires.json` |
@@ -30,8 +32,9 @@ node tools/tests/defilement.js   # défilement court et rapide
 
 ## Règles
 
-- **Chants annexes** : numérotés A1, A2… et marqués « Annexe » ; ils ne changent jamais la pagination du carnet.
-- **Partitions** : uniquement recopiées d'une source vérifiable, pour des mélodies libres de droits. Jamais composées ni reconstituées de mémoire.
+- **Chants annexes** : rangés après une page du carnet (`"apres": 143`) et numérotés « 143 bis », « 143 ter », … « 143 decies », puis « 143 XI », « 143 XII »… Ils sont marqués « Annexe » et ne changent jamais la pagination. L'ordre du fichier donne le numéro : ajouter à la fin, ne pas réordonner.
+- **MP3** : seulement des enregistrements que l'on a le droit de diffuser (le dépôt est public).
+- **Partitions** : uniquement recopiées d'une source vérifiable, pour des mélodies libres de droits. Jamais composées ni reconstituées de mémoire. Les paroles sous les notes (`w:`) sont placées par nos soins, une syllabe par note ; si le placement n'est pas sûr, les paroles restent sous la partition.
 - **Histoires** : uniquement des faits sourcés.
 - **Pistes audio** : celles listées dans `data/audio-a-confirmer.json` ont été choisies sur leur titre, sans écoute. Réglages → « Vérifier les pistes » permet de les contrôler et de copier un rapport.
 
@@ -39,4 +42,6 @@ La version Google Apps Script (`gas/`) garde son ancienne interface ; la constru
 
 Pistes de secours : `data/audio-secours.json`, jouées seulement si YouTube refuse la piste principale dans le pays de l'utilisateur. Les refus rencontrés à l'écoute sont notés dans « Réglages > Vérifier les pistes > Refusées ici ». Ne pas charger toutes les pistes à la suite : YouTube peut alors bloquer l'appareil.
 
-Défilement : un geste court ou lent tourne une page, un geste vif en passe plusieurs (`flow` dans `assets/app.js`).
+Défilement : un geste tourne toujours une seule page ; des gestes vifs enchaînés accélèrent peu à peu (`PACE` dans `assets/app.js`), toucher l'écran arrête.
+
+Recherche : orthographe exacte d'abord, puis une ou deux fautes par mot (`search`, `near`).

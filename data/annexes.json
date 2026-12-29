@@ -1,4 +1,4 @@
 {
-  "_doc": "Chants ajoutés hors du carnet imprimé. Ils sont numérotés A1, A2… dans l'ordre de cette liste (ne pas réordonner), marqués « Annexe » et rangés à la fin de leur partie, sans toucher à la pagination du PDF. Modèle : { \"titre\": \"…\", \"partie\": \"Chants de marche\", \"paroles\": \"Refrain :\\n…\\n\\n1. …\", \"youtubeId\": \"\" }",
-  "chants": []
+ "_doc": "Chants ajoutés, absents du carnet imprimé. apres = page imprimée après laquelle le chant se range : il devient « 143 bis », puis « 143 ter », « 143 quater »… dans l'ordre de cette liste (ne pas réordonner). La partie est celle de la page. La pagination du carnet ne change pas. Modèle : { \"titre\": \"…\", \"apres\": 143, \"paroles\": \"Refrain :\\n…\\n\\n1. …\", \"youtubeId\": \"\", \"mp3\": \"\" }",
+ "chants": []
 }

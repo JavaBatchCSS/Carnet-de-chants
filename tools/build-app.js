@@ -1,7 +1,8 @@
 // Construit les données de l'application web à partir des sources du carnet.
 // Usage : node tools/build-app.js
 // Sources : gas/Data*.html (paroles reconstruites d'après le PDF), public/audio-map.js (pistes),
-//           data/audio-a-confirmer.json, data/histoires.json, data/partitions.json
+//           data/structure.json (parties, pages à plusieurs chants, pages sans chant),
+//           data/{audio-a-confirmer,audio-secours,audio-mp3,histoires,partitions,annexes,corrections}.json
 // Sorties : data/carnet-data.js, sw.js (version du cache)
 const fs = require('fs');
 const path = require('path');
@@ -46,9 +47,26 @@ function sectionsOf(html) {
 const problems = [];
 const spare = new Map(json('data/audio-secours.json').pistes.map((t) => [key(t.page, t.titre), t.youtubeId]));
 const ids = new Set();
-const songs = win.songs_index_data.map((e) => {
+const structure = json('data/structure.json');
+const partOf = (page) => structure.parties.filter(([p]) => p <= page).map(([, name]) => name).pop() || 'Textes';
+// Une page qui réunit plusieurs chants sous un titre commun devient plusieurs chants.
+const index = win.songs_index_data.flatMap((e) => {
+  const cut = structure.decoupages.find((d) => d.page === e.page && d.ensemble === e.title);
+  if (!cut) return [e];
+  const blocks = win.page_content_data[e.page].match(/<div class="verse nonum">[\s\S]*?<\/div>/g) || [];
+  const used = cut.chants.flatMap((c) => c.blocs);
+  if (used.length !== blocks.length || new Set(used).size !== blocks.length) problems.push(`page ${e.page} : ${blocks.length} couplets, ${used.length} répartis`);
+  return cut.chants.map((c) => ({ page: e.page, title: c.titre, group: cut.ensemble, html: `<div class="cols c2">${c.blocs.map((b) => blocks[b]).join('')}</div>` }));
+});
+const mp3s = new Map(json('data/audio-mp3.json').pistes.map((t) => [key(t.page, t.titre), t.fichier]));
+const mp3Path = (file) => {
+  const f = `data/audio/${file}`;
+  if (!fs.existsSync(path.join(root, f))) problems.push(`fichier audio absent : ${f}`);
+  return f.split('/').map(encodeURIComponent).join('/');
+};
+const songs = index.map((e) => {
   const page = e.page;
-  const sections = sectionsOf(win.page_content_data[page] || '');
+  const sections = e.html ? [{ title: e.title, body: e.html }] : sectionsOf(win.page_content_data[page] || '');
   const sec = sections.find((s) => s.title === e.title) || (sections.length === 1 ? sections[0] : null);
   const html = sec ? sec.body : win.page_content_data[page] || '';
   if (!sec) problems.push(`page ${page} : section « ${e.title} » introuvable`);
@@ -57,7 +75,9 @@ const songs = win.songs_index_data.map((e) => {
   ids.add(id);
   const track = (audio[page] || []).find((a) => a.title === e.title);
   const yt = track && /^[\w-]{11}$/.test(track.youtubeId) ? track.youtubeId : '';
-  const song = { id, page, title: e.title, section: e.sectionName || 'Textes', html, text: toText(html) };
+  const song = { id, page: String(page), base: page, title: e.title, section: partOf(page), html, text: toText(html) };
+  if (e.group) song.group = e.group;
+  if (mp3s.has(key(page, e.title))) song.mp3 = mp3Path(mp3s.get(key(page, e.title)));
   if (yt) song.yt = yt;
   if (yt && spare.has(key(page, e.title))) song.alt = spare.get(key(page, e.title));
   if (yt && toConfirm.has(key(page, e.title))) song.check = true;
@@ -69,7 +89,10 @@ const songs = win.songs_index_data.map((e) => {
   return song;
 });
 
-// Chants annexes : ajoutés hors PDF, numérotés A1, A2… et rangés à la fin de leur partie.
+// Chants annexes : ajoutés hors PDF, rangés juste après une page du carnet (« 143 bis », « 143 ter »…), sans changer la pagination.
+const SUFFIX = ['bis', 'ter', 'quater', 'quinquies', 'sexies', 'septies', 'octies', 'nonies', 'decies'];
+const roman = (n) => [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].reduce((out, [v, r]) => { while (n >= v) { out += r; n -= v; } return out; }, '');
+const suffix = (rank) => SUFFIX[rank] || roman(rank + 2);   // après « decies » (10e) viennent XI, XII…
 const escHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const lyricsHtml = (text) => text.trim().split(/\n\s*\n/).map((block) => {
   const lines = block.split('\n').map((l) => l.trim());
@@ -81,17 +104,18 @@ const lyricsHtml = (text) => text.trim().split(/\n\s*\n/).map((block) => {
   if (m) lines[0] = lines[0].slice(m[0].length);
   return `<div class="verse${m ? '' : ' nonum'}">${m ? `<span class="verse-number">${m[1]}.</span>` : ''}${lines.map(escHtml).join('<br>')}</div>`;
 }).join('');
-for (const [i, a] of json('data/annexes.json').chants.entries()) {
-  const label = `A${i + 1}`;
-  if (!a.titre || !a.partie || !a.paroles) { console.error(`annexe ${label} : titre, partie et paroles sont obligatoires`); process.exit(1); }
+const added = {};
+for (const a of json('data/annexes.json').chants) {
+  if (!a.titre || !a.paroles || !Number.isInteger(a.apres) || a.apres < 1 || a.apres > 230) { console.error(`annexe « ${a.titre || '?'} » : titre, paroles et apres (page 1 à 230) sont obligatoires`); process.exit(1); }
+  const rank = added[a.apres] = (added[a.apres] ?? -1) + 1;
+  const page = `${a.apres} ${suffix(rank)}`;
   const html = `<div class="cols c2">${lyricsHtml(a.paroles)}</div>`;
-  const song = { id: `${label.toLowerCase()}-${slug(a.titre)}`, page: label, annexe: true, title: a.titre, section: a.partie, html, text: toText(html) };
+  const song = { id: `${slug(page)}-${slug(a.titre)}`, page, base: a.apres, annexe: true, title: a.titre, section: partOf(a.apres), html, text: toText(html) };
   if (/^[\w-]{11}$/.test(a.youtubeId || '')) song.yt = a.youtubeId;
-  const last = songs.map((s) => s.section).lastIndexOf(a.partie);
-  if (last < 0) { console.error(`annexe ${label} : partie inconnue « ${a.partie} »`); process.exit(1); }
-  songs.splice(last + 1, 0, song);
+  if (a.mp3) song.mp3 = mp3Path(a.mp3);
+  songs.splice(songs.findLastIndex((s) => s.base <= a.apres) + 1, 0, song);
 }
-for (const [name, map] of [['histoire', histories], ['piste de secours', spare], ['partition', scores]]) {
+for (const [name, map] of [['mp3', mp3s], ['histoire', histories], ['piste de secours', spare], ['partition', scores]]) {
   for (const k of map.keys()) if (!songs.some((s) => key(s.page, s.title) === k)) problems.push(`${name} sans chant : ${k}`);
 }
 // Une piste dont le titre ne correspond à aucun chant de sa page serait perdue sans bruit.
@@ -102,8 +126,11 @@ for (const [page, tracks] of Object.entries(audio)) {
 }
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 
+// Pages du PDF sans chant (couverture, titres de partie, tables) : elles n'existent que dans le carnet papier.
+const pages = structure.sansChant.map(([base, title]) => ({ id: `page-${base}`, page: base > 0 ? String(base) : '', base, title, plain: true, section: base < 1 ? 'Ouverture' : base > 230 ? 'Tables' : partOf(title === 'Illustration' ? base : base + 1), html: '', text: '' }));
+
 const safe = (s) => s.replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-const out = `// Généré par tools/build-app.js — ne pas modifier à la main.\nwindow.CARNET=${safe(JSON.stringify({ songs }))};\n`;
+const out = `// Généré par tools/build-app.js — ne pas modifier à la main.\nwindow.CARNET=${safe(JSON.stringify({ songs, pages }))};\n`;
 fs.writeFileSync(path.join(root, 'data/carnet-data.js'), out);
 
 // La version du cache hors connexion change dès qu'un fichier de l'application change.
@@ -112,4 +139,4 @@ const version = crypto.createHash('sha1').update(files.map(read).join('\0')).dig
 fs.writeFileSync(path.join(root, 'sw.js'), read('tools/src/sw.js').replace('__VERSION__', version));
 
 const n = (f) => songs.filter(f).length;
-console.log(`${songs.length} chants · ${n((s) => s.yt)} avec audio · ${n((s) => s.score)} partitions · ${n((s) => s.history)} historiques`);
+console.log(`${songs.length} chants · ${n((s) => s.yt || s.mp3)} avec audio · ${n((s) => s.score)} partitions · ${n((s) => s.history)} historiques`);

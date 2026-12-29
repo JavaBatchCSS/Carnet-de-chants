@@ -15,7 +15,7 @@ def words(t):
 pages = collections.defaultdict(list)
 for s in data['songs']:
     if not s.get('annexe'):
-        pages[s['page']].append(s)
+        pages[s['base']].append(s)
 detail = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[1] == '--detail' else None
 ecarts = []
 with pdfplumber.open(pdf) as doc:
