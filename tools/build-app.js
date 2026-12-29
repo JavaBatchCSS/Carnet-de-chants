@@ -117,12 +117,16 @@ const lyricsHtml = (text) => text.trim().split(/\n\s*\n/).map((block) => {
 }).join('');
 const added = {};
 for (const a of json('data/annexes.json').chants) {
-  if (!a.titre || !a.paroles || !Number.isInteger(a.apres) || a.apres < 1 || a.apres > 230) { console.error(`annexe « ${a.titre || '?'} » : titre, paroles et apres (page 1 à 230) sont obligatoires`); process.exit(1); }
+  if (!a.titre || !(a.paroles || a.lienParoles) || !Number.isInteger(a.apres) || a.apres < 1 || a.apres > 230) { console.error(`annexe « ${a.titre || '?'} » : titre, paroles (ou lienParoles) et apres (page 1 à 230) sont obligatoires`); process.exit(1); }
   const rank = added[a.apres] = (added[a.apres] ?? -1) + 1;
   const page = `${a.apres} ${suffix(rank)}`;
-  const html = `<div class="cols c2">${lyricsHtml(a.paroles)}</div>`;
-  const song = { id: `${slug(page)}-${slug(a.titre)}`, page, base: a.apres, annexe: true, title: a.titre, section: partOf(a.apres), html, text: toText(html) };
+  const link = a.lienParoles;
+  const html = a.paroles ? `<div class="cols c2">${lyricsHtml(a.paroles)}</div>`
+    : `<div class="linked"><p>Ce chant de ${escHtml(a.auteur || 'son auteur')} est protégé : ses paroles ne peuvent pas être recopiées ici.</p><a class="btn" target="_blank" rel="noopener" href="${escHtml(link.url)}">${escHtml(link.nom)}</a></div>`;
+  const song = { id: `${slug(page)}-${slug(a.titre)}`, page, base: a.apres, annexe: true, title: a.titre, section: partOf(a.apres), html, text: a.paroles ? toText(html) : '' };
   if (/^[\w-]{11}$/.test(a.youtubeId || '')) song.yt = a.youtubeId;
+  if (a.secours) song.alt = a.secours;
+  if (a.histoire) song.history = { text: a.histoire, sources: a.sources || [] };
   if (a.mp3) song.mp3 = mp3Path(a.mp3);
   if (a.confirmer) song.check = true;
   extras(song);

@@ -1,4 +1,11 @@
 {
  "_doc": "Partitions protégées ou non reproductibles : seulement un lien vers une page qui les propose légalement. Modèle : { \"page\": 82, \"titre\": \"Santiano\", \"url\": \"https://…\", \"nom\": \"Partition chez l'éditeur\" }",
- "liens": []
+ "liens": [
+  {
+   "page": "221 bis",
+   "titre": "Bagare",
+   "url": "https://www.eke.eus/fr/culture-basque/chant-et-musique-basques/chant-choral/fonds-de-partitions-frederic-sorhaitz/bagare-4ve",
+   "nom": "Partition à l’Institut culturel basque"
+  }
+ ]
 }

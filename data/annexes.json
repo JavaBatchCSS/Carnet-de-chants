@@ -1,4 +1,83 @@
 {
- "_doc": "Chants ajoutés, absents du carnet imprimé. apres = page imprimée après laquelle le chant se range : il devient « 143 bis », puis « 143 ter », « 143 quater »… dans l'ordre de cette liste (ne pas réordonner). La partie est celle de la page. La pagination du carnet ne change pas. Modèle : { \"titre\": \"…\", \"apres\": 143, \"paroles\": \"Refrain :\\n…\\n\\n1. …\", \"youtubeId\": \"\", \"mp3\": \"\" }",
- "chants": []
+ "_doc": "Chants ajoutés, absents du carnet imprimé. apres = page imprimée après laquelle le chant se range : il devient « 143 bis », puis « 143 ter », « 143 quater »… dans l'ordre de cette liste (ne pas réordonner). La partie est celle de la page. La pagination du carnet ne change pas. Si les paroles sont protégées : pas de « paroles », mais « lienParoles » { url, nom }. « secours » = piste de rechange. Modèle : { \"titre\": \"…\", \"apres\": 143, \"paroles\": \"Refrain :\\n…\\n\\n1. …\", \"youtubeId\": \"\", \"mp3\": \"\" }",
+ "chants": [
+  {
+   "titre": "Rappelle-toi, Jeanne",
+   "apres": 13,
+   "paroles": "Refrain :\nRappelle-toi, rappelle-toi…\nRappelle-toi, rappelle-toi…\n\n1. Rappelle-toi, Jeanne, Domrémy, Chinon,\nOrléans, Reims et Rouen, où ton cœur fut pure hostie.\nFille de Dieu, sainte Pucelle, viens au secours\nDe la France au nom de Jésus et Marie.\nFrance, ô ma France, il faut élever\nJusqu’aux cieux ta patrie\nSi tu veux retrouver la vie\nEt que ton nom soit glorieux.\nLe Dieu vainqueur et clément\nA résolu de te sauver.\n\n2. Mais c’est par moi qu’il veut te racheter,\nViens à moi, je prie pour toi, je t’appelle, reviens à moi.\nFille de Dieu, sainte Pucelle, viens au secours\nDe la France au nom de Jésus et Marie.\nFrance, ô ma France, il faut élever\nJusqu’aux cieux ta patrie\nSi tu veux retrouver la vie\nEt que ton nom soit glorieux.\nLe Dieu vainqueur et clément\nA résolu de te sauver.",
+   "youtubeId": "Eg5nlWkGh3k",
+   "secours": "ic4p3F7bGiI",
+   "histoire": "Les paroles s’inspirent du dialogue entre la France et Jeanne d’Arc écrit par sainte Thérèse de l’Enfant-Jésus dans « Jeanne d’Arc accomplissant sa mission », pièce donnée au carmel de Lisieux le 21 janvier 1895. Le texte chanté en est une adaptation libre. L’air est celui de « Hey Tuttie Tatie », sur lequel Robert Burns écrivit « Scots Wha Hae » en 1793. Le chef de musique militaire Léonce Chomel en tira avant la Grande Guerre la « Marche des soldats de Robert Bruce ». La tradition veut que les Écossais l’aient jouée à l’entrée de Jeanne d’Arc dans Orléans en 1429, mais aucune source d’époque ne le confirme.",
+   "sources": [
+    {
+     "nom": "La Neuvaine, texte de sainte Thérèse",
+     "url": "https://www.laneuvaine.fr/dialogue-entre-la-france-et-jeanne-darc-par-saint-therese/"
+    },
+    {
+     "nom": "Archives du Carmel de Lisieux, RP 3",
+     "url": "https://archives.carmeldelisieux.fr/archive/jeanne-darc-accomplissant-sa-mission/"
+    },
+    {
+     "nom": "Theatrum Belli, origines de la marche",
+     "url": "https://theatrum-belli.com/les-origines-oubliees-de-la-marche-de-robert-bruce/"
+    },
+    {
+     "nom": "Wikipedia, Scots Wha Hae",
+     "url": "https://en.wikipedia.org/wiki/Scots_Wha_Hae"
+    }
+   ]
+  },
+  {
+   "titre": "Le corsaire de Saint-Malo",
+   "apres": 72,
+   "lienParoles": {
+    "url": "https://chantsdefrance.fr/repertoire/chants/le-corsaire-de-saint-malo/",
+    "nom": "Lire les paroles sur Chants de France"
+   },
+   "auteur": "Pierre Le Coustumer",
+   "youtubeId": "N-rsxSPAIWs",
+   "secours": "ZU5r82Ayo-c",
+   "histoire": "Souvent présentée comme traditionnelle, cette chanson a un auteur : Pierre Le Coustumer, paroles et musique. Elle figure sur l’album « Chants de marins » des Gabiers d’Artimon, daté du 24 mars 1989 sur Deezer. Les Marins d’Iroise l’ont aussi chantée, sur l’album « La mer est immense ». Elle raconte comment Jean, corsaire du roi à la jambe de bois, aborde une frégate anglaise déserte, où règne la peste.",
+   "sources": [
+    {
+     "nom": "Les Gaillards d’avant, crédits",
+     "url": "http://les-gaillards-d-avant.blogspot.com/p/le-groupe.html"
+    },
+    {
+     "nom": "Partitions-accordeon, relevé SACEM",
+     "url": "https://www.partitions-accordeon.com/demandes/le+corsaire+de+saint+malo"
+    },
+    {
+     "nom": "Deezer, album des Gabiers d’Artimon",
+     "url": "https://www.deezer.com/fr/album/142548032"
+    }
+   ]
+  },
+  {
+   "titre": "Bagare",
+   "apres": 221,
+   "lienParoles": {
+    "url": "https://paysbasqueavant.blogspot.com/2025/01/une-nouvelle-chanson-bagare.html",
+    "nom": "Lire les paroles et la traduction"
+   },
+   "auteur": "Bittor Kapanaga et Gontzal Mendibil",
+   "youtubeId": "UuZ_oRuTMiQ",
+   "secours": "C3kaxVewa6E",
+   "histoire": "« Bagare » (« nous sommes ») a été créé en décembre 1974 à Oleta (Aramaio), près d’Otxandio, par Bittor Kapanaga pour les paroles et Gontzal Mendibil pour la musique. Le texte joue sur les formes que prend « nous sommes » dans les dialectes basques et chante l’unité de la langue. Mendibil l’enregistra avec Xeberri en novembre 1975 pour le disque « Zaurietatik dario ». Il est devenu un hymne de la langue et de l’identité basques.",
+   "sources": [
+    {
+     "nom": "Argia, les 50 ans de Bagare",
+     "url": "https://www.argia.eus/albistea/bagare-kantaren-50-urteurrena"
+    },
+    {
+     "nom": "Wikipédia en basque, Bagare",
+     "url": "https://eu.wikipedia.org/wiki/Bagare"
+    },
+    {
+     "nom": "Pays basque d’antan",
+     "url": "https://paysbasqueavant.blogspot.com/2025/01/une-nouvelle-chanson-bagare.html"
+    }
+   ]
+  }
+ ]
 }

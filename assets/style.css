@@ -123,6 +123,7 @@ a{color:var(--accent)}
 .note{font-size:13px;color:var(--muted)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
 .card h2{margin:0 0 8px;font-size:15px;color:var(--accent)}
+.linked{font:16px var(--ui)}
 .story{margin:14px 0 0}
 .story h2{font:700 18px var(--serif)}
 .story summary{cursor:pointer;font-size:13px;color:var(--muted)}

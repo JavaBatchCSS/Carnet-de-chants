@@ -11,7 +11,7 @@ const { chromium } = require('playwright'); const assert=require('assert');
     // carnet papier : même interface, la page imprimée à la place du texte
     const h1=()=>p.textContent('.shead h1'), hash=()=>p.evaluate(()=>location.hash), tient=()=>p.evaluate(()=>document.querySelector('.sheet').getBoundingClientRect().bottom-document.querySelector('.view').getBoundingClientRect().bottom);
     const image=()=>p.waitForFunction(()=>{const i=document.querySelector('.sheet img');return i&&i.complete&&i.naturalWidth>0&&i.style.width});
-    await p.click('[href="#/carnet"].door'); await W(); assert.equal(await p.locator('#list .row').count(),251,'liste du carnet papier'); if (n==='pc') await image();
+    await p.click('[href="#/carnet"].door'); await W(); assert.equal(await p.locator('#list .row').count(),254,'liste du carnet papier'); if (n==='pc') await image();
     await p.fill('#q','82'); await p.press('#q','Enter'); await W(); await image(); assert.equal(await hash(),'#/carnet/82-santiano'); assert.equal(await h1(),'Santiano');
     assert((await p.getAttribute('.sheet img','src')).endsWith('/84.webp'),'bonne page'); assert(await tient()<=1,'la page tient à l écran '+await tient()); assert(await p.isVisible('#p-play'),'lecteur aussi dans le carnet papier');
     const large=()=>p.evaluate(()=>document.querySelector('.sheet img').offsetWidth); const l0=await large(); await p.click('.sheet'); assert(await large()>l0*1.9,'agrandir'); await p.click('.sheet'); assert.equal(await large(),l0,'réduire');
@@ -23,7 +23,7 @@ const { chromium } = require('playwright'); const assert=require('assert');
     await p.goto(U+'#/chants'); await W();
     assert(await p.evaluate(()=>{const a=document.querySelector('.searchbox').getBoundingClientRect(),b=document.querySelector('#list').getBoundingClientRect();return a.bottom<=b.top&&b.top-a.bottom<80&&Math.abs(a.left-b.left)<30}),'recherche juste au-dessus de la liste');
     for (const [faute,titre] of [['santianno','Santiano'],['kergarioux','Kergariou'],['oh ma troupe','Ô ma troupe'],['le danae','La Danaé'],['cavalcde','La Cavalcade'],['youkaidi','Youkaïdi'],['lanksenets','Les Lansquenets'],['silvestric','Silvestrick'],['aurevoir camarade','Au revoir camarade'],['edelweis','L\'Edelweiss']]) { await p.fill('#q',faute); assert.equal(await p.textContent('#list .row b'),titre,'faute de frappe : '+faute); }
-    await p.fill('#q','zzzzzz'); assert.equal(await p.locator('#list .row').count(),0); await p.click('#q-clear'); assert.equal(await p.locator('#list .row').count(),228,'effacer');
+    await p.fill('#q','zzzzzz'); assert.equal(await p.locator('#list .row').count(),0); await p.click('#q-clear'); assert.equal(await p.locator('#list .row').count(),231,'effacer');
     await p.fill('#q','promesse'); assert((await p.textContent('#list .row b')).includes('promesse'),'recherche titre');
     await p.fill('#q','fameux trois mats'); assert((await p.textContent('#list')).includes('Santiano'),'recherche paroles');
     await p.fill('#q','82'); assert.equal(await p.textContent('#list .row b'),'Santiano');
