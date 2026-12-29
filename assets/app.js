@@ -214,7 +214,7 @@ function renderSong() {
       : '<div class="empty">' + (s.scoreLink ? '<p>Cette partition n’est pas libre de droits : on ne peut pas la recopier ici, mais elle existe ailleurs.</p><a class="btn" target="_blank" rel="noopener" href="' + esc(s.scoreLink.url) + '">' + icon('ext') + esc(s.scoreLink.nom || 'Voir la partition') + '</a>' : 'Pas encore de partition vérifiée pour ce chant.') + '</div>';
   }
 
-  view.innerHTML = '<article class="page song"><header class="shead">' +
+  view.innerHTML = '<article class="page song' + (mode === 'partition' ? ' notes' : '') + '"><header class="shead">' +
     '<a class="ibtn back" href="' + home() + '" aria-label="Retour à la liste">' + icon('back') + '</a>' +
     '<div class="h"><h1>' + esc(s.title) + '</h1><p>' + (s.annexe ? '<span class="badge">Annexe</span> ' : '') + (s.page ? 'Page ' + esc(s.page) + ' · ' : '') + '<span class="sec">' + esc(s.section) + '</span>' + '</p></div>' +
     (s.plain ? '' : '<button type="button" class="ibtn" data-act="fav" aria-pressed="' + favs.has(s.id) + '" aria-label="Favori">' + icon('star') + '</button>') +
@@ -294,23 +294,25 @@ function drawScore(s) { loadAbc().then(function () { layScore(s); }).catch(funct
 /* Met toute la partition à l'écran, sans défiler. On essaie, du plus grand au plus petit :
    1. tous les couplets empilés sous les notes ; 2. le refrain et le premier couplet notés, les autres en texte à côté ou dessous.
    Si rien ne tient en restant lisible, on garde la deuxième forme et on fait défiler. */
-var LYRIC = 15;   // en points : 20 pixels avant réduction
+var LYRIC = 15;   // en points : 20 pixels avant réduction ; sur téléphone, notes un peu plus petites que les paroles
 function layScore(s) {
   var box = $('score'), rest = $('rest');
   if (!box || !window.ABCJS || state.song !== s) return;
-  var sing = box.closest('.sing'), small = phone(), blocks = [].slice.call(rest.querySelectorAll('.verse,.refrain'));
+  var sing = box.closest('.sing'), small = phone(), lyric = small ? 18 : LYRIC, blocks = [].slice.call(rest.querySelectorAll('.verse,.refrain'));
   var room = view.clientHeight - (sing.getBoundingClientRect().top - view.getBoundingClientRect().top + view.scrollTop) - parseFloat(getComputedStyle(sing.closest('.page')).paddingBottom) - 6;
   var notes = function (abc) {   // nombre moyen de notes par mesure : décide du nombre de mesures par ligne
     var m = abc.split('\n').filter(function (l) { return l && !/^[A-Za-z]:/.test(l); }).join(' ').replace(/"[^"]*"|![^!]*!|\{[^}]*\}|\[[A-Z]:[^\]]*\]/g, '');
     return (m.match(/[A-Ga-gz]/g) || []).length / Math.max(1, (m.match(/\|/g) || []).length);
   };
+  // une espace insécable après chaque fin de mot : les mots ne se touchent jamais, même serrés
+  var airy = function (abc) { return abc.replace(/^w:.*$/gm, function (l) { return l.replace(/([^\s*_|~-])(?=\s|$)/g, function (c, x, i) { return i < 2 ? c : c + '~'; }); }); };
   var draw = function (abc, px, m) {   // px : taille des paroles à l'écran
-    var sw = Math.round((box.clientWidth - 4) * LYRIC * 4 / 3 / px) - 12;
-    window.ABCJS.renderAbc(box, abc.replace(/^T:.*\n/gm, ''), {
-      visualTranspose: state.transpose, staffwidth: sw, add_classes: true, responsive: 'resize',
+    var sw = Math.round((box.clientWidth - 4) * lyric * 4 / 3 / px) - 12;
+    window.ABCJS.renderAbc(box, airy(abc).replace(small ? /^[TQ]:.*\n/gm : /^T:.*\n/gm, ''), {
+      visualTranspose: state.transpose, staffwidth: sw, add_classes: true, responsive: 'resize', selectTypes: false,   // toucher la partition ne colore plus une note
       paddingtop: 2, paddingbottom: 0, paddingleft: 4, paddingright: 4,
-      format: { vocalfont: 'Georgia ' + LYRIC + ' normal', staffsep: 24, sysstaffsep: 20, musicspace: 0, vocalspace: 0 },
-      wrap: { minSpacing: 1.2, maxSpacing: 2.6, preferredMeasuresPerLine: Math.max(1, Math.round((sw - 50) / (m * (/\nw:/.test(abc) ? 40 : 26)))) }
+      format: { vocalfont: 'Georgia ' + lyric + ' normal', staffsep: small ? 20 : 24, sysstaffsep: small ? 16 : 20, musicspace: 0, vocalspace: 0 },
+      wrap: { minSpacing: small ? 1 : 1.2, maxSpacing: 2.6, preferredMeasuresPerLine: Math.max(1, Math.round((sw - 50) / (m * (/\nw:/.test(abc) ? (small ? 32 : 40) : 26)))) }
     });
   };
   var show = function (cover) { blocks.forEach(function (b, i) { b.hidden = cover.indexOf(i) >= 0; }); rest.hidden = blocks.length > 0 && cover.length >= blocks.length; };

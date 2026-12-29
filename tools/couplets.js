@@ -17,6 +17,7 @@ function cut(word) {
     if (w[i] === 'u' && w[i - 1] === 'q') { i++; continue; }
     if (w[i] === 'u' && /[qg]/.test(w[i - 1] || '') && isV(w[i + 1]) && !(w[i - 1] === 'g' && i + 1 === w.length - 1 && /^[^aeiouy]*$/.test(w.slice(0, i - 1)))) { i++; continue; }
     if (w[i] === 'e' && w[i - 1] === 'g' && /[aoâ]/.test(w[i + 1] || '')) { i++; continue; }
+    if (/^pays/.test(w.slice(i - 1))) { nuc.push({ from: i, to: i + 1 }, { from: i + 1, to: i + 2 }); i += 2; continue; }   // pa-ys
     const n = NUCLEI.find((x) => w.startsWith(x, i)) || w[i];
     nuc.push({ from: i, to: i + n.length }); i += n.length;
   }
@@ -96,7 +97,13 @@ function dist(a, b) {
   for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = q; }
   return p[b.length];
 }
-const strip = (h) => h.replace(/<[^>]*>/g, '').replace(/\b31\b/, 'trente et un').replace(/&amp;/g, '&').replace(/&[a-z]+;/g, ' ').replace(/\((bis|ter|x\s*\d|\d\s*x|\d\s*fois)\)/gi, ' ').replace(/\bbis\b/gi, ' ').trim();
+// Distance entre un vers et le passage le plus ressemblant de la partition.
+function near(p, t) {
+  let q = new Array(t.length + 1).fill(0);
+  for (let i = 1; i <= p.length; i++) { const r = [i]; for (let j = 1; j <= t.length; j++) r[j] = Math.min(q[j] + 1, r[j - 1] + 1, q[j - 1] + (p[i - 1] !== t[j - 1])); q = r; }
+  return Math.min(...q);
+}
+const strip = (h) => h.replace(/<[^>]*>/g, '').replace(/\b31\b/, 'trente et un').replace(/\bXVI\b/, 'seize').replace(/&amp;/g, '&').replace(/&[a-z]+;/g, ' ').replace(/\((bis|ter|x\s*\d|\d\s*x|\d\s*fois)\)/gi, ' ').replace(/\bbis\b/gi, ' ').trim();
 
 function blocksOf(html) {
   const out = [], re = /<div class="(verse|refrain)(?: [^"]*)?">/g; let m;
@@ -109,6 +116,22 @@ function blocksOf(html) {
   return out;
 }
 
+/* Le carnet ne coupe pas toujours les vers au même endroit : on recolle des vers voisins pour en avoir autant que le modèle. */
+function regroup(lines, n, mine, place) {
+  if (lines.length === n) return lines;
+  if (lines.length < n) return null;
+  const go = (i, k) => {
+    if (k === n) return i === lines.length ? [] : null;
+    for (let j = i + 1; j <= lines.length - (n - k - 1); j++) {
+      const t = lines.slice(i, j).join(' '), all = mine.filter((s) => s.k === k);
+      if (!all.every((s) => place(s, t))) continue;
+      const r = go(j, k + 1); if (r) return [t, ...r];
+    }
+    return null;
+  };
+  return go(0, 0);
+}
+
 /* Renvoie { abc, abcAll, verses: [n° des couplets empilés], inScore: [blocs déjà sur la partition], inAll: [...] } */
 function stack(abc, html) {
   const blocks = blocksOf(html), rows = abc.split('\n'), wl = [];
@@ -116,7 +139,7 @@ function stack(abc, html) {
   const S = []; wl.forEach((w, a) => w.t.forEach((t, b) => { if (t.s) S.push({ ...t, a, b, k: bare(t.s) }); }));
   const res = { verses: [], inScore: [], inAll: [] };
   if (!S.length || !blocks.length) return res;
-  const vs = blocks.map((b, i) => ({ ...b, i })).filter((b) => b.kind === 'verse'), refs = blocks.map((b, i) => ({ ...b, i })).filter((b) => b.kind === 'refrain');
+  const vs = blocks.map((b, i) => ({ ...b, i })).filter((b) => b.kind === 'verse' && b.lines.length), refs = blocks.map((b, i) => ({ ...b, i })).filter((b) => b.kind === 'refrain');
   /* Découpe la suite de syllabes de la partition en vers du carnet (programmation dynamique) :
      un vers peut être répété, un passage absent du carnet est sauté. */
   const segment = (first) => {
@@ -149,25 +172,39 @@ function stack(abc, html) {
   const same = (b) => blocks.map((x, i) => [x, i]).filter(([x]) => x.kind === b.kind && dist(bare(x.lines.join('')), bare(b.lines.join(''))) <= bare(b.lines.join('')).length * 0.06).map(([, i]) => i);
   if (has(first)) res.inScore.push(...same(first));
   if (refs[0] && has(refs[0])) res.inScore.push(...same(refs[0]));
+  // Tout autre bloc déjà chanté sous les notes ne doit pas être répété en texte.
+  const sung = S.map((t) => t.k).join('');
+  const share = (b, tol) => b.lines.filter((l) => { const p = bare(l); return /…|\.\.\./.test(l) ? false : near(p, sung) <= p.length * tol; }).length / b.lines.length;
+  blocks.forEach((b, i) => {
+    if (!b.lines.length || res.inScore.includes(i)) return;
+    if (share(b, 0.15) === 1 || (b === blocks.find((x) => x.kind === b.kind && x.lines.length) && share(b, 0.3) >= 0.8)) res.inScore.push(...same(b).filter((x) => !res.inScore.includes(x)));
+  });
   res.inAll = res.inScore.slice();
   if (!has(first)) { res.why = '1er couplet non reconnu'; return res; }
   const mine = seg.filter((s) => s.b === first), extra = [];
+  const place = (s, line) => {
+    const slots = S.slice(s.from, s.to), end = slots[slots.length - 1];
+    const lw = first.lines[s.k].replace(/[^\wà-ÿœ’']+$/i, '').split(/[\s-]+/).pop(), c = cut(lw);
+    const fem = !!(c && c[c.length - 1].mute && bare(end.s).length <= 5 && /e(s|nt)?$/.test(bare(end.s)) && slots.length > 1 && slots[slots.length - 2].hy);
+    return fit(line, slots.length, fem);
+  };
   for (const v of vs.slice(vs.indexOf(first) + 1)) {
     if (res.inScore.includes(v.i)) continue;
-    if (v.lines.length !== first.lines.length) { res.why = `${first.lines.length} vers contre ${v.lines.length} : ${first.lines.join(' / ')} || ${v.lines.join(' / ')}`; break; }    // on n'empile que des couplets qui se suivent
+    const vl = regroup(v.lines, first.lines.length, mine, (s, l) => place(s, l));
+    if (!vl) { res.why = `${first.lines.length} vers contre ${v.lines.length} : ${first.lines.join(' / ')} || ${v.lines.join(' / ')}`; break; }    // on n'empile que des couplets qui se suivent
     const put = {}; let ok = true;
     for (const s of mine) {
-      const slots = S.slice(s.from, s.to), end = slots[slots.length - 1];
-      const lw = first.lines[s.k].replace(/[^\wà-ÿœ’']+$/i, '').split(/[\s-]+/).pop(), c = cut(lw);
-      const fem = !!(c && c[c.length - 1].mute && bare(end.s).length <= 5 && /e(s|nt)?$/.test(bare(end.s)) && slots.length > 1 && slots[slots.length - 2].hy);
-      const f = fit(v.lines[s.k], slots.length, fem);
-      if (!f) { ok = false; res.why = (res.why || '') + ` ${vs.indexOf(v) + 1}:« ${v.lines[s.k]} »/${slots.length}`; break; }
+      const slots = S.slice(s.from, s.to);
+      const f = place(s, vl[s.k]);
+      if (!f) { ok = false; res.why = (res.why || '') + ` ${vs.indexOf(v) + 1}:« ${vl[s.k]} »/${slots.length}`; break; }
       slots.forEach((t, x) => { put[t.a + ',' + t.b] = f[x]; });
     }
     if (!ok) break;
     extra.push({ v, put });
   }
-  if (!extra.length) return res;
+  // Tout ou rien : on n'empile que si tous les couplets y tiennent, pour ne pas mêler couplets sous les notes et couplets à part.
+  const done = [...res.inScore, ...extra.map(({ v }) => v.i)];
+  if (!extra.length || vs.some((v) => !done.includes(v.i))) return res;
   const out = rows.slice();
   wl.forEach((w, a) => {
     const lines = extra.map(({ put }) => 'w: ' + w.t.map((t, b) => {

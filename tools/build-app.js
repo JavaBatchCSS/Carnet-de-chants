@@ -61,6 +61,7 @@ function extras(song) {
   if (song.score && song.score.abc) {
     // Les autres couplets se placent sous les notes quand leurs syllabes tombent juste ; « cover » : ce qu'il n'y a plus à écrire dessous.
     const c = stack(song.score.abc, song.html);
+    (s.couvre || []).forEach((i) => [c.inScore, c.inAll].forEach((t) => { if (!t.includes(i)) t.push(i); }));   // blocs signalés à la main
     song.score.cover = c.inScore;
     if (c.abcAll) Object.assign(song.score, { all: c.abcAll, verses: c.verses, coverAll: c.inAll });
   }
