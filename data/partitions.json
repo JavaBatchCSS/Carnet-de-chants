@@ -785,5 +785,122 @@
   "licence": "Paroles : Théodore Botrel (1868-1925) ; musique : Georges Marietti (1852-1902)",
   "note": "Mélodie recopiée par nos soins d’après un recueil ancien.",
   "paroles": true
+ },
+ {
+  "page": "70",
+  "title": "Hardi les gars !",
+  "file": "70-hardi-les-gars.abc",
+  "source_url": "https://archive.org/details/chantons-la-mer-ed.-ouvrieres-dvg",
+  "licence": "Traditionnel",
+  "note": "Mélodie recopiée par nos soins d’après un recueil ancien.",
+  "paroles": true
+ },
+ {
+  "page": "72",
+  "title": "Le Capitaine de Saint-Malo",
+  "file": "72-le-capitaine-de-saint-malo.abc",
+  "source_url": "https://musicanet.org/robokopp/french/stmalo.htm",
+  "licence": "Traditionnel (Bretagne)",
+  "note": "Paroles placées sous les notes par nos soins.",
+  "paroles": true
+ },
+ {
+  "page": "77",
+  "title": "Les marins de Groix",
+  "file": "77-les-marins-de-groix.abc",
+  "source_url": "https://archive.org/details/chantons-la-mer-ed.-ouvrieres-dvg",
+  "licence": "Traditionnel",
+  "note": "Mélodie recopiée par nos soins d’après un recueil ancien.",
+  "paroles": true
+ },
+ {
+  "page": "85",
+  "title": "Quand je suis parti de La Rochelle",
+  "file": "85-quand-je-suis-parti-de-la-rochelle.abc",
+  "source_url": "https://archive.org/details/chantons-la-mer-ed.-ouvrieres-dvg",
+  "licence": "Traditionnel",
+  "note": "Mélodie recopiée par nos soins d’après un recueil ancien.",
+  "paroles": true
+ },
+ {
+  "page": "86",
+  "title": "Belle Virginie",
+  "file": "86-belle-virginie.abc",
+  "source_url": "https://archive.org/details/chantons-la-mer-ed.-ouvrieres-dvg",
+  "licence": "Traditionnel",
+  "note": "Mélodie recopiée par nos soins d’après un recueil ancien.",
+  "paroles": true
+ },
+ {
+  "page": "89",
+  "title": "Qui peut faire de la voile sans vent",
+  "file": "89-qui-peut-faire-de-la-voile-sans-vent.abc",
+  "source_url": "https://archive.org/details/se-former-a-l-enseignement-musical",
+  "licence": "Traditionnel suédois (« Vem kan segla förutan vind »)",
+  "note": "Mélodie recopiée par nos soins d’après un recueil ancien.",
+  "paroles": true
+ },
+ {
+  "page": "90",
+  "title": "Cruelle berceuse",
+  "file": "90-cruelle-berceuse.abc",
+  "source_url": "https://archive.org/details/chantons-la-mer-ed.-ouvrieres-dvg",
+  "licence": "Théodore Botrel (1868-1925), paroles et musique",
+  "note": "Mélodie recopiée par nos soins d’après un recueil ancien.",
+  "paroles": true
+ },
+ {
+  "page": "93",
+  "title": "Chantons pour passer le temps",
+  "file": "93-chantons-pour-passer-le-temps.abc",
+  "source_url": "https://musicanet.org/robokopp/french/chantons.htm",
+  "licence": "Traditionnel (Normandie)",
+  "note": "Mélodie recopiée par nos soins d’après un recueil ancien.",
+  "paroles": true
+ },
+ {
+  "page": "95",
+  "title": "Chant des Corsaires",
+  "file": "95-chant-des-corsaires.abc",
+  "source_url": "https://musicanet.org/robokopp/french/sontdesh.htm",
+  "licence": "Traditionnel (Flandres)",
+  "note": "Paroles placées sous les notes par nos soins.",
+  "paroles": true
+ },
+ {
+  "page": "98",
+  "title": "Monsieur de Charette",
+  "file": "98-monsieur-de-charette.abc",
+  "source_url": "https://archive.org/details/revolutionnarypa0000unse",
+  "licence": "Paul Féval (1853) ; harmonisation Maurice Duhamel (mort en 1940)",
+  "note": "Mélodie recopiée par nos soins d’après un recueil ancien.",
+  "paroles": true
+ },
+ {
+  "page": "101",
+  "title": "Le petit Grégoire",
+  "file": "101-le-petit-gregoire.abc",
+  "source_url": "https://archive.org/details/leschansonsdespe00botr",
+  "licence": "Théodore Botrel (1868-1925), paroles et musique",
+  "note": "Mélodie recopiée par nos soins d’après un recueil ancien.",
+  "paroles": true
+ },
+ {
+  "page": "105",
+  "title": "La chasse aux loups",
+  "file": "105-la-chasse-aux-loups.abc",
+  "source_url": "https://archive.org/details/chansonsdescloch00botr",
+  "licence": "Théodore Botrel (1868-1925) ; « vieil air populaire recueilli par Botrel »",
+  "note": "Mélodie recopiée par nos soins d’après un recueil ancien.",
+  "paroles": true
+ },
+ {
+  "page": "108",
+  "title": "Les mouchoirs de Cholet",
+  "file": "108-les-mouchoirs-de-cholet.abc",
+  "source_url": "https://archive.org/details/chansonsensabots00botr",
+  "licence": "Théodore Botrel (1868-1925), paroles et musique",
+  "note": "Mélodie recopiée par nos soins d’après un recueil ancien.",
+  "paroles": true
  }
 ]
