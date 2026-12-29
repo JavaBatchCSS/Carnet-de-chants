@@ -44,22 +44,6 @@
   "paroles": true
  },
  {
-  "page": 76,
-  "title": "Les trois marins de Groix",
-  "file": "76-les-trois-marins-de-groix.abc",
-  "source_url": "https://abcnotation.com/tunePage?a=trillian.mit.edu/~jc/music/abc/mirror/diato.ifrance.com/Les3MarinsDeGroix_1/0000",
-  "licence": "Air traditionnel (domaine public) ; transcription Bernard Loffet, licence non précisée",
-  "note": "Mélodie extraite d'une tablature diatonique (basses retirées, notes tenues sur les basses). Titre identique, pas de paroles dans la source : à écouter."
- },
- {
-  "page": 82,
-  "title": "Santiano",
-  "file": "82-santiano.abc",
-  "source_url": "https://abcnotation.com/tunePage?a=trillian.mit.edu/~jc/music/abc/mirror/diato.ifrance.com/Santiano_1/0000",
-  "licence": "Air traditionnel (domaine public) ; transcription Bernard Loffet, licence non précisée",
-  "note": "Air traditionnel de marin (Santiano), mélodie extraite d'une tablature diatonique (basses retirées). La version française de H. Aufray est sous droits : paroles non mises, à confirmer."
- },
- {
   "page": 83,
   "title": "Ceux qu’ont nommé les bancs",
   "file": "83-ceux-qu-ont-nomme-les-bancs.abc",
@@ -137,14 +121,6 @@
   "couvre": [
    0
   ]
- },
- {
-  "page": 133,
-  "title": "Les gars de Locminé",
-  "file": "133-les-gars-de-locmine.abc",
-  "source_url": "https://abcnotation.com/tunePage?a=trillian.mit.edu/~jc/music/abc/mirror/diato.ifrance.com/LesgarsdeLocmin_1/0000",
-  "licence": "Air traditionnel (domaine public) ; transcription Bernard Loffet, licence non précisée",
-  "note": "Mélodie extraite d'une tablature diatonique (basses retirées). Titre identique, pas de paroles dans la source. Une autre variante (Orain 1902) existe."
  },
  {
   "page": 142,
@@ -925,6 +901,15 @@
   "source_url": "https://archive.org/details/chantsetchansons01dupo",
   "licence": "Pierre Dupont (1821-1870), air du Chant des ouvriers, 1846",
   "note": "Air du « Chant des ouvriers » de Pierre Dupont, recopié par nos soins ; paroles du carnet placées sous les notes.",
+  "paroles": true
+ },
+ {
+  "page": "203",
+  "title": "Ésaü",
+  "file": "203-esau.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/Esau/Esau.ly",
+  "licence": "Auteur inconnu",
+  "note": "La source ne donne pas l’air du début du refrain (« Ah ! vraiment oui c’est épatant… ») : ces paroles restent en texte.",
   "paroles": true
  }
 ]
