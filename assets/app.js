@@ -218,7 +218,7 @@ function renderSong() {
 
   view.innerHTML = '<article class="page song"><header class="shead">' +
     '<a class="ibtn back" href="' + home() + '" aria-label="Retour à la liste">' + icon('back') + '</a>' +
-    '<div class="h"><h1>' + esc(s.title) + '</h1><p>' + (s.annexe ? '<span class="badge">Annexe</span> ' : '') + (s.page ? 'Page ' + esc(s.page) + ' · ' : '') + '<span class="sec">' + esc(s.section) + '</span>' + (s.history ? '<button type="button" class="lnk" data-act="story">Histoire</button>' : '') + '</p></div>' +
+    '<div class="h"><h1>' + esc(s.title) + '</h1><p>' + (s.annexe ? '<span class="badge">Annexe</span> ' : '') + (s.page ? 'Page ' + esc(s.page) + ' · ' : '') + '<span class="sec">' + esc(s.section) + '</span>' + '</p></div>' +
     (s.plain ? '' : '<button type="button" class="ibtn" data-act="fav" aria-pressed="' + favs.has(s.id) + '" aria-label="Favori">' + icon('star') + '</button>') +
     '<button type="button" class="ibtn phone" data-act="search" aria-label="Rechercher un chant">' + icon('search') + '</button>' +
     '<button type="button" class="ibtn opt2" data-act="share" aria-label="Partager">' + icon('share') + '</button>' +
@@ -228,8 +228,8 @@ function renderSong() {
     (tools ? '<div class="tools">' + tools + '</div>' : '') + arrow(n[1], 'next', 'Chant suivant') +
     (trackOf(s) && player.id && player.id !== s.id && player.playing ? '<button type="button" class="listen" data-act="listen">' + icon('play') + 'Écouter ce chant</button>' : '') +
     '</div>' + (mates.length > 1 ? '<nav class="mates" aria-label="Chants de la même page"><span>Sur cette page :</span>' + mates.map(function (x) { return '<a class="chip" href="' + href(x) + '" data-replace' + (x === s ? ' aria-current="page"' : '') + '>' + esc(x.title) + '</a>'; }).join('') + '</nav>' : '') + body + '</article>';
-  if (s.history) view.firstChild.insertAdjacentHTML('beforeend', '<dialog class="story" id="story" aria-label="Histoire du chant"><button type="button" class="ibtn" data-act="unstory" aria-label="Fermer">' + icon('close') + '</button><h2>' + esc(s.title) + '</h2><p>' + esc(s.history.text) + '</p><h3>Sources</h3><ul>' +
-    s.history.sources.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nom) + '</a></li>'; }).join('') + '</ul></dialog>');
+  if (s.history) view.firstChild.insertAdjacentHTML('beforeend', '<section class="card story" id="story"><h2>Histoire du chant</h2><p>' + esc(s.history.text) + '</p><details><summary>Sources</summary><ul>' +
+    s.history.sources.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nom) + '</a></li>'; }).join('') + '</ul></details></section>');
   var img = view.querySelector('.sheet img');
   if (img) img.onload = fit;
   if (state.paper) n.forEach(function (x) { if (x && !x.annexe) new Image().src = 'data/carnet/' + (x.base + 2) + '.webp'; });
@@ -241,7 +241,7 @@ function renderSong() {
    S'il est trop long pour rester lisible, on garde une taille confortable et on fait défiler. */
 function fit() {
   var box = view.querySelector('.lyrics:not(.under)'), sheet = view.querySelector('.sheet');
-  var room = function (el) { return view.clientHeight - (el.getBoundingClientRect().top - view.getBoundingClientRect().top + view.scrollTop) - parseFloat(getComputedStyle(el.closest('.page')).paddingBottom) - 4; };
+  var room = function (el) { return view.clientHeight - (el.getBoundingClientRect().top - view.getBoundingClientRect().top + view.scrollTop) - parseFloat(getComputedStyle(el.closest('.page')).paddingBottom) - 4 - ($('story') ? 46 : 0); };   // on laisse dépasser le titre de l'histoire
   if (sheet) {
     // La page entière tient à l'écran ; agrandie, elle défile dans son cadre.
     var img = sheet.firstChild, h = Math.max(200, room(sheet) - 2);
@@ -687,7 +687,6 @@ function go(hash, replace) {
 document.addEventListener('click', function (e) {
   if (e.target.closest('a.door')) state.mode = prefs.mode = 'paroles';   // une porte ouvre la version choisie, pas la dernière partition
   if (e.target.closest('a[data-nav],a.door,a.brand')) q.value = '';   // on change d'endroit : la liste redevient entière
-  if (e.target.id === 'story') { e.target.close(); return; }   // appui à côté du texte
   var el = e.target.closest('[data-section],[data-mode],[data-act],[data-set],[data-filter],a[data-replace]');
   if (!el) return;
   var s = state.song, d = el.dataset;
@@ -712,8 +711,6 @@ document.addEventListener('click', function (e) {
       else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('Lien copié.'); });
       break;
     }
-    case 'story': $('story').showModal(); break;
-    case 'unstory': $('story').close(); break;
     case 'print': window.print(); break;
     case 'search': openSearch(); break;
     case 'zoom': state.zoom = state.zoom > 1 ? 1 : 2; fit(); break;

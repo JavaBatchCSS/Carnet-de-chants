@@ -9,7 +9,7 @@ const { chromium } = require('playwright'); const assert=require('assert');
     const U='http://localhost:8765/'; const W=()=>p.waitForTimeout(250);
     await p.goto(U); await W(); assert.equal(await p.locator('.door').count(),2,'accueil');
     // carnet papier : même interface, la page imprimée à la place du texte
-    const h1=()=>p.textContent('.shead h1'), hash=()=>p.evaluate(()=>location.hash), tient=()=>p.evaluate(()=>{const v=document.querySelector('.view');return v.scrollHeight-v.clientHeight});
+    const h1=()=>p.textContent('.shead h1'), hash=()=>p.evaluate(()=>location.hash), tient=()=>p.evaluate(()=>document.querySelector('.sheet').getBoundingClientRect().bottom-document.querySelector('.view').getBoundingClientRect().bottom);
     const image=()=>p.waitForFunction(()=>{const i=document.querySelector('.sheet img');return i&&i.complete&&i.naturalWidth>0&&i.style.width});
     await p.click('[href="#/carnet"].door'); await W(); assert.equal(await p.locator('#list .row').count(),251,'liste du carnet papier'); if (n==='pc') await image();
     await p.fill('#q','82'); await p.press('#q','Enter'); await W(); await image(); assert.equal(await hash(),'#/carnet/82-santiano'); assert.equal(await h1(),'Santiano');
@@ -33,7 +33,7 @@ const { chromium } = require('playwright'); const assert=require('assert');
     for (const m of ['partition','carnet','paroles']) { await p.click(`[data-mode=${m}]`); await W(); assert.equal(await p.getAttribute(`[data-mode=${m}]`,'aria-selected'),'true',m); 
       const over = await p.evaluate(()=>document.querySelector('.view').scrollWidth - document.querySelector('.view').clientWidth); assert(over<=1,n+' déborde en '+m+' '+over);
     }
-    assert.equal(await hash(),'#/chant/82-santiano'); await p.click('[data-act=story]'); assert(await p.isVisible('#story'),'histoire'); await p.click('[data-act=unstory]'); assert(await p.isHidden('#story'));
+    assert.equal(await hash(),'#/chant/82-santiano'); for (const m of ['partition','carnet','paroles']) { await p.click(`[data-mode=${m}]`); await W(); assert.equal(await p.locator('#story').count(),1,'histoire sous '+m); } if (n!=='mini') assert(await p.evaluate(()=>document.querySelector('#story h2').getBoundingClientRect().top<document.querySelector('.view').getBoundingClientRect().bottom),'titre de l histoire visible sans défiler');
     if (n!=='pc') { await p.click('.shead [data-act=search]'); await W(); assert(await p.isVisible('#q'),'bouton recherche'); assert.equal(await p.evaluate(()=>document.activeElement.id),'q'); await p.goto(U+'#/chant/82-santiano'); await W(); }
     for (const id of ['75-au-trente-et-un-du-mois-d-aout','142-le-roy-renaud','228-hymne-a-la-joie']) { await p.goto(U+'#/chant/'+id); await p.click('[data-mode=partition]'); await p.waitForSelector('#score svg'); await W();
       const d=await p.evaluate(()=>{const b=document.getElementById('score').getBoundingClientRect();return Math.max(...[...document.querySelectorAll('#score svg *')].filter(e=>e.getBBox).map(e=>e.getBoundingClientRect().right))-b.right}); assert(d<=0,n+' partition coupée '+id+' '+d); assert(await p.locator('#score .abcjs-lyric').count()>20,'paroles sous les notes '+id); }
