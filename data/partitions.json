@@ -227,5 +227,455 @@
   "source_url": "https://www.traditioninaction.org/Cultural/Music_P_files/P100_Rap.htm",
   "licence": "Air écossais traditionnel (domaine public)",
   "note": "Mélodie recopiée par nos soins d’après une partition imprimée, sans ses accords."
+ },
+ {
+  "page": "7",
+  "title": "Cœur de Jésus",
+  "file": "7-coeur-de-jesus.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/PriereDuScout/PriereDuScout.ly",
+  "licence": "Air ancien « Ô Saint-Esprit, donnez-nous vos lumières » ; paroles Jacques Sevin, 1922",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "10",
+  "title": "Chant de la promesse",
+  "file": "10-chant-de-la-promesse.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/ChantDePromesse/ChantDePromesse.ly",
+  "licence": "Air d'un noël ancien ; paroles Jacques Sevin, 1921",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "11",
+  "title": "Cantique des patrouilles",
+  "file": "11-cantique-des-patrouilles.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/CantiqueDesPatrouilles_Le/LeCantiqueDesPatrouilles.ly",
+  "licence": "Chanoine A. Gravier ; paroles Jacques Sevin, 1919",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "14",
+  "title": "Notre-Dame des Éclaireurs",
+  "file": "14-notre-dame-des-eclaireurs.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/NotreDameDesEclaireurs/NotreDameDesEclaireurs.ly",
+  "licence": "Louis Lambillotte (mort en 1855) ; paroles Jacques Sevin, 1920",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "16",
+  "title": "Avant d'aller dormir",
+  "file": "16-avant-d-aller-dormir.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/AvantDAllerDormir/AvantDAllerDormir.ly",
+  "licence": "Marc de Ranse (1881-1951)",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "17",
+  "title": "Saint Georges",
+  "file": "17-saint-georges.abc",
+  "source_url": "https://pastebin.com/tBsgznMa",
+  "licence": "Air provençal « Tonlerontonton » (La cambo me fai mau), noël de Saboly, vers 1660",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "18",
+  "title": "Notre-Dame de la Paix",
+  "file": "18-notre-dame-de-la-paix.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/NotreDameDeLaPaix/NotreDameDeLaPaix.ly",
+  "licence": "Jacques Sevin, 1928",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "19",
+  "title": "Vierge des chemins de France",
+  "file": "19-vierge-des-chemins-de-france.abc",
+  "source_url": "https://flutetunes.com/tunes.php?id=524",
+  "licence": "Canon anglais du XIIIe siècle « Sumer is icumen in » ; paroles Paul Doncœur",
+  "note": "« Double canon anglais de 1240 » : air de « Sumer is icumen in », reconnu par recoupement. À vérifier en chantant.",
+  "paroles": false
+ },
+ {
+  "page": "21",
+  "title": "Mater Alma",
+  "file": "21-mater-alma.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/VoyezONotreDame/Partition.ly",
+  "licence": "Mélodie populaire de Guyenne ; paroles d'après Jacques Chailley (1910-1999)",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "22",
+  "title": "Je mets ma confiance",
+  "file": "22-je-mets-ma-confiance.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/JeMetsMaConfiance/JeMetsMaConfiance.ly",
+  "licence": "Air traditionnel, auteur non indiqué par la source",
+  "note": "Ce texte se chante sur deux airs : celui-ci est celui du recueil scout.",
+  "paroles": true
+ },
+ {
+  "page": "183",
+  "title": "La Galette",
+  "file": "183-la-galette.abc",
+  "source_url": "https://musicanet.org/robokopp/french/noblegal.mid",
+  "licence": "Air de « L'artilleur de Metz », traditionnel ; paroles Léon Bouisset, 1843",
+  "note": "",
+  "paroles": false
+ },
+ {
+  "page": "184",
+  "title": "Etre et durer",
+  "file": "184-etre-et-durer.abc",
+  "source_url": "https://musicanet.org/robokopp/Lieder/heutewol.mid",
+  "licence": "Joseph Neuhäuser (1890-1949, dates Musicanet), air du Westerwaldlied",
+  "note": "Air allemand d’origine : le rythme chanté en français peut varier un peu.",
+  "paroles": false
+ },
+ {
+  "page": "194",
+  "title": "Les adieux suisses",
+  "file": "194-les-adieux-suisses.abc",
+  "source_url": "https://musicanet.org/robokopp/french/adieusui.mid",
+  "licence": "Traditionnel suisse",
+  "note": "",
+  "paroles": false
+ },
+ {
+  "page": "197",
+  "title": "L'enfant de Strasbourg",
+  "file": "197-l-enfant-de-strasbourg.abc",
+  "source_url": "https://www.flutetunes.com/tunes.php?id=582",
+  "licence": "Traditionnel (La Strasbourgeoise)",
+  "note": "",
+  "paroles": false
+ },
+ {
+  "page": "199",
+  "title": "Le clairon",
+  "file": "199-le-clairon.abc",
+  "source_url": "https://archive.org/details/SimonStockhausFrEngVLFrankfurt1912",
+  "licence": "Émile André (date de mort non trouvée) ; paroles Paul Déroulède (1846-1914)",
+  "note": "Voix du haut recopiée par nos soins d’après un recueil de 1912.",
+  "paroles": true
+ },
+ {
+  "page": "205",
+  "title": "La chèvre",
+  "file": "205-la-chevre.abc",
+  "source_url": "https://www.partitions-domaine-public.fr/pdf/11715/la-chevre.html",
+  "licence": "Traditionnel (France)",
+  "note": "Notes relevées dans une partition PDF puis vérifiées à l’écran.",
+  "paroles": true
+ },
+ {
+  "page": "207",
+  "title": "Dans les prisons de Nantes",
+  "file": "207-dans-les-prisons-de-nantes.abc",
+  "source_url": "https://www.partitions-domaine-public.fr/pdf/3932/dans-les-prisons-de-nantes.html",
+  "licence": "Traditionnel",
+  "note": "Notes relevées dans une partition PDF puis vérifiées à l’écran.",
+  "paroles": true
+ },
+ {
+  "page": "209",
+  "title": "Les cosaques",
+  "file": "209-les-cosaques.abc",
+  "source_url": "https://www.partitions-domaine-public.fr/pdf/14515/chant-scout-les-cosaques.html",
+  "licence": "Air populaire russe « Korobeïniki / Korobouchka » ; paroles françaises Maurice Blanchot et Gérard Mouton",
+  "note": "Notes relevées dans une partition PDF puis vérifiées à l’écran.",
+  "paroles": true
+ },
+ {
+  "page": "214",
+  "title": "Se canto (Devant ma fenêtre)",
+  "file": "214-se-canto-devant-ma-fenetre.abc",
+  "source_url": "https://www.musicanet.org/robokopp/french/secanto.htm",
+  "licence": "Traditionnel occitan",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "215",
+  "title": "La choupe aux choux",
+  "file": "215-la-choupe-aux-choux.abc",
+  "source_url": "https://www.partitions-domaine-public.fr/pdf/21260/chez-le-bon-dieu.html",
+  "licence": "Traditionnel (bourrée auvergnate « Chez le bon Dieu »)",
+  "note": "Notes relevées dans une partition PDF puis vérifiées à l’écran.",
+  "paroles": true
+ },
+ {
+  "page": "216",
+  "title": "Les crocodiles",
+  "file": "216-les-crocodiles.abc",
+  "source_url": "https://fr.wikipedia.org/wiki/Ah_!_Les_crocodiles",
+  "licence": "D'après Jacques Offenbach (1819-1880), « Tromb-al-ca-zar », 1856",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "217",
+  "title": "Cantique des étoiles",
+  "file": "217-cantique-des-etoiles.abc",
+  "source_url": "https://www.partitions-domaine-public.fr/pdf/18119/cantique-des-etoiles.html",
+  "licence": "Air populaire allemand (attesté en 1818), « Weißt du, wie viel Sternlein stehen » ; texte allemand Wilhelm Hey (1789-1854)",
+  "note": "Notes relevées dans une partition PDF puis vérifiées à l’écran.",
+  "paroles": true
+ },
+ {
+  "page": "219",
+  "title": "Maudit sois-tu carillonneur",
+  "file": "219-maudit-sois-tu-carillonneur.abc",
+  "source_url": "https://www.flutetunes.com/tunes.php?id=541",
+  "licence": "Canon traditionnel français",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "223",
+  "title": "La jument de Michao",
+  "file": "223-la-jument-de-michao.abc",
+  "source_url": "https://www.partitions-domaine-public.fr/pdf/137/bretagne-la-jument-de-michao.html",
+  "licence": "Chanson traditionnelle (« J'ai vu le loup, le renard… »), version de Haute-Bretagne enregistrée par Kouerien (1973) puis Tri Yann (1976)",
+  "note": "Notes relevées dans une partition PDF puis vérifiées à l’écran.",
+  "paroles": true
+ },
+ {
+  "page": "224",
+  "title": "Je t'aime ô ma Patrie",
+  "file": "224-je-t-aime-o-ma-patrie.abc",
+  "source_url": "https://www.musicanet.org/robokopp/french/prouvenc.htm",
+  "licence": "Air de « Coupo Santo », attribué à Nicolas Saboly (XVIIe siècle) ; paroles E.-J. Regrettier ; harmonisation Marc de Ranse (1881-1951)",
+  "note": "Air provençal « Coupo Santo », sur lequel se chantent ces paroles ; le rythme peut varier un peu.",
+  "paroles": false
+ },
+ {
+  "page": "227",
+  "title": "Le jour au loin s'enfuit",
+  "file": "227-le-jour-au-loin-s-enfuit.abc",
+  "source_url": "https://www.musicanet.org/robokopp/french/sicalme.htm",
+  "licence": "Traditionnel (« vieille mélodie poitevine » selon la page, « Bretagne » selon le fichier)",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "229",
+  "title": "Canon du feu",
+  "file": "229-canon-du-feu.abc",
+  "source_url": "https://www.partitions-domaine-public.fr/pdf/13280/canon-entendez-vous-dans-le-feu.html",
+  "licence": "Non trouvé (canon scout)",
+  "note": "Notes relevées dans une partition PDF puis vérifiées à l’écran.",
+  "paroles": true
+ },
+ {
+  "page": "229",
+  "title": "Canon de la pluie",
+  "file": "229-canon-de-la-pluie.abc",
+  "source_url": "https://www.partitions-domaine-public.fr/pdf/6255/canon-la-pluie.html",
+  "licence": "Non trouvé",
+  "note": "Notes relevées dans une partition PDF puis vérifiées à l’écran.",
+  "paroles": true
+ },
+ {
+  "page": "230",
+  "title": "Le cheval de Thomas",
+  "file": "230-le-cheval-de-thomas.abc",
+  "source_url": "https://www.partitions-domaine-public.fr/pdf/246/canon-le-cheval-de-thomas.html",
+  "licence": "Canon traditionnel français (Wikipédia ; Cité de la Voix : « tradition populaire »)",
+  "note": "Notes relevées dans une partition PDF puis vérifiées à l’écran.",
+  "paroles": true
+ },
+ {
+  "page": "230",
+  "title": "Un gai luron des Flandres",
+  "file": "230-un-gai-luron-des-flandres.abc",
+  "source_url": "https://www.partitions-domaine-public.fr/pdf/11393/un-gai-luron-des-flandres.html",
+  "licence": "Air populaire bavarois « Ich bin ein kleines Wichtelein »",
+  "note": "Notes relevées dans une partition PDF puis vérifiées à l’écran.",
+  "paroles": true
+ },
+ {
+  "page": "48",
+  "title": "On n'en finira donc jamais",
+  "file": "48-on-n-en-finira-donc-jamais.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/ObjectionsDuVP/ObjectionsDuVP.ly",
+  "licence": "Paroles Jacques Sevin (mort en 1951), 1921 ; air de « L'Expulsion » de Mac-Nab (mort en 1889)",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "49",
+  "title": "La voix des petits",
+  "file": "49-la-voix-des-petits.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/VoixDesPetits_La/LaVoixDesPetits.ly",
+  "licence": "Paroles Jacques Sevin (mort en 1951), 1928 ; air écossais « Will ye no come back again ? »",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "53",
+  "title": "Chante au danger",
+  "file": "53-chante-au-danger.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/ChanteAuDanger/ChanteAuDanger.ly",
+  "licence": "Air populaire breton (harmonisé par Marc de Ranse, mort en 1951) ; paroles E.-J. Regrettier",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "57",
+  "title": "L'alphabet scout",
+  "file": "57-l-alphabet-scout.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/AlphabetScout/AlphabetScout.ly",
+  "licence": "Paroles attribuées à Renard Joyeux (chansonnier Le Coq, 1944) ; musique anonyme",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "58",
+  "title": "Sortie d'hiver",
+  "file": "58-sortie-d-hiver.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/SortieDHiver/SortieDHiver.ly",
+  "licence": "Air populaire canadien ; paroles André Gouin",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "60",
+  "title": "Chantons nos montagnes",
+  "file": "60-chantons-nos-montagnes.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/ChantonsNosMontagnes/ChantonsNosMontagnes.ly",
+  "licence": "Air populaire occitan « Aquelos mountagnos » (Se canto) ; paroles Jacques Sevin (mort en 1951), 1921",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "61",
+  "title": "Le Foulard vert",
+  "file": "61-le-foulard-vert.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/FoulardVert_Le/LeFoulardVert.ly",
+  "licence": "Musique Théodore Botrel (mort en 1925) ; paroles Jacques Sevin (mort en 1951)",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "63",
+  "title": "Il était une charrette",
+  "file": "63-il-etait-une-charrette.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/IlEtaitUneCharrette/IlEtaitUneCharrette.ly",
+  "licence": "Jacques Sevin (mort en 1951), 1919 ; auteur de l'air non précisé",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "66",
+  "title": "La joie scoute",
+  "file": "66-la-joie-scoute.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/JoieScoute_La/LaJoieScoute.ly",
+  "licence": "Air populaire ; paroles Jacques Sevin (mort en 1951), 1929",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "67",
+  "title": "Les excuses de l'aspirant",
+  "file": "67-les-excuses-de-l-aspirant.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/ExcusesDeLAspirant_Les/LesExcusesDeLAspirant.ly",
+  "licence": "Musique Théodore Botrel (mort en 1925), « La lettre du gabier » ; paroles Jacques Sevin (mort en 1951), 1920",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "26",
+  "title": "Ô ma troupe",
+  "file": "26-o-ma-troupe.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/OMaTroupe/OMaTroupe.ly",
+  "licence": "Paroles Jacques Sevin (1921) ; air de « Piquillo », compositeur non déterminé",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "27",
+  "title": "La Croix des Scouts",
+  "file": "27-la-croix-des-scouts.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/OCroixDesScouts/OCroixDesScouts.ly",
+  "licence": "Auteur inconnu",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "29",
+  "title": "Va, scout de France !",
+  "file": "29-va-scout-de-france.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/VaScoutDeFrance/VaScoutDeFrance.ly",
+  "licence": "Musique Paul Rubens (1875-1917), « Boys, be prepared » ; paroles Jacques Sevin (1920, mort en 1951)",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "30",
+  "title": "Les trois devises",
+  "file": "30-les-trois-devises.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/TroisDevises_Les/Partition.ly",
+  "licence": "Auteur inconnu",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "31",
+  "title": "Youkaïdi",
+  "file": "31-youkaidi.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/YoukaidiYoukaida/YoukaidiYoukaida.ly",
+  "licence": "Air de « Studio auf einer Reis » (Richard Schäfer, 1823-1886) ; paroles adaptées par Jacques Sevin (mort en 1951)",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "42",
+  "title": "Vieux pèlerin",
+  "file": "42-vieux-pelerin.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/VieuxPelerin/Partition.ly",
+  "licence": "Air traditionnel américain « Wayfaring Stranger » ; paroles A.-Z. Serrand",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "43",
+  "title": "La Bohème",
+  "file": "43-la-boheme.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/Boheme_La/LaBoheme.ly",
+  "licence": "Air traditionnel allemand « Lustig ist das Zigeunerleben » ; paroles Paul Doncœur (1881-1961)",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "44",
+  "title": "Le Chat noir",
+  "file": "44-le-chat-noir.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/JeChercheFortune/JeChercheFortune.ly",
+  "licence": "Aristide Bruant (1851-1925)",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "45",
+  "title": "Sur les monts",
+  "file": "45-sur-les-monts.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/SurLesMonts/SurLesMonts.ly",
+  "licence": "Air traditionnel polonais (une notice BnF dit : mélodie populaire allemande) ; paroles Robert Lafont",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "46",
+  "title": "L'appel scout",
+  "file": "46-l-appel-scout.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/AppelScout_L/LAppelScout.ly",
+  "licence": "Auteur inconnu",
+  "note": "",
+  "paroles": true
  }
 ]
