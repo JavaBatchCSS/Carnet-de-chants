@@ -965,5 +965,68 @@
   "licence": "Chant de marins traditionnel « Santy Anna / The Plains of Mexico », noté par W. B. Whall",
   "note": "Air traditionnel anglais « Santy Anna » : il diffère de la chanson française, dont les paroles ne se placent pas dessus.",
   "paroles": false
+ },
+ {
+  "page": 121,
+  "title": "Frédéri",
+  "file": "121-frederi.abc",
+  "source_url": "https://archive.org/details/BerggreenFolkeSange71866/BerggreenFolkeSange7-1866/page/n105",
+  "licence": "Barcarolle vénitienne traditionnelle « O pescator dell'onda » (Fidelin) ; éd. A. P. Berggreen (1801-1880)",
+  "note": "Air de la barcarolle italienne « O pescator dell’onda » : rapprochement à confirmer à l’oreille.",
+  "paroles": false
+ },
+ {
+  "page": 124,
+  "title": "La bataille de Fontenoy",
+  "file": "124-la-bataille-de-fontenoy.abc",
+  "source_url": "https://archive.org/details/laclducaveau00cape/page/n274",
+  "licence": "Paroles : Vadé, 1745 ; air anonyme « Reçois dans ton galetas »",
+  "note": "Air n° 605 de la Clé du Caveau (1811).",
+  "paroles": false
+ },
+ {
+  "page": 162,
+  "title": "La Cavalcade",
+  "file": "162-la-cavalcade.abc",
+  "source_url": "https://archive.org/details/deutschesliederb00univuoft/page/n44",
+  "licence": "Musique : F. Silcher (1789-1860), 1825. Paroles françaises : Jean de Brem (mort en 1963), protégées",
+  "note": "Air allemand « Der gute Kamerad » ; les reprises de l’original ne se chantent pas toujours.",
+  "paroles": true
+ },
+ {
+  "page": 170,
+  "title": "Alléluia !",
+  "file": "170-alleluia.abc",
+  "source_url": "https://archive.org/details/heartsongsdearto00chap/page/n333",
+  "licence": "Air ancien (« Old Plantation Melody » ; attribué à W. Steffe au 1er passage)",
+  "note": "Air de « John Brown’s Body ».",
+  "paroles": true
+ },
+ {
+  "page": 176,
+  "title": "La Cavalerie d'Afrique",
+  "file": "176-la-cavalerie-d-afrique.abc",
+  "source_url": "https://archive.org/details/b10010178/page/n1",
+  "licence": "G. Verdi (1813-1901), Aïda, 1871 ; transcription E. V. McIntyre, 1903 (dates du transcripteur non trouvées)",
+  "note": "Thème de la marche d’Aïda (Verdi), sans paroles : à confirmer à l’oreille.",
+  "paroles": false
+ },
+ {
+  "page": 177,
+  "title": "Chant du 1er RHP",
+  "file": "177-chant-du-1er-rhp.abc",
+  "source_url": "https://archive.org/details/B-001-027-756-ALL/B-001-027-756-05/page/n31",
+  "licence": "Musique : Józef Pławiński (1853 ou 1854 - 1880), en partie d'après la Marche des zouaves (Marsz Żuawów). Paroles françaises : cap. Millot, 1963, sans doute protégées",
+  "note": "Air de la Varsovienne.",
+  "paroles": true
+ },
+ {
+  "page": 190,
+  "title": "L'Alsace et la Lorraine",
+  "file": "190-l-alsace-et-la-lorraine.abc",
+  "source_url": "https://archive.org/details/cihm_29626/page/n322",
+  "licence": "Musique : Ben Tayoux (1840-1918) ; paroles Villemer et Nazet, 1871",
+  "note": "Recopiée d’un ancien recueil microfilmé.",
+  "paroles": true
  }
 ]
