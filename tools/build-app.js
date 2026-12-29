@@ -30,6 +30,8 @@ const toConfirm = new Set(json('data/audio-a-confirmer.json').pistes.map((p) => 
 const histories = new Map(json('data/histoires.json').map((h) => [key(h.page, h.title), h]));
 const scores = new Map(json('data/partitions.json').map((s) => [key(s.page, s.title), s]));
 
+const scoreLinks = new Map(json('data/partitions-liens.json').liens.map((s) => [key(s.page, s.titre), s]));
+
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', '#39': "'" };
 const decode = (s) => s.replace(/&(amp|lt|gt|quot|nbsp|#39);/g, (_, e) => ENT[e]);
 const toText = (h) => decode(h.replace(/<br\s*\/?>|<\/div>/g, '\n').replace(/<[^>]+>/g, '')).replace(/\n{2,}/g, '\n').trim();
@@ -47,6 +49,18 @@ function sectionsOf(html) {
 const problems = [];
 const spare = new Map(json('data/audio-secours.json').pistes.map((t) => [key(t.page, t.titre), t.youtubeId]));
 const ids = new Set();
+// Histoire, partition ou lien vers une partition, rangés par page et titre (« 143 bis » pour un chant ajouté).
+function extras(song) {
+  const k = key(song.page, song.title);
+  const h = histories.get(k);
+  if (h) song.history = { text: h.histoire, sources: h.sources || [] };
+  const s = scores.get(k);
+  // Une partition est soit une mélodie dessinée par l'application (file), soit une image d'une partition libre (images).
+  if (s) song.score = { ...(s.images ? { images: s.images.map((f) => { if (!fs.existsSync(path.join(root, 'data/partitions', f))) problems.push(`image absente : ${f}`); return `data/partitions/${f}`; }) } : { abc: read(`data/partitions/${s.file}`) }), source: s.source_url, licence: s.licence, note: s.note || '' };
+  const l = scoreLinks.get(k);
+  if (l && !s) song.scoreLink = { url: l.url, nom: l.nom };
+}
+
 const structure = json('data/structure.json');
 const partOf = (page) => structure.parties.filter(([p]) => p <= page).map(([, name]) => name).pop() || 'Textes';
 // Une page qui réunit plusieurs chants sous un titre commun devient plusieurs chants.
@@ -81,10 +95,7 @@ const songs = index.map((e) => {
   if (yt) song.yt = yt;
   if (yt && spare.has(key(page, e.title))) song.alt = spare.get(key(page, e.title));
   if (yt && toConfirm.has(key(page, e.title))) song.check = true;
-  const h = histories.get(key(page, e.title));
-  if (h) song.history = { text: h.histoire, sources: h.sources || [] };
-  const s = scores.get(key(page, e.title));
-  if (s) song.score = { abc: read(`data/partitions/${s.file}`), source: s.source_url, licence: s.licence, note: s.note || '' };
+  extras(song);
   if ([1, 2, 3, 4, 6].includes(page)) song.center = true; // centrés et en italique dans le PDF
   return song;
 });
@@ -113,9 +124,11 @@ for (const a of json('data/annexes.json').chants) {
   const song = { id: `${slug(page)}-${slug(a.titre)}`, page, base: a.apres, annexe: true, title: a.titre, section: partOf(a.apres), html, text: toText(html) };
   if (/^[\w-]{11}$/.test(a.youtubeId || '')) song.yt = a.youtubeId;
   if (a.mp3) song.mp3 = mp3Path(a.mp3);
+  if (a.confirmer) song.check = true;
+  extras(song);
   songs.splice(songs.findLastIndex((s) => s.base <= a.apres) + 1, 0, song);
 }
-for (const [name, map] of [['mp3', mp3s], ['histoire', histories], ['piste de secours', spare], ['partition', scores]]) {
+for (const [name, map] of [['mp3', mp3s], ['histoire', histories], ['piste de secours', spare], ['partition', scores], ['lien de partition', scoreLinks]]) {
   for (const k of map.keys()) if (!songs.some((s) => key(s.page, s.title) === k)) problems.push(`${name} sans chant : ${k}`);
 }
 // Une piste dont le titre ne correspond à aucun chant de sa page serait perdue sans bruit.

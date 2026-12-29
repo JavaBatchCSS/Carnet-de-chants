@@ -46,6 +46,7 @@ function phone() { return window.matchMedia('(max-width:719px),(max-height:500px
 /* ---------- Liste et recherche ---------- */
 
 function pool() { return state.paper ? PAPER : SONGS; }
+function home() { return state.nav === 'favoris' ? '#/favoris' : state.paper ? '#/carnet' : '#/chants'; }
 function href(s) { return (state.paper ? '#/carnet/' : '#/chant/') + s.id; }
 
 function renderChips() {
@@ -184,10 +185,10 @@ function neighbours(s) { var l = pages(s), i = placeIn(l, s); return [l[i - 1], 
 
 function renderSong() {
   var s = state.song, n = neighbours(s);
-  var mode = state.mode === 'partition' && !s.score ? 'paroles' : state.mode === 'histoire' && !s.history ? 'paroles' : state.mode;
-  if (state.forced === s.id) mode = state.forcedMode;
-  if (mode === 'carnet' || s.plain) mode = 'paroles';
-  var paper = state.paper && !s.annexe && mode === 'paroles';   // la page imprimée remplace le texte
+  // Trois façons de voir un chant : le texte, la page du carnet imprimé, la partition.
+  var mode = state.paper ? 'carnet' : 'paroles';
+  if (state.mode === 'partition' && !s.plain && (s.score || state.forced === s.id)) mode = 'partition';
+  var paper = mode === 'carnet' && !s.annexe;   // la page imprimée remplace le texte
   var tab = function (k, label, has) {
     return '<button type="button" role="tab" data-mode="' + k + '" aria-selected="' + (mode === k) + '"' + (has ? '' : ' class="none"') + '>' + label + '</button>';
   };
@@ -196,45 +197,44 @@ function renderSong() {
   if (paper) tools = '<button type="button" data-act="zoomout" class="opt" aria-label="Page plus petite">−</button>' +
     '<button type="button" data-act="zoomfit" aria-pressed="' + (state.zoom === 1) + '" title="Page entière" aria-label="Voir la page entière">' + icon('fit') + '</button>' +
     '<button type="button" data-act="zoomin" class="opt" aria-label="Page plus grande">+</button>';
-  else if (mode === 'paroles') tools = '<button type="button" data-act="smaller" class="opt" aria-label="Texte plus petit">A−</button>' +
+  else if (mode !== 'partition') tools = '<button type="button" data-act="smaller" class="opt" aria-label="Texte plus petit">A−</button>' +
     '<button type="button" data-act="fit" aria-pressed="' + fitted + '" title="' + (fitted ? 'Le chant tient dans l’écran' : 'Taille choisie à la main') + '" aria-label="Ajuster le chant à l’écran">' + icon('fit') + '</button>' +
     '<button type="button" data-act="bigger" class="opt" aria-label="Texte plus grand">A+</button>';
-  if (mode === 'partition' && s.score) tools = '<button type="button" data-act="down" aria-label="Baisser d’un demi-ton">♭</button><output>' + (state.transpose > 0 ? '+' : '') + state.transpose + '</output><button type="button" data-act="up" aria-label="Monter d’un demi-ton">♯</button>';
+  if (mode === 'partition' && s.score && s.score.abc) tools = '<button type="button" data-act="down" aria-label="Baisser d’un demi-ton">♭</button><output>' + (state.transpose > 0 ? '+' : '') + state.transpose + '</output><button type="button" data-act="up" aria-label="Monter d’un demi-ton">♯</button>';
   var arrow = function (x, name, label) { return x ? '<a class="ibtn nav" href="' + href(x) + '" data-replace aria-label="' + label + ' : ' + esc(x.title) + '" title="' + esc(x.title) + '">' + icon(name) + '</a>' : '<span class="ibtn nav"></span>'; };
   var mates = SONGS.filter(function (x) { return x.page === s.page; });
   var body;
   if (paper) {
     body = '<div class="sheet" data-act="zoom"><img src="data/carnet/' + (s.base + 2) + '.webp" alt="' + (s.base > 0 ? 'Page ' + s.base + ' du carnet : ' : '') + esc(s.title) + '"></div>';
-  } else if (mode === 'paroles') {
+  } else if (mode !== 'partition') {
     body = (state.paper ? '<p class="note">Ce chant a été ajouté après l’impression : il n’a pas de page dans le carnet papier.</p>' : '') + '<div class="lyrics' + (s.center ? ' center' : '') + '">' + s.html + '</div>';
-  } else if (mode === 'partition') {
-    body = s.score
-      ? '<div class="score"><div id="score"><p class="note">Chargement de la partition…</p></div></div><p class="note">Source : <a href="' + esc(s.score.source) + '" target="_blank" rel="noopener">voir la partition d’origine</a> · ' + esc(s.score.licence) + (s.score.note ? '<br>' + esc(s.score.note) : '') + '</p>' +
-        '<div class="card"><h2>' + (/\nw:/.test(s.score.abc) ? 'Toutes les paroles' : 'Paroles') + '</h2>' + (/\nw:/.test(s.score.abc) ? '' : '<p class="note">Nous n’avons pas pu placer les paroles sous les notes de façon sûre : les voici à part.</p>') + '<div class="lyrics under">' + s.html + '</div></div>'
-      : '<p class="empty">Pas encore de partition vérifiée pour ce chant.</p>';
   } else {
-    body = s.history
-      ? '<div class="card story"><p>' + esc(s.history.text) + '</p><h2>Sources</h2><ul>' + s.history.sources.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nom) + '</a></li>'; }).join('') + '</ul></div>'
-      : '<p class="empty">Nous n’avons pas encore trouvé de source fiable sur l’histoire de ce chant.</p>';
+    var sung = s.score && /\nw:/.test(s.score.abc || '');
+    body = s.score
+      ? '<div class="score">' + (s.score.images ? s.score.images.map(function (x) { return '<img src="' + esc(x) + '" alt="Partition de ' + esc(s.title) + '">'; }).join('') : '<div id="score"><p class="note">Chargement de la partition…</p></div>') + '</div><p class="note">Source : <a href="' + esc(s.score.source) + '" target="_blank" rel="noopener">voir la partition d’origine</a> · ' + esc(s.score.licence) + (s.score.note ? '<br>' + esc(s.score.note) : '') + '</p>' +
+        '<div class="card"><h2>' + (sung || s.score.images ? 'Toutes les paroles' : 'Paroles') + '</h2>' + (sung || s.score.images ? '' : '<p class="note">Nous n’avons pas pu placer les paroles sous les notes de façon sûre : les voici à part.</p>') + '<div class="lyrics under">' + s.html + '</div></div>'
+      : '<div class="empty">' + (s.scoreLink ? '<p>Cette partition n’est pas libre de droits : on ne peut pas la recopier ici, mais elle existe ailleurs.</p><a class="btn" target="_blank" rel="noopener" href="' + esc(s.scoreLink.url) + '">' + icon('ext') + esc(s.scoreLink.nom || 'Voir la partition') + '</a>' : 'Pas encore de partition vérifiée pour ce chant.') + '</div>';
   }
 
   view.innerHTML = '<article class="page song"><header class="shead">' +
-    '<a class="ibtn back" href="#/' + state.nav + '" aria-label="Retour à la liste">' + icon('back') + '</a>' +
-    '<div class="h"><h1>' + esc(s.title) + '</h1><p>' + (s.annexe ? '<span class="badge">Annexe</span> ' : '') + (s.page ? 'Page ' + esc(s.page) + ' · ' : '') + esc(s.section) + '</p></div>' +
+    '<a class="ibtn back" href="' + home() + '" aria-label="Retour à la liste">' + icon('back') + '</a>' +
+    '<div class="h"><h1>' + esc(s.title) + '</h1><p>' + (s.annexe ? '<span class="badge">Annexe</span> ' : '') + (s.page ? 'Page ' + esc(s.page) + ' · ' : '') + '<span class="sec">' + esc(s.section) + '</span>' + (s.history ? '<button type="button" class="lnk" data-act="story">Histoire</button>' : '') + '</p></div>' +
     (s.plain ? '' : '<button type="button" class="ibtn" data-act="fav" aria-pressed="' + favs.has(s.id) + '" aria-label="Favori">' + icon('star') + '</button>') +
     '<button type="button" class="ibtn phone" data-act="search" aria-label="Rechercher un chant">' + icon('search') + '</button>' +
     '<button type="button" class="ibtn opt2" data-act="share" aria-label="Partager">' + icon('share') + '</button>' +
     '<button type="button" class="ibtn opt" data-act="print" aria-label="Imprimer">' + icon('print') + '</button></header>' +
     '<div class="toolbar">' + arrow(n[0], 'back', 'Chant précédent') +
-    '<div class="seg" role="tablist">' + tab('paroles', state.paper && !s.annexe ? 'Page' : 'Paroles', true) + (s.plain ? '' : tab('partition', 'Partition', !!s.score) + tab('histoire', 'Histoire', !!s.history)) + '</div>' +
+    '<div class="seg" role="tablist">' + (s.plain ? '' : tab('paroles', 'Paroles', true)) + tab('carnet', 'Carnet', !s.annexe) + (s.plain ? '' : tab('partition', 'Partition', !!(s.score || s.scoreLink))) + '</div>' +
     (tools ? '<div class="tools">' + tools + '</div>' : '') + arrow(n[1], 'next', 'Chant suivant') +
     (trackOf(s) && player.id && player.id !== s.id && player.playing ? '<button type="button" class="listen" data-act="listen">' + icon('play') + 'Écouter ce chant</button>' : '') +
     '</div>' + (mates.length > 1 ? '<nav class="mates" aria-label="Chants de la même page"><span>Sur cette page :</span>' + mates.map(function (x) { return '<a class="chip" href="' + href(x) + '" data-replace' + (x === s ? ' aria-current="page"' : '') + '>' + esc(x.title) + '</a>'; }).join('') + '</nav>' : '') + body + '</article>';
+  if (s.history) view.firstChild.insertAdjacentHTML('beforeend', '<dialog class="story" id="story" aria-label="Histoire du chant"><button type="button" class="ibtn" data-act="unstory" aria-label="Fermer">' + icon('close') + '</button><h2>' + esc(s.title) + '</h2><p>' + esc(s.history.text) + '</p><h3>Sources</h3><ul>' +
+    s.history.sources.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nom) + '</a></li>'; }).join('') + '</ul></dialog>');
   var img = view.querySelector('.sheet img');
   if (img) img.onload = fit;
   if (state.paper) n.forEach(function (x) { if (x && !x.annexe) new Image().src = 'data/carnet/' + (x.base + 2) + '.webp'; });
   fit();
-  if (mode === 'partition' && s.score) drawScore(s);
+  if (mode === 'partition' && s.score && s.score.abc) drawScore(s);
 }
 
 /* Ajuste la taille et le nombre de colonnes pour que le chant tienne entier à l'écran.
@@ -579,17 +579,17 @@ var PDF = 'Carnet chants version déf 2024.pdf';
 
 function renderHome() {
   view.innerHTML = '<div class="page home"><img src="assets/img/fsggb.png" alt="" width="72" height="72"><h1>Carnet de chants</h1><p class="note">Que voulez-vous ouvrir ?</p><div class="doors">' +
-    '<a class="door" href="#/chants"><span class="d-ic">' + icon('music') + '</span><b>Les chants</b><span>Version interactive : recherche, audio, partitions, histoire.</span></a>' +
-    '<a class="door" href="#/carnet"><span class="d-ic gold">' + icon('book') + '</span><b>Le carnet papier</b><span>Le carnet tel qu’il est imprimé, page après page.</span></a></div>' +
+    '<a class="door" href="#/chants"><span class="d-ic">' + icon('music') + '</span><b>Les chants</b><span>Les paroles à l’écran, avec l’audio et les partitions.</span></a>' +
+    '<a class="door" href="#/carnet"><span class="d-ic gold">' + icon('book') + '</span><b>Le carnet papier</b><span>Les pages imprimées, avec le même lecteur et la même recherche.</span></a></div>' +
     '<button type="button" class="btn" data-act="search">' + icon('search') + 'Rechercher un chant</button></div>';
 }
 
 function openSearch() {
   // Tout se fait dans le même geste, sinon le téléphone n'ouvre pas le clavier.
   document.body.classList.remove('reading', 'on-home');
-  if (state.nav !== 'favoris') state.nav = state.paper ? 'carnet' : 'chants';
+  if (state.nav !== 'favoris') state.nav = 'chants';
   q.value = ''; renderChips(); renderList(); q.focus();
-  if (phone() || !state.song) { var to = '#/' + state.nav; if (location.hash !== to) location.hash = to; }
+  if (phone() || !state.song) { var to = home(); if (location.hash !== to) location.hash = to; }
 }
 
 /* ---------- Défilement : un geste = une page ; des gestes rapides répétés accélèrent peu à peu ---------- */
@@ -644,12 +644,13 @@ function render() {
     else state.song = resolve(parts[1]);
     if (state.song && state.song.plain && !state.paper) state.song = null;
     if (state.song && parts[1] !== state.song.id) history.replaceState(history.state, '', href(state.song));
-    if (state.nav !== 'favoris' || !state.song || !favs.has(state.song.id)) state.nav = state.paper ? 'carnet' : 'chants';
-  } else state.nav = page === 'verifier' ? 'reglages' : page === 'chant' ? 'chants' : page;
+    if (state.nav !== 'favoris' || !state.song || !favs.has(state.song.id)) state.nav = 'chants';
+  } else state.nav = page === 'verifier' ? 'reglages' : page === 'chant' || page === 'carnet' ? 'chants' : page;
 
   var body = document.body.classList;
   body.toggle('reading', !!state.song || page === 'reglages' || page === 'verifier');
   body.toggle('on-home', page === 'accueil');
+  document.querySelector('[data-nav=chants]').href = state.paper ? '#/carnet' : '#/chants';
   document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.dataset.nav === state.nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 
   if (state.song !== prev) { state.transpose = 0; state.forced = null; state.zoom = 1; }
@@ -684,13 +685,20 @@ function go(hash, replace) {
 }
 
 document.addEventListener('click', function (e) {
+  if (e.target.closest('a.door')) state.mode = prefs.mode = 'paroles';   // une porte ouvre la version choisie, pas la dernière partition
   if (e.target.closest('a[data-nav],a.door,a.brand')) q.value = '';   // on change d'endroit : la liste redevient entière
+  if (e.target.id === 'story') { e.target.close(); return; }   // appui à côté du texte
   var el = e.target.closest('[data-section],[data-mode],[data-act],[data-set],[data-filter],a[data-replace]');
   if (!el) return;
   var s = state.song, d = el.dataset;
   if (el.matches('a[data-replace]')) { e.preventDefault(); go(el.getAttribute('href'), true); return; }
   if (d.section !== undefined) { state.section = d.section; q.value = ''; renderChips(); renderList(); list.scrollTop = 0; return; }
-  if (d.mode) { state.mode = prefs.mode = d.mode; state.forced = s.id; state.forcedMode = d.mode; store.set('reglages', prefs); renderSong(); return; }
+  if (d.mode) {
+    state.mode = prefs.mode = d.mode; state.forced = s.id; store.set('reglages', prefs);
+    if (d.mode === 'partition') { renderSong(); return; }
+    state.paper = d.mode === 'carnet'; store.set('papier', state.paper); state.zoom = 1;
+    go(href(s), true); return;
+  }
   if (d.set) { prefs[d.set] = d.val; savePrefs(); renderSettings(); return; }
   if (d.filter) { checkFilter = d.filter; renderCheck(); return; }
   var line = el.closest('.check'), id = line && line.dataset.id;
@@ -704,6 +712,8 @@ document.addEventListener('click', function (e) {
       else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('Lien copié.'); });
       break;
     }
+    case 'story': $('story').showModal(); break;
+    case 'unstory': $('story').close(); break;
     case 'print': window.print(); break;
     case 'search': openSearch(); break;
     case 'zoom': state.zoom = state.zoom > 1 ? 1 : 2; fit(); break;
@@ -711,14 +721,14 @@ document.addEventListener('click', function (e) {
     case 'zoomin': case 'zoomout': state.zoom = Math.min(4, Math.max(1, state.zoom + (d.act === 'zoomin' ? 0.5 : -0.5))); fit(); break;
     case 'clear': q.value = ''; renderList(); list.scrollTop = 0; q.focus(); break;
     case 'offline': downloadPages(el); break;
-    case 'fit': prefs.fit = prefs.fit === false; savePrefs(); state.forced = s.id; state.forcedMode = 'paroles'; renderSong(); break;
+    case 'fit': prefs.fit = prefs.fit === false; savePrefs(); renderSong(); break;
     case 'smaller': case 'bigger':
       // A− / A+ : on part de la taille affichée et on quitte l'ajustement automatique.
       if (s && prefs.fit !== false) { var lyr = view.querySelector('.lyrics'); if (lyr) prefs.size = parseFloat(getComputedStyle(lyr).fontSize) / (phone() ? 18 : 19); }
       prefs.fit = false;
       prefs.size = Math.min(1.8, Math.max(0.8, Math.round(((prefs.size || 1) + (d.act === 'bigger' ? 0.1 : -0.1)) * 10) / 10)); savePrefs();
       if (s) renderSong(); else renderSettings(); break;
-    case 'up': case 'down': state.transpose = Math.max(-11, Math.min(11, state.transpose + (d.act === 'up' ? 1 : -1))); state.forced = s.id; state.forcedMode = 'partition'; renderSong(); break;
+    case 'up': case 'down': state.transpose = Math.max(-11, Math.min(11, state.transpose + (d.act === 'up' ? 1 : -1))); renderSong(); break;
     case 'awake': prefs.awake = !prefs.awake; savePrefs(); keepAwake(); renderSettings(); break;
     case 'listen': load(s, true); el.remove(); break;
     case 'hear': load(byId[id], true); renderPlayer(); break;
@@ -796,7 +806,7 @@ window.addEventListener('resize', function () {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(function () {
     if (phone() !== wasPhone) { wasPhone = phone(); render(); }
-    else if (window.innerWidth !== lastWidth && $('score') && state.song) drawScore(state.song);
+    else if (window.innerWidth !== lastWidth && $('score') && state.song && state.song.score) drawScore(state.song);
     else fit();
     lastWidth = window.innerWidth;
   }, 150);

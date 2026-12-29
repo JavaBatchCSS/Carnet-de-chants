@@ -29,10 +29,11 @@ const { chromium } = require('playwright'); const assert=require('assert');
     await p.fill('#q','82'); assert.equal(await p.textContent('#list .row b'),'Santiano');
     await p.press('#q','Enter'); await W(); assert.equal(await p.textContent('.shead h1'),'Santiano');
     assert(await p.isVisible('#player'),'lecteur présent');
-    for (const m of ['partition','histoire','paroles']) { await p.click(`[data-mode=${m}]`); await W(); assert.equal(await p.getAttribute(`[data-mode=${m}]`,'aria-selected'),'true',m); 
+    assert.deepEqual(await p.locator('.seg button').allTextContents(),['Paroles','Carnet','Partition'],'commutateurs');
+    for (const m of ['partition','carnet','paroles']) { await p.click(`[data-mode=${m}]`); await W(); assert.equal(await p.getAttribute(`[data-mode=${m}]`,'aria-selected'),'true',m); 
       const over = await p.evaluate(()=>document.querySelector('.view').scrollWidth - document.querySelector('.view').clientWidth); assert(over<=1,n+' déborde en '+m+' '+over);
     }
-    assert.equal(await p.locator('[data-mode=carnet]').count(),0,'plus d onglet Carnet');
+    assert.equal(await hash(),'#/chant/82-santiano'); await p.click('[data-act=story]'); assert(await p.isVisible('#story'),'histoire'); await p.click('[data-act=unstory]'); assert(await p.isHidden('#story'));
     if (n!=='pc') { await p.click('.shead [data-act=search]'); await W(); assert(await p.isVisible('#q'),'bouton recherche'); assert.equal(await p.evaluate(()=>document.activeElement.id),'q'); await p.goto(U+'#/chant/82-santiano'); await W(); }
     for (const id of ['75-au-trente-et-un-du-mois-d-aout','142-le-roy-renaud','228-hymne-a-la-joie']) { await p.goto(U+'#/chant/'+id); await p.click('[data-mode=partition]'); await p.waitForSelector('#score svg'); await W();
       const d=await p.evaluate(()=>{const b=document.getElementById('score').getBoundingClientRect();return Math.max(...[...document.querySelectorAll('#score svg *')].filter(e=>e.getBBox).map(e=>e.getBoundingClientRect().right))-b.right}); assert(d<=0,n+' partition coupée '+id+' '+d); assert(await p.locator('#score .abcjs-lyric').count()>20,'paroles sous les notes '+id); }
