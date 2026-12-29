@@ -12,6 +12,5 @@ B7 B | B3A B3c | d6 BB | !fermata!A8 |
 w: Leur chan-son a pris son vol, Ti-ho-hou~!
 B7 B | B3A B3c | (d4 d)BBA | !fermata!G6 ||
 w: Leur chan-son a pris son vol, * Ti-ho-ho-hou~!
-P:Pour finir
-[M:6/8] !fermata!G6 B6 | d4 B2 G4 B2 | D6 D4 D2 | G12 |]
+[M:6/8] "^Pour finir"!fermata!G6 B6 | d4 B2 G4 B2 | D6 D4 D2 | G12 |]
 w: ho-ou-ou. * * * * * * *

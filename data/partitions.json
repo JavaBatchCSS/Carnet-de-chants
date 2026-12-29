@@ -677,5 +677,113 @@
   "licence": "Auteur inconnu",
   "note": "",
   "paroles": true
+ },
+ {
+  "page": "114",
+  "title": "La Saint Hubert",
+  "file": "114-la-saint-hubert.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/SaintHubert_La/SaintHubert_La.ly",
+  "licence": "Auteur non trouvé",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "118",
+  "title": "Le Cor",
+  "file": "118-le-cor.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/Cor_Le/LeCor.ly",
+  "licence": "Auteur non trouvé",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "123",
+  "title": "Le vieux chalet",
+  "file": "123-le-vieux-chalet.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/VieuxChalet_Le/LeVieuxChalet.ly",
+  "licence": "Joseph Bovet (1879-1951)",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "126",
+  "title": "La complainte de Mandrin",
+  "file": "126-la-complainte-de-mandrin.abc",
+  "source_url": "https://celticscores.com/sheet-music/733_La_Complainte_de_Mandrin",
+  "licence": "Traditionnel (Dauphiné)",
+  "note": "",
+  "paroles": false
+ },
+ {
+  "page": "130",
+  "title": "Le Roi Arthur",
+  "file": "130-le-roi-arthur.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/RoiArthur_Le/LeRoiArthur.ly",
+  "licence": "Auteur non trouvé",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "131",
+  "title": "Le soldat belge",
+  "file": "131-le-soldat-belge.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/SoldatBelge_Le/LeSoldatBelge.ly",
+  "licence": "Auteur non trouvé",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "134",
+  "title": "La trompe sonne",
+  "file": "134-la-trompe-sonne.abc",
+  "source_url": "https://musicanet.org/robokopp/french/latrompe.htm",
+  "licence": "Canon traditionnel (Sologne)",
+  "note": "",
+  "paroles": false
+ },
+ {
+  "page": "140",
+  "title": "Le cygne de Montfort",
+  "file": "140-le-cygne-de-montfort.abc",
+  "source_url": "https://www.celticscores.com/sheet-music/20_An_Alarc’h",
+  "licence": "Air breton « An Alarc’h »",
+  "note": "Air breton « An Alarc’h », reconnu par recoupement. À vérifier en chantant.",
+  "paroles": false
+ },
+ {
+  "page": "143",
+  "title": "La violette",
+  "file": "143-la-violette.abc",
+  "source_url": "https://github.com/jperon/sevin/blob/master/Partitions/Violette_La/LaViolette.ly",
+  "licence": "Traditionnel",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "155",
+  "title": "La légende de Saint Nicolas",
+  "file": "155-la-legende-de-saint-nicolas.abc",
+  "source_url": "https://musicanet.org/robokopp/french/ilsetaie.htm",
+  "licence": "Traditionnel",
+  "note": "",
+  "paroles": true
+ },
+ {
+  "page": "147",
+  "title": "Silvestrick",
+  "file": "147-silvestrick.abc",
+  "source_url": "https://archive.org/details/trentemlodiespo00coppgoog",
+  "licence": "Air breton recueilli par L.-A. Bourgault-Ducoudray (1840-1910)",
+  "note": "Mélodie recopiée par nos soins d’après un recueil ancien.",
+  "paroles": true
+ },
+ {
+  "page": "159",
+  "title": "Kergariou",
+  "file": "159-kergariou.abc",
+  "source_url": "https://archive.org/details/chansonsdescloch00botr_0",
+  "licence": "Paroles : Théodore Botrel (1868-1925) ; musique : Georges Marietti (1852-1902)",
+  "note": "Mélodie recopiée par nos soins d’après un recueil ancien.",
+  "paroles": true
  }
 ]

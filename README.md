@@ -36,6 +36,7 @@ node tools/tests/defilement.js   # défilement au doigt et au clavier
 - **Chants annexes** : rangés après une page du carnet (`"apres": 143`) et numérotés « 143 bis », « 143 ter », … « 143 decies », puis « 143 XI », « 143 XII »… Ils sont marqués « Annexe » et ne changent jamais la pagination. L'ordre du fichier donne le numéro : ajouter à la fin, ne pas réordonner.
 - **MP3** : seulement des enregistrements que l'on a le droit de diffuser (le dépôt est public).
 - **Partitions** : uniquement recopiées d'une source vérifiable, pour des mélodies libres de droits. Jamais composées ni reconstituées de mémoire. Les paroles sous les notes (`w:`) sont placées par nos soins, une syllabe par note ; si le placement n'est pas sûr, les paroles restent sous la partition.
+- **Couplets sous les notes** : `tools/couplets.js` empile les autres couplets sous la mélodie quand chaque vers a exactement le bon nombre de syllabes ; les autres restent en texte à côté ou dessous. La taille s'adapte pour que tout tienne sur l'écran (`layScore` dans `assets/app.js`). Vérifier un chant : `node tools/couplets.js 199`.
 - **Histoires** : uniquement des faits sourcés.
 - **Pistes audio** : celles listées dans `data/audio-a-confirmer.json` ont été choisies sur leur titre, sans écoute. Réglages → « Vérifier les pistes » permet de les contrôler et de copier un rapport.
 

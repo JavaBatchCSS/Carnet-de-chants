@@ -4,15 +4,13 @@ M:4/4
 L:1/16
 Q:1/4=100
 K:Ab
-P:Refrain
-A3A | A8 A2B2 c2d2 | c4 c4 (c2d2) c2B2 | B8 (B2c2) B2A2 |
+"^Refrain"A3A | A8 A2B2 c2d2 | c4 c4 (c2d2) c2B2 | B8 (B2c2) B2A2 |
 w: Ô ma Troupe, ô Trou-pe ché-ri-e, Que * dans tes rangs l'on * vit heu-
 A8 z4 A3A | A8 A2B2 c3d | c4 c4 c2d2 c3B | B8 B2c2 B3A |
 w: reux~! Gar-de-nous, par Jé-sus, Ma-ri-e, Gar-de-nous tou-jours purs et gé-né-
 A8 z8 ||
 w: reux.
-P:Couplet
-z8 z4 A3F | d8- d3F F3E | E8 E2 z2 A3A | A8- A2G2 A2B2 |
+"^Couplet"z8 z4 A3F | d8- d3F F3E | E8 E2 z2 A3A | A8- A2G2 A2B2 |
 w: C'est ta Loi * qui nous ras-sem-ble, Ta pro-messe * qui nous u-
 B8 z4 B2c2 | d6- d2 (c2B2) A2B2 | c8 c2 z2 c3c | c6 c2 e6 c2 |
 w: nit, C'est ta croix * qui * tout en-sem-ble Nous dé-core et nous bé-

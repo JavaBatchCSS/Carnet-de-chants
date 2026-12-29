@@ -209,10 +209,8 @@ function renderSong() {
   } else if (mode !== 'partition') {
     body = (state.paper ? '<p class="note">Ce chant a été ajouté après l’impression : il n’a pas de page dans le carnet papier.</p>' : '') + '<div class="lyrics' + (s.center ? ' center' : '') + '">' + s.html + '</div>';
   } else {
-    var sung = s.score && /\nw:/.test(s.score.abc || '');
     body = s.score
-      ? '<div class="score">' + (s.score.images ? s.score.images.map(function (x) { return '<img src="' + esc(x) + '" alt="Partition de ' + esc(s.title) + '">'; }).join('') : '<div id="score"><p class="note">Chargement de la partition…</p></div>') + '</div><p class="note">Source : <a href="' + esc(s.score.source) + '" target="_blank" rel="noopener">voir la partition d’origine</a> · ' + esc(s.score.licence) + (s.score.note ? '<br>' + esc(s.score.note) : '') + '</p>' +
-        '<div class="card"><h2>' + (sung || s.score.images ? 'Toutes les paroles' : 'Paroles') + '</h2>' + (sung || s.score.images ? '' : '<p class="note">Nous n’avons pas pu placer les paroles sous les notes de façon sûre : les voici à part.</p>') + '<div class="lyrics under">' + s.html + '</div></div>'
+      ? '<div class="sing"><div class="score">' + (s.score.images ? s.score.images.map(function (x) { return '<img src="' + esc(x) + '" alt="Partition de ' + esc(s.title) + '">'; }).join('') : '<div id="score"><p class="note">Chargement de la partition…</p></div>') + '</div><div class="lyrics rest" id="rest">' + s.html + '</div></div><p class="note">Source : <a href="' + esc(s.score.source) + '" target="_blank" rel="noopener">voir la partition d’origine</a> · ' + esc(s.score.licence) + (s.score.note ? '<br>' + esc(s.score.note) : '') + '</p>'
       : '<div class="empty">' + (s.scoreLink ? '<p>Cette partition n’est pas libre de droits : on ne peut pas la recopier ici, mais elle existe ailleurs.</p><a class="btn" target="_blank" rel="noopener" href="' + esc(s.scoreLink.url) + '">' + icon('ext') + esc(s.scoreLink.nom || 'Voir la partition') + '</a>' : 'Pas encore de partition vérifiée pour ce chant.') + '</div>';
   }
 
@@ -233,14 +231,14 @@ function renderSong() {
   var img = view.querySelector('.sheet img');
   if (img) img.onload = fit;
   if (state.paper) n.forEach(function (x) { if (x && !x.annexe) new Image().src = 'data/carnet/' + (x.base + 2) + '.webp'; });
-  fit();
-  if (mode === 'partition' && s.score && s.score.abc) drawScore(s);
+  if (mode === 'partition' && s.score && s.score.abc) drawScore(s); else fit();
 }
 
 /* Ajuste la taille et le nombre de colonnes pour que le chant tienne entier à l'écran.
    S'il est trop long pour rester lisible, on garde une taille confortable et on fait défiler. */
 function fit() {
-  var box = view.querySelector('.lyrics:not(.under)'), sheet = view.querySelector('.sheet');
+  if ($('score')) { layScore(state.song); return; }
+  var box = view.querySelector('.lyrics:not(.rest)'), sheet = view.querySelector('.sheet');
   var room = function (el) { return view.clientHeight - (el.getBoundingClientRect().top - view.getBoundingClientRect().top + view.scrollTop) - parseFloat(getComputedStyle(el.closest('.page')).paddingBottom) - 4 - ($('story') ? 46 : 0); };   // on laisse dépasser le titre de l'histoire
   if (sheet) {
     // La page entière tient à l'écran ; agrandie, elle défile dans son cadre.
@@ -291,19 +289,94 @@ function loadAbc() {
   });
   return abcLoading;
 }
-function drawScore(s) {
-  loadAbc().then(function () {
-    var box = $('score');
-    if (!box || state.song !== s) return;
-    // La portée est dessinée puis mise à la largeur du cadre : rien ne dépasse, quel que soit l'écran.
-    var small = box.clientWidth < 560, wide = small ? 470 : Math.min(box.clientWidth - 40, 760);
-    window.ABCJS.renderAbc(box, s.score.abc.replace(/^T:.*\n/gm, ''), {
-      visualTranspose: state.transpose, staffwidth: wide, add_classes: true, responsive: 'resize',
-      paddingtop: 6, paddingbottom: 6, paddingleft: 4, paddingright: 4,
-      format: { vocalfont: 'Georgia ' + (small ? 15 : 13) + ' normal' },
-      wrap: { minSpacing: 1.5, maxSpacing: 2.6, preferredMeasuresPerLine: (small ? 3 : 4) - (/\nw:/.test(s.score.abc) ? 1 : 0) }
+function drawScore(s) { loadAbc().then(function () { layScore(s); }).catch(function () { var box = $('score'); if (box) box.innerHTML = '<p class="note">La partition n’a pas pu être chargée. Vérifiez la connexion.</p>'; }); }
+
+/* Met toute la partition à l'écran, sans défiler. On essaie, du plus grand au plus petit :
+   1. tous les couplets empilés sous les notes ; 2. le refrain et le premier couplet notés, les autres en texte à côté ou dessous.
+   Si rien ne tient en restant lisible, on garde la deuxième forme et on fait défiler. */
+var LYRIC = 15;   // en points : 20 pixels avant réduction
+function layScore(s) {
+  var box = $('score'), rest = $('rest');
+  if (!box || !window.ABCJS || state.song !== s) return;
+  var sing = box.closest('.sing'), small = phone(), blocks = [].slice.call(rest.querySelectorAll('.verse,.refrain'));
+  var room = view.clientHeight - (sing.getBoundingClientRect().top - view.getBoundingClientRect().top + view.scrollTop) - parseFloat(getComputedStyle(sing.closest('.page')).paddingBottom) - 6;
+  var notes = function (abc) {   // nombre moyen de notes par mesure : décide du nombre de mesures par ligne
+    var m = abc.split('\n').filter(function (l) { return l && !/^[A-Za-z]:/.test(l); }).join(' ').replace(/"[^"]*"|![^!]*!|\{[^}]*\}|\[[A-Z]:[^\]]*\]/g, '');
+    return (m.match(/[A-Ga-gz]/g) || []).length / Math.max(1, (m.match(/\|/g) || []).length);
+  };
+  var draw = function (abc, px, m) {   // px : taille des paroles à l'écran
+    var sw = Math.round((box.clientWidth - 4) * LYRIC * 4 / 3 / px) - 12;
+    window.ABCJS.renderAbc(box, abc.replace(/^T:.*\n/gm, ''), {
+      visualTranspose: state.transpose, staffwidth: sw, add_classes: true, responsive: 'resize',
+      paddingtop: 2, paddingbottom: 0, paddingleft: 4, paddingright: 4,
+      format: { vocalfont: 'Georgia ' + LYRIC + ' normal', staffsep: 24, sysstaffsep: 20, musicspace: 0, vocalspace: 0 },
+      wrap: { minSpacing: 1.2, maxSpacing: 2.6, preferredMeasuresPerLine: Math.max(1, Math.round((sw - 50) / (m * (/\nw:/.test(abc) ? 40 : 26)))) }
     });
-  }).catch(function () { var box = $('score'); if (box) box.innerHTML = '<p class="note">La partition n’a pas pu être chargée. Vérifiez la connexion.</p>'; });
+  };
+  var show = function (cover) { blocks.forEach(function (b, i) { b.hidden = cover.indexOf(i) >= 0; }); rest.hidden = blocks.length > 0 && cover.length >= blocks.length; };
+  var sizes = small ? [13, 12, 11, 10, 9.3] : [17, 15.5, 14, 13, 12, 11];
+  var tryAll = function (abc, cover, side) {
+    show(cover);
+    var side2 = side && !rest.hidden, m = notes(abc);
+    sing.classList.toggle('side', side2);
+    var test = function (i) {
+      draw(abc, sizes[i], m);
+      var h = sing.firstChild.offsetHeight;
+      return h <= room && (rest.hidden || fitRest(rest, side2 ? room : room - h - 10, small));
+    };
+    // On commence par la plus petite taille : si elle ne tient pas, inutile d'essayer les autres.
+    var hi = sizes.length - 1, lo = 0;
+    if (!test(hi)) return false;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (test(mid)) hi = mid; else lo = mid + 1; }
+    test(hi);
+    return true;
+  };
+  var one = s.score.abc, wide = sing.clientWidth >= 860, ok = false;
+  sing.classList.remove('long');
+  if (s.score.all) ok = tryAll(s.score.all, s.score.coverAll, wide);
+  if (!ok) ok = (wide && tryAll(one, s.score.cover, true)) || tryAll(one, s.score.cover, false);
+  if (!ok) {
+    sing.classList.add('long'); show(s.score.cover); sing.classList.toggle('side', wide && !rest.hidden);
+    rest.style.fontSize = rest.style.columnCount = '';
+    // trop long pour l'écran : la partition reste entière en haut, on ne fait défiler que les couplets
+    sizes.some(function (px) { draw(one, px, notes(one)); return sing.firstChild.offsetHeight <= room * 0.66; });
+    if (!rest.hidden) { rest.style.fontSize = (small ? 13 : 15) + 'px'; rest.style.columnCount = Math.max(1, Math.floor(rest.clientWidth / (small ? 165 : 230))); }
+  } else if (s.score.all && box.querySelector('.abcjs-lyric')) numberRows(box, s.score);
+}
+// Les autres couplets en texte : la plus grande taille qui tient dans la hauteur restante.
+function fitRest(el, avail, small) {
+  var w = el.clientWidth, least = small ? 10.5 : 12, most = small ? 16 : 19;
+  var ok = function (size) {
+    for (var c = 1; c <= 4 && (c === 1 || w / c > size * 11.5); c++) {
+      el.style.fontSize = size + 'px'; el.style.columnCount = c;
+      if (el.offsetHeight <= avail && el.scrollWidth <= w + 1) return true;
+    }
+    return false;
+  };
+  if (avail < 40 || !ok(least)) return false;
+  while (most - least > 0.6) { var mid = (least + most) / 2; if (ok(mid)) least = mid; else most = mid; }
+  return ok(least);
+}
+// Écrit « 1. 2. 3. » au début de chaque portée, devant les couplets empilés.
+function numberRows(box, score) {
+  var svg = box.querySelector('svg'), lines = {};
+  svg.querySelectorAll('.abcjs-lyric').forEach(function (t) {
+    var l = (String(t.getAttribute('class')).match(/abcjs-l(\d+)/) || [])[1]; if (l === undefined) return;
+    (lines[l] = lines[l] || []).push(t);
+  });
+  Object.keys(lines).forEach(function (l) {
+    var most = lines[l].reduce(function (a, t) { return t.querySelectorAll('tspan').length > a.querySelectorAll('tspan').length ? t : a; });
+    var full = score.verses.map(function (v, i) { return lines[l].some(function (t) { var r = t.querySelectorAll('tspan')[i]; return r && r.textContent.trim(); }); });
+    if (full.filter(Boolean).length < 2) return;
+    var n = most.cloneNode(false), rows = most.querySelectorAll('tspan'); n.setAttribute('class', 'vnum'); n.setAttribute('x', 4); n.setAttribute('text-anchor', 'start');
+    score.verses.forEach(function (v, i) {
+      if (!rows[i]) return;
+      var k = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); k.setAttribute('x', 4);
+      if (i) k.setAttribute('dy', rows[i].getAttribute('dy') || '1.2em');
+      k.textContent = full[i] ? v + '.' : '\u00a0'; n.appendChild(k);
+    });
+    most.parentNode.appendChild(n);
+  });
 }
 
 /* ---------- Lecteur audio (YouTube ou MP3) : unique, il continue quand on change de page ---------- */

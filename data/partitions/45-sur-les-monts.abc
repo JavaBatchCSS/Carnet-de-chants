@@ -4,8 +4,7 @@ M:4/2
 L:1/8
 Q:1/2=70
 K:Am
-P:Refrain
-E3 C | A,12 ^G,3 A, |
+"^Refrain"E3 C | A,12 ^G,3 A, |
 w: Sur les monts tout puis-
 B,12 F3 E | D12 E3 F |
 w: sants, On n'en-tend que le
@@ -19,8 +18,7 @@ F12 E3 F | E4 D4 C4 B,4 |
 w: voir, Nous al-lons cher-cher le
 A,8 ||
 w: vent.
-P:Couplet
-[M:4/4] z C B,A, | E2 E2 z C B,A, | F2 D2 z D EF | E2 D2 C2 D2 |
+[M:4/4] "^Couplet"z C B,A, | E2 E2 z C B,A, | F2 D2 z D EF | E2 D2 C2 D2 |
 w: La route est du-re sur la mon-ta-gne, Mais nous al-lons, pleins de cou-
 E4 z C B,A, | E3 E A3 E | G2 F2 z D EF | E2 D2 C2 D2 |
 w: rage, Dans l'ou-ra-gan, nos cœurs qui chan-tent Sont dé-li-vrés de leurs tour-
