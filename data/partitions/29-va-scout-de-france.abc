@@ -4,7 +4,8 @@ M:2/4
 L:1/16
 Q:1/4=110
 K:C
-"^Couplet"c4 G3A | B8 | B4 d3B | A4 F4 |
+%:couplet
+c4 G3A | B8 | B4 d3B | A4 F4 |
 w: Va, scout de France~! et, ton bâ-ton en
 E6 E2 | G4 F3E | G4 G4 | B4 A3G |
 w: main, Va t'en sur la route Prê-cher la loi
@@ -16,7 +17,8 @@ E6 E2 | D4 E3F | G4 F3G | A4 B4 |
 w: meur, En-seigne à tes frères La loi simple et
 c4 ^c4 | d4 c3A | E4 ^F4 | G8 ||
 w: claire, La loi de France et d'hon-neur~!
-"^Refrain"z3 E E3F | G4 c4 | e4 d4 | c8 |
+%:refrain
+z3 E E3F | G4 c4 | e4 d4 | c8 |
 w: Tout en mar-chant, mar-chant, mar-chant,
 z3 E E3F | G4 c4 | c4 A4 | B4 D3E |
 w: Et par les bois et par les champs, Ob-ser-

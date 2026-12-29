@@ -4,6 +4,7 @@ M:4/4
 L:1/8
 Q:1/4=75
 K:F
+%:couplet
 C/ C > C | F2 F2 G2 G2 | c3 A F
 w: Al-lons, ar-mée des Ca-tho-li-* ques,
 z/ F/ A > F | D2 B4 G > E | F4
@@ -22,6 +23,7 @@ z G | _A3 A A A B c | G6
 w: Qui vien-nent jus-que dans vos bras
 _A G | F3 F F _A G F | F2 E
 w: E-gor-ger vos filles et vos fem-* mes.
+%:refrain
 z z2 z3/2 c/ || c4 - c > c A > F | G6
 w: Aux ar-* mes Ven-dé-ens,
 z3/2 c/ | c4 - c > c A > F | G4 - G

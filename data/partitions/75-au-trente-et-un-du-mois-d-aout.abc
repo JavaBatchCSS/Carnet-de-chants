@@ -4,14 +4,18 @@ M:6/8
 L:1/8
 Q:1/4=120
 K:G
+%:couplet
 D D D | G3 B B B | G3 B B B | B3 G B G | A3 D D D |
 w: Au trente et un du mois d'a-oût, Au trente et un du mois d'a-oût, Nous vîmes ve-
  G3 B B B | G3 B B B | B3 G B G | A3 A B c |
 w: nir sous l'vent à nous, Nous vîmes ve-nir sous l'vent à nous, U-ne fré-
  d3 G G F | E3 D z D | G3/2 G/ G G2 F/ G/ |
 w: ga-te d'An-gle-ter-re Qui fen-dait la mer et les
- A3 A B c | B3 A G A | G2 z D D D | G3/2 G/ G B B B | G3 B B B |
-w: flots, C'é-tait pour al-ler à Bor-deaux! Bu-vons un coup, * * bu-vons en deux, A la san-
+ A3 A B c | B3 A G A | G2 z
+w: flots, C'é-tait pour al-ler à Bor-deaux!
+%:refrain
+D D D | G3/2 G/ G B B B | G3 B B B |
+w: Bu-vons un coup, * * bu-vons en deux, A la san-
  B3 G B G | A3 A B c | d3 G G F | E3 D z D | G3/2 G/ G A G A |
 w: té des a-mou-reux, A la san-té du roi de Fran-ce! Et merd' pour le roi d'An-gle-
 HB3 A B c | B3 A G A | G2 z ||

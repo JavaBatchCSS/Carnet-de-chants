@@ -4,11 +4,15 @@ M:2/4
 L:1/16
 Q:1/4=120
 K:C
+%:couplet
 |: E2F2 | [M:3/4] G4 e4 d2d2 | [M:2/4] c2c2 E2F2 | [M:3/4] G4 e4 d2d2 |
 w: J’ai une a-mie dans le mon-de, Mais elle est bien loin hé-
 [M:2/4] c4 :| f2e2 | d2c2 d2e2 | d2c2 f2e2 |
 w: las~! J’ai quel-que chose à lui di-re, Oui, mais
-d2c2 B2A2 | G4 |: E3F | G2c2 B2d2 | c2c2 E3F |
-w: qui le lui di-ra~? La vio-let-te dou-ble, dou-ble, La vio-
+d2c2 B2A2 | G4 |
+w: qui le lui di-ra~?
+%:refrain
+: E3F | G2c2 B2d2 | c2c2 E3F |
+w: La vio-let-te dou-ble, dou-ble, La vio-
 G2c2 B2d2 | c4 :|
 w: let-te dou-ble-ra.

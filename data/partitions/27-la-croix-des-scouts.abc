@@ -4,7 +4,8 @@ M:2/4
 L:1/8
 Q:1/4=110
 K:F
-"^Couplet"C2 | F3 F | EF GF | A2 G2- |
+%:couplet
+C2 | F3 F | EF GF | A2 G2- |
 w: Quand il par-tait pour la croi-sa-de,
 G z G2 | G3 E | CG GG | Fc cc |
 w: * Pour dé-li-vrer le saint tom-beau, le saint tom-
@@ -14,7 +15,8 @@ G z G2 | G3 E | CG GG | Fc cc |
 w: * A-vait la croix pour son dra-peau, pour son dra-
 c z ||
 w: peau.
-"^Refrain"(cB) | AA A2- | AA GA | c2 B2- |
+%:refrain
+(cB) | AA A2- | AA GA | c2 B2- |
 w: Ô * croix des scouts, * croix glo-ri-eu-se,
 B z (BA) | GG G2- | Gc cc | A4- |
 w: * Croix * des hé-ros * des an-ciens jours,

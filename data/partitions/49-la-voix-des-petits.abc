@@ -4,11 +4,13 @@ M:4/4
 L:1/8
 Q:1/2=60
 K:F
-"^Solo"F3 G A2 F2 | D2 F2 C4 | c3 d c2 A2 | A2 G2 G4 |
+%:couplet
+F3 G A2 F2 | D2 F2 C4 | c3 d c2 A2 | A2 G2 G4 |
 w: É-cou-tez l'ap-pel loin-tain Qui s'é-tend sous le ciel d'or,
 F F2 G A2 F2 | D2 F2 C4 | c3 d c2 A2 |  {/A} G3 F !fermata!F4 ||
 w: De-puis la mer aux flots d'é-tain Jus-qu'aux tours du châ-teau fort.
-"^Chœur"A2 c2 c2 c2 | A2 c2 c4 | f3 e {/e} (d2 c2) | (dc) BA !fermata!G2 G2 |
+%:refrain
+A2 c2 c2 c2 | A2 c2 c4 | f3 e {/e} (d2 c2) | (dc) BA !fermata!G2 G2 |
 w: C'est l'ap-pel doux et puis-sant de la jeu-* nes-* se de Fran-ce,
 A2 A2 G2 F2 | D F3 C4 | d3 d c2 A2 |  {/A} G3 F !fermata!F4 |]
 w: C'est l'ap-pel doux et puis-sant D'un mil-lion d'a-do-les-cents.

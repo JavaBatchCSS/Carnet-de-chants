@@ -3,13 +3,17 @@ T:Le vieux Joe
 M:4/4
 L:1/8
 K:D
+%:couplet
  D2 F> G A3 A/ A/ | B d c B A4 | D2 F> G
 w: Ils ne sont plus Les beaux jours de l'a-mi-tié. Tous mes a-
 A3 A/ A/ | B A G F E4 | D2 F> G A3 A/ A/ |
 w: mis Ont quit-té les co-ton-niers, Ils sont par-tis Au pa-
 B d c B A3 d | c> d e c d B A B |
 w: ys du grand re-pos; J'en-tends leurs dou-ces voix chan-ter E-
-F2 E2 HD3  A | F A z A F A z A/ A/ | B d c B
-w: ho vieux Joe! Me voi-là, Me voi-là, Tout bri-sé par les tra-
+F2 E2 HD3
+w: ho vieux Joe!
+%:refrain
+A | F A z A F A z A/ A/ | B d c B
+w: Me voi-là, Me voi-là, Tout bri-sé par les tra-
 A3 d | c>d e c d B A B | F2 E2 D4 ||
 w: vaux, J'en-tends leurs dou-ces voix chan-ter E-ho vieux Joe!

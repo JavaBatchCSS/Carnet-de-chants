@@ -4,9 +4,11 @@ M:4/4
 L:1/8
 Q:1/4=104
 K:Gm
+%:couplet
 G2 A^F G3B | AB cA B2 A2 | G2 A^F G3B | AB cB A4 |
 w: Fier che-va-lier, l'é-clat de ton ar-mu-re Comme un so-leil, at-ti-re tous les yeux;
-d2 cB c3B | AB GA ^F2 D2 | d2 cB c3B | AB GA ^F3D |
-w: Ta lo-yau-té, ton â-me tou-te pu-re, Nous ont con-quis et nous voi-ci jo-yeux. Saint
-G3/2^F/ GA B2 AB | cc BA B2 AD | G3/2^F/ GA B2 AB | cc BA G4 |
-w: Geor-ges gui-de-nous Sur la rou-te claire et bel-le, Saint Geor-ges gui-de-nous Rends-nous fermes et prêts à tout.
+d2 cB c3B | AB GA ^F2 D2 | d2 cB c3B | AB GA ^F3
+w: Ta lo-yau-té, ton â-me tou-te pu-re, Nous ont con-quis et nous voi-ci jo-yeux.
+%:refrain
+D | G3/2^F/ GA B2 AB | cc BA B2 AD | G3/2^F/ GA B2 AB | cc BA G4 |
+w: Saint Geor-ges gui-de-nous Sur la rou-te claire et bel-le, Saint Geor-ges gui-de-nous Rends-nous fermes et prêts à tout.

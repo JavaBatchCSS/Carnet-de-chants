@@ -291,65 +291,84 @@ function loadAbc() {
 }
 function drawScore(s) { loadAbc().then(function () { layScore(s); }).catch(function () { var box = $('score'); if (box) box.innerHTML = '<p class="note">La partition n’a pas pu être chargée. Vérifiez la connexion.</p>'; }); }
 
-/* Met toute la partition à l'écran, sans défiler. On essaie, du plus grand au plus petit :
-   1. tous les couplets empilés sous les notes ; 2. le refrain et le premier couplet notés, les autres en texte à côté ou dessous.
-   Si rien ne tient en restant lisible, on garde la deuxième forme et on fait défiler. */
-var LYRIC = 15;   // en points : 20 pixels avant réduction ; sur téléphone, notes un peu plus petites que les paroles
+/* La partition ne porte que le 1er couplet et le refrain, chacun dans son cadre comme dans « Paroles » ; la suite est écrite dessous (à côté sur grand écran).
+   On prend la plus grande taille qui fait tout tenir à l'écran ; si rien ne tient en restant lisible, on garde une taille confortable et on défile. */
+function scoreParts(score) {
+  var head = [], parts = [], cur = null, meter = null, started = false;
+  score.abc.split('\n').forEach(function (l) {
+    var m = l.match(/^%:(couplet|refrain)/);
+    if (m) { cur = { kind: m[1], lines: [], meter: meter }; parts.push(cur); started = true; return; }
+    if (!started && /^[A-Za-z]:/.test(l) && !/^w:/.test(l)) { head.push(l); return; }
+    if (!cur) { cur = { kind: 'couplet', lines: [], meter: null }; parts.push(cur); started = true; }
+    cur.lines.push(l);
+    var n = l.match(/(?:^|\[)M:([^\]\n]+)/g); if (n) meter = n[n.length - 1].replace(/^\[?M:/, '');
+  });
+  var title = /^[TQ]:/;
+  return parts.filter(function (p) { return p.lines.some(function (l) { return l && !/^[w%]:?/.test(l); }); }).map(function (p, i) {
+    var h = head.filter(function (l) { return !/^T:/.test(l) && !(i && title.test(l)); }).map(function (l) { return p.meter && /^M:/.test(l) ? 'M:' + p.meter : l; });
+    return { kind: p.kind, head: h, lines: p.lines };
+  });
+}
+// une espace insécable après chaque fin de mot : les mots ne se touchent jamais, même serrés
+function airy(l) { return /^w:/.test(l) ? l.replace(/([^\s*_|~-])(?=\s|$)/g, function (c, x, i) { return i < 2 ? c : c + '~'; }) : l; }
 function layScore(s) {
   var box = $('score'), rest = $('rest');
   if (!box || !window.ABCJS || state.song !== s) return;
-  var sing = box.closest('.sing'), small = phone(), lyric = small ? 18 : LYRIC, blocks = [].slice.call(rest.querySelectorAll('.verse,.refrain'));
+  var sing = box.closest('.sing'), small = phone(), blocks = [].slice.call(rest.querySelectorAll('.verse,.refrain'));
+  blocks.forEach(function (b, i) { b.hidden = s.score.cover.indexOf(i) >= 0; });
+  rest.hidden = blocks.length > 0 && s.score.cover.length >= blocks.length;
   var room = view.clientHeight - (sing.getBoundingClientRect().top - view.getBoundingClientRect().top + view.scrollTop) - parseFloat(getComputedStyle(sing.closest('.page')).paddingBottom) - 6;
-  var notes = function (abc) {   // nombre moyen de notes par mesure : décide du nombre de mesures par ligne
-    var m = abc.split('\n').filter(function (l) { return l && !/^[A-Za-z]:/.test(l); }).join(' ').replace(/"[^"]*"|![^!]*!|\{[^}]*\}|\[[A-Z]:[^\]]*\]/g, '');
-    return (m.match(/[A-Ga-gz]/g) || []).length / Math.max(1, (m.match(/\|/g) || []).length);
-  };
-  // une espace insécable après chaque fin de mot : les mots ne se touchent jamais, même serrés
-  var airy = function (abc) { return abc.replace(/^w:.*$/gm, function (l) { return l.replace(/([^\s*_|~-])(?=\s|$)/g, function (c, x, i) { return i < 2 ? c : c + '~'; }); }); };
-  var draw = function (abc, px, m) {   // px : taille des paroles à l'écran
-    var sw = Math.round((box.clientWidth - 4) * lyric * 4 / 3 / px) - 12;
-    window.ABCJS.renderAbc(box, airy(abc).replace(small ? /^[TQ]:.*\n/gm : /^T:.*\n/gm, ''), {
-      visualTranspose: state.transpose, staffwidth: sw, add_classes: true, responsive: 'resize', selectTypes: false,   // toucher la partition ne colore plus une note
-      paddingtop: 2, paddingbottom: 0, paddingleft: 4, paddingright: 4,
-      format: { vocalfont: 'Georgia ' + lyric + ' normal', staffsep: small ? 20 : 24, sysstaffsep: small ? 16 : 20, musicspace: 0, vocalspace: 0 },
-      wrap: { minSpacing: small ? 1 : 1.2, maxSpacing: 2.6, preferredMeasuresPerLine: Math.max(1, Math.round((sw - 50) / (m * (/\nw:/.test(abc) ? (small ? 32 : 40) : 26)))) }
+  var parts = scoreParts(s.score), side = sing.clientWidth >= 860 && !rest.hidden;
+  sing.classList.toggle('side', side);
+  box.innerHTML = parts.map(function (p) {
+    var sung = p.lines.some(function (l) { return /^w:/.test(l); });
+    var label = !sung && p.kind !== 'refrain' ? '' : p.kind === 'refrain' ? 'Refrain :' : s.score.verses > 1 ? (s.score.verse || 1) + '.' : '';
+    return '<div class="part ' + p.kind + '">' + (label && (p.kind === 'refrain' || label !== '') ? '<div class="part-label">' + label + '</div>' : '') + '<div class="staff"></div></div>';
+  }).join('');
+  var draw = function (px) {   // px : taille des paroles sous les notes, à l'écran
+    parts.forEach(function (p, i) {
+      var el = box.children[i].lastChild;
+      var sw = Math.round((el.clientWidth - 2) * 20 / px) - 12;
+      var abc = p.head.concat(p.lines.map(airy)).join('\n');
+      var m = p.lines.filter(function (l) { return l && !/^[A-Za-z%]:/.test(l); }).join(' ').replace(/"[^"]*"|![^!]*!|\{[^}]*\}|\[[A-Z]:[^\]]*\]/g, '');
+      var per = (m.match(/[A-Ga-gz]/g) || []).length / Math.max(1, (m.match(/\|/g) || []).length);
+      var n = Math.max(2, Math.round((sw - 40) / (per * 27)));
+      // une ligne trop longue rétrécirait toute la portée : on met alors moins de mesures par ligne
+      var tight = 0;
+      for (; n >= 1; n--) {
+        window.ABCJS.renderAbc(el, small ? abc.replace(/^Q:.*\n/gm, '') : abc, {
+          visualTranspose: state.transpose, staffwidth: sw, add_classes: true, responsive: 'resize', selectTypes: false,
+          paddingtop: 0, paddingbottom: 0, paddingleft: 2, paddingright: 2,
+          format: { vocalfont: 'Georgia ' + (p.kind === 'refrain' ? '15 italic' : '15 normal'), staffsep: small ? 8 : 16, sysstaffsep: small ? 8 : 14, musicspace: 0, vocalspace: 0 },
+          wrap: { minSpacing: tight ? .6 : small ? .9 : 1.1, maxSpacing: 2.6, preferredMeasuresPerLine: n }
+        });
+        var svg = el.querySelector('svg');
+        if (!svg || !svg.viewBox.baseVal) break;
+        var alone = el.querySelectorAll('.abcjs-l1').length && el.querySelectorAll('.abcjs-note.abcjs-l0').length <= 2;
+        if (alone && tight < 2) {   // d'abord en serrant ; sinon sans la barre qui suit la note d'élan
+          if (++tight === 2) abc = abc.replace(/\n([^\n%|:"\[]{1,8})\|(?![\]:|1-9])/, '\n$1');
+          n = Math.max(2, n) + 1; continue;
+        }
+        if (svg.viewBox.baseVal.width <= sw + 40) break;
+      }
     });
   };
-  var show = function (cover) { blocks.forEach(function (b, i) { b.hidden = cover.indexOf(i) >= 0; }); rest.hidden = blocks.length > 0 && cover.length >= blocks.length; };
-  var sizes = small ? [13, 12, 11, 10, 9.3] : [17, 15.5, 14, 13, 12, 11];
-  var tryAll = function (abc, cover, side) {
-    show(cover);
-    var side2 = side && !rest.hidden, m = notes(abc);
-    sing.classList.toggle('side', side2);
-    var test = function (i) {
-      draw(abc, sizes[i], m);
-      var h = sing.firstChild.offsetHeight;
-      return h <= room && (rest.hidden || fitRest(rest, side2 ? room : room - h - 10, small));
-    };
-    // On commence par la plus petite taille : si elle ne tient pas, inutile d'essayer les autres.
-    var hi = sizes.length - 1, lo = 0;
-    if (!test(hi)) return false;
-    while (lo < hi) { var mid = (lo + hi) >> 1; if (test(mid)) hi = mid; else lo = mid + 1; }
-    test(hi);
-    return true;
+  var sizes = small ? [15, 14, 13, 12] : [19, 17.5, 16, 14.5];
+  var fits = function (px) {
+    draw(px);
+    var h = box.parentNode.offsetHeight;
+    return h <= room && (rest.hidden || fitRest(rest, side ? room : room - h - 10, small));
   };
-  var one = s.score.abc, wide = sing.clientWidth >= 860, ok = false;
-  sing.classList.remove('long');
-  if (s.score.all) ok = tryAll(s.score.all, s.score.coverAll, wide);
-  if (!ok) ok = (wide && tryAll(one, s.score.cover, true)) || tryAll(one, s.score.cover, false);
-  if (!ok) {
-    sing.classList.add('long'); show(s.score.cover); sing.classList.toggle('side', wide && !rest.hidden);
-    rest.style.fontSize = rest.style.columnCount = '';
-    // trop long pour l'écran : la partition reste entière en haut, on ne fait défiler que les couplets
-    sizes.some(function (px) { draw(one, px, notes(one)); return sing.firstChild.offsetHeight <= room * 0.66; });
-    if (!rest.hidden) { rest.style.fontSize = (small ? 13 : 15) + 'px'; rest.style.columnCount = Math.max(1, Math.floor(rest.clientWidth / (small ? 165 : 230))); }
-  } else if (s.score.all && box.querySelector('.abcjs-lyric')) numberRows(box, s.score);
+  if (sizes.some(fits)) { sing.classList.remove('long'); return; }
+  // trop long pour l'écran : taille confortable, et on défile
+  sing.classList.add('long'); draw(sizes[1]);
+  rest.style.fontSize = (small ? 16 : 17) + 'px'; rest.style.columnCount = small ? 1 : Math.max(1, Math.floor(rest.clientWidth / 300));
 }
-// Les autres couplets en texte : la plus grande taille qui tient dans la hauteur restante.
+// Les autres couplets en texte : la plus grande taille qui tient dans la hauteur restante, sans colonnes trop étroites.
 function fitRest(el, avail, small) {
-  var w = el.clientWidth, least = small ? 10.5 : 12, most = small ? 16 : 19;
+  var w = el.clientWidth, least = small ? 14 : 15, most = small ? 17 : 19;
   var ok = function (size) {
-    for (var c = 1; c <= 4 && (c === 1 || w / c > size * 11.5); c++) {
+    for (var c = 1; c <= 4 && (c === 1 || w / c > size * 14); c++) {
       el.style.fontSize = size + 'px'; el.style.columnCount = c;
       if (el.offsetHeight <= avail && el.scrollWidth <= w + 1) return true;
     }
@@ -358,27 +377,6 @@ function fitRest(el, avail, small) {
   if (avail < 40 || !ok(least)) return false;
   while (most - least > 0.6) { var mid = (least + most) / 2; if (ok(mid)) least = mid; else most = mid; }
   return ok(least);
-}
-// Écrit « 1. 2. 3. » au début de chaque portée, devant les couplets empilés.
-function numberRows(box, score) {
-  var svg = box.querySelector('svg'), lines = {};
-  svg.querySelectorAll('.abcjs-lyric').forEach(function (t) {
-    var l = (String(t.getAttribute('class')).match(/abcjs-l(\d+)/) || [])[1]; if (l === undefined) return;
-    (lines[l] = lines[l] || []).push(t);
-  });
-  Object.keys(lines).forEach(function (l) {
-    var most = lines[l].reduce(function (a, t) { return t.querySelectorAll('tspan').length > a.querySelectorAll('tspan').length ? t : a; });
-    var full = score.verses.map(function (v, i) { return lines[l].some(function (t) { var r = t.querySelectorAll('tspan')[i]; return r && r.textContent.trim(); }); });
-    if (full.filter(Boolean).length < 2) return;
-    var n = most.cloneNode(false), rows = most.querySelectorAll('tspan'); n.setAttribute('class', 'vnum'); n.setAttribute('x', 4); n.setAttribute('text-anchor', 'start');
-    score.verses.forEach(function (v, i) {
-      if (!rows[i]) return;
-      var k = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); k.setAttribute('x', 4);
-      if (i) k.setAttribute('dy', rows[i].getAttribute('dy') || '1.2em');
-      k.textContent = full[i] ? v + '.' : '\u00a0'; n.appendChild(k);
-    });
-    most.parentNode.appendChild(n);
-  });
 }
 
 /* ---------- Lecteur audio (YouTube ou MP3) : unique, il continue quand on change de page ---------- */
@@ -900,5 +898,12 @@ render();
 if (navigator.onLine) initPlayer();
 window.addEventListener('online', initPlayer);
 keepAwake();
-if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
+// Nouvelle version publiée : on la prend tout de suite (sauf pendant une écoute, elle viendra à la prochaine ouverture).
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  var controlled = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (controlled && !player.playing) location.reload(); controlled = true; });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) reg.update().catch(function () {}); });
+  }).catch(function () {});
+}
 })();

@@ -5,7 +5,7 @@
 //           data/{audio-a-confirmer,audio-secours,audio-mp3,histoires,partitions,annexes,corrections}.json
 // Sorties : data/carnet-data.js, sw.js (version du cache)
 const fs = require('fs');
-const { stack } = require('./couplets');
+const { stack, blocksOf } = require('./couplets');
 const path = require('path');
 const crypto = require('crypto');
 const root = path.join(__dirname, '..');
@@ -59,11 +59,10 @@ function extras(song) {
   // Une partition est soit une mélodie dessinée par l'application (file), soit une image d'une partition libre (images).
   if (s) song.score = { ...(s.images ? { images: s.images.map((f) => { if (!fs.existsSync(path.join(root, 'data/partitions', f))) problems.push(`image absente : ${f}`); return `data/partitions/${f}`; }) } : { abc: read(`data/partitions/${s.file}`) }), source: s.source_url, licence: s.licence, note: s.note || '' };
   if (song.score && song.score.abc) {
-    // Les autres couplets se placent sous les notes quand leurs syllabes tombent juste ; « cover » : ce qu'il n'y a plus à écrire dessous.
+    // « cover » : ce qui est déjà sous les notes et qu'on n'écrit pas une seconde fois ; « verse » : le couplet noté.
     const c = stack(song.score.abc, song.html);
-    (s.couvre || []).forEach((i) => [c.inScore, c.inAll].forEach((t) => { if (!t.includes(i)) t.push(i); }));   // blocs signalés à la main
-    song.score.cover = c.inScore;
-    if (c.abcAll) Object.assign(song.score, { all: c.abcAll, verses: c.verses, coverAll: c.inAll });
+    (s.couvre || []).forEach((i) => { if (!c.inScore.includes(i)) c.inScore.push(i); });   // blocs signalés à la main
+    Object.assign(song.score, { cover: c.inScore, verse: c.verse, verses: blocksOf(song.html).filter((b) => b.kind === 'verse').length });
   }
   const l = scoreLinks.get(k);
   if (l && !s) song.scoreLink = { url: l.url, nom: l.nom };
