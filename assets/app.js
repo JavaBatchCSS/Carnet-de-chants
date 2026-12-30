@@ -187,26 +187,22 @@ function placeIn(l, s) {
 }
 function neighbours(s) { var l = pages(s), i = placeIn(l, s); return [l[i - 1], l[i + 1]]; }
 
-/* La fiche du chant, à part : pour la veillée (intensité, moment) et son histoire. Elle se ferme sans quitter le chant. */
-var MOMENTS = { ouverture: ['Ouverture', 12, 46], montee: ['Montée', 62, 30], sommet: ['Sommet', 120, 8], descente: ['Descente', 178, 30], cloture: ['Clôture', 228, 46] };
+/* La fiche du chant : pour la veillée (intensité, moment) et son histoire. */
+// La courbe monte doucement et redescend plus vite : le sommet est aux deux tiers.
+var MOMENTS = { ouverture: ['Ouverture', 24, 49], montee: ['Montée', 84, 28], sommet: ['Sommet', 155, 8], descente: ['Descente', 190, 29], cloture: ['Clôture', 228, 49] };
 function veilleeHtml(v) {
   var m = MOMENTS[v[1]], bar = '';
   for (var i = 1; i <= 10; i++) bar += '<i' + (i <= v[0] ? ' class="on"' : '') + '></i>';
   return '<h3>Pour la veillée</h3><p class="lvl">Intensité <b>' + v[0] + '/10</b></p><div class="gauge" aria-hidden="true">' + bar + '</div>' +
     '<p class="lvl">Moment <b>' + m[0] + '</b></p><svg class="curve" viewBox="0 0 240 62" role="img" aria-label="Place du chant sur la courbe de veillée : ' + m[0] + '">' +
-    '<path d="M6 48C50 46 80 8 120 8s70 38 114 40"/><circle cx="' + m[1] + '" cy="' + m[2] + '" r="6"/><text x="2" y="61">ouverture</text><text x="238" y="61" text-anchor="end">clôture</text></svg>' +
+    '<path d="M6 50C70 48 100 8 155 8C180 8 196 50 234 50"/><circle cx="' + m[1] + '" cy="' + m[2] + '" r="6"/><text x="2" y="61">ouverture</text><text x="238" y="61" text-anchor="end">clôture</text></svg>' +
     '<p class="note">Premier classement proposé : à corriger selon la façon dont la troupe le chante.</p>';
 }
-function openStory(s) {
-  var d = $('story') || document.body.appendChild(document.createElement('dialog'));
-  d.id = 'story'; d.className = 'card story';
-  d.innerHTML = '<form method="dialog"><button class="ibtn" aria-label="Fermer">×</button></form><h2>Fiche du chant</h2><p class="of">' + esc(s.title) + '</p>' + (s.veillee ? veilleeHtml(s.veillee) : '') +
+function ficheHtml(s) {
+  return '<div class="card fiche">' + (s.veillee ? veilleeHtml(s.veillee) : '') +
     (s.history ? '<h3>Histoire</h3><p>' + esc(s.history.text) + '</p><details><summary>Sources</summary><ul>' +
-      s.history.sources.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nom) + '</a></li>'; }).join('') + '</ul></details>' : '');
-  d.onclick = function (e) { if (e.target === d) d.close(); };
-  d.showModal();
+      s.history.sources.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nom) + '</a></li>'; }).join('') + '</ul></details>' : '') + '</div>';
 }
-window.addEventListener('hashchange', function () { var d = $('story'); if (d && d.open) d.close(); });
 
 // « (bis) » et « (ter) » en gras, comme une consigne de chant.
 function reps(html) { return html.replace(/\(\s*(bis|ter|quater)\s*\)/gi, '<b class="rep">($1)</b>'); }
@@ -214,7 +210,8 @@ function reps(html) { return html.replace(/\(\s*(bis|ter|quater)\s*\)/gi, '<b cl
 function renderSong() {
   var s = state.song, n = neighbours(s);
   // Deux façons de voir un chant : la page du carnet imprimé, ou les paroles avec la partition.
-  var mode = state.paper ? 'carnet' : 'chant';
+  var hasFiche = !s.plain && !!(s.veillee || s.history);
+  var mode = state.fiche && hasFiche ? 'fiche' : state.paper ? 'carnet' : 'chant';
   var scored = mode === 'chant' && !!s.score && !s.plain;
   var paper = mode === 'carnet' && !s.annexe;   // la page imprimée remplace le texte
   var tab = function (k, label, has) {
@@ -222,7 +219,8 @@ function renderSong() {
   };
   var fitted = prefs.fit !== false;
   var tools = '';
-  if (paper) tools = '<button type="button" data-act="zoomout" class="opt" aria-label="Page plus petite">−</button>' +
+  if (mode === 'fiche') tools = '';
+  else if (paper) tools = '<button type="button" data-act="zoomout" class="opt" aria-label="Page plus petite">−</button>' +
     '<button type="button" data-act="zoomfit" aria-pressed="' + (state.zoom === 1) + '" title="Page entière" aria-label="Voir la page entière">' + icon('fit') + '</button>' +
     '<button type="button" data-act="zoomin" class="opt" aria-label="Page plus grande">+</button>';
   else if (!scored) tools = '<button type="button" data-act="smaller" class="opt" aria-label="Texte plus petit">A−</button>' +
@@ -232,7 +230,9 @@ function renderSong() {
   var arrow = function (x, name, label) { return x ? '<a class="ibtn nav" href="' + href(x) + '" data-replace aria-label="' + label + ' : ' + esc(x.title) + '" title="' + esc(x.title) + '">' + icon(name) + '</a>' : '<span class="ibtn nav"></span>'; };
   var mates = SONGS.filter(function (x) { return x.page === s.page; });
   var body;
-  if (paper) {
+  if (mode === 'fiche') {
+    body = ficheHtml(s);
+  } else if (paper) {
     body = '<div class="sheet" data-act="zoom"><img src="data/carnet/' + (s.base + 2) + '.webp" alt="' + (s.base > 0 ? 'Page ' + s.base + ' du carnet : ' : '') + esc(s.title) + '"></div>';
   } else {
     var link = !s.score && s.scoreLink ? '<p class="linked"><a class="btn" target="_blank" rel="noopener" href="' + esc(s.scoreLink.url) + '">' + icon('ext') + esc(s.scoreLink.nom || 'Voir la partition') + '</a></p>' : '';
@@ -243,13 +243,13 @@ function renderSong() {
 
   view.innerHTML = '<article class="page song' + (scored ? ' notes' : '') + '"><header class="shead">' +
     '<a class="ibtn back" href="' + home() + '" aria-label="Retour à la liste">' + icon('back') + '</a>' +
-    '<div class="h"><h1>' + esc(s.title) + '</h1><p>' + (s.page ? 'Page ' + esc(pageNo(s)) + ' · ' : '') + '<span class="sec">' + esc(s.section) + '</span>' + (s.veillee || s.history ? ' <button type="button" class="about" data-act="story" aria-haspopup="dialog">Fiche' + (s.veillee ? ' · ' + s.veillee[0] + '/10' : '') + '</button>' : '') + '</p></div>' +
+    '<div class="h"><h1>' + esc(s.title) + '</h1><p>' + (s.page ? 'Page ' + esc(pageNo(s)) + ' · ' : '') + '<span class="sec">' + esc(s.section) + '</span>' + '</p></div>' +
     (s.plain ? '' : '<button type="button" class="ibtn" data-act="fav" aria-pressed="' + favs.has(s.id) + '" aria-label="Favori">' + icon('star') + '</button>') +
     '<button type="button" class="ibtn phone" data-act="search" aria-label="Rechercher un chant">' + icon('search') + '</button>' +
     '<button type="button" class="ibtn opt2" data-act="share" aria-label="Partager">' + icon('share') + '</button>' +
     '<button type="button" class="ibtn opt" data-act="print" aria-label="Imprimer">' + icon('print') + '</button></header>' +
     '<div class="toolbar">' + arrow(n[0], 'back', 'Chant précédent') +
-    '<div class="seg" role="tablist">' + (s.plain ? '' : tab('chant', 'Partition', true)) + tab('carnet', 'Carnet', !s.annexe) + '</div>' +
+    '<div class="seg" role="tablist">' + (s.plain ? '' : tab('chant', 'Partition', true)) + tab('carnet', 'Carnet', !s.annexe) + (hasFiche ? tab('fiche', 'Fiche', true) : '') + '</div>' +
     (tools ? '<div class="tools">' + tools + '</div>' : '') + arrow(n[1], 'next', 'Chant suivant') +
     (trackOf(s) && player.id && player.id !== s.id && player.playing ? '<button type="button" class="listen" data-act="listen">' + icon('play') + 'Écouter ce chant</button>' : '') +
     '</div>' + (mates.length > 1 ? '<nav class="mates" aria-label="Chants de la même page"><span>Sur cette page :</span>' + mates.map(function (x) { return '<a class="chip" href="' + href(x) + '" data-replace' + (x === s ? ' aria-current="page"' : '') + '>' + esc(x.title) + '</a>'; }).join('') + '</nav>' : '') + body + '</article>';
@@ -265,7 +265,7 @@ function renderSong() {
 function fit() {
   if ($('score')) { layScore(state.song); return; }
   var box = view.querySelector('.lyrics:not(.rest)'), sheet = view.querySelector('.sheet');
-  var room = function (el) { return view.clientHeight - (el.getBoundingClientRect().top - view.getBoundingClientRect().top + view.scrollTop) - parseFloat(getComputedStyle(el.closest('.page')).paddingBottom) - 4 - ($('story') ? 46 : 0); };   // on laisse dépasser le titre de l'histoire
+  var room = function (el) { return view.clientHeight - (el.getBoundingClientRect().top - view.getBoundingClientRect().top + view.scrollTop) - parseFloat(getComputedStyle(el.closest('.page')).paddingBottom) - 4; };
   if (sheet) {
     // La page entière tient à l'écran ; agrandie, elle défile dans son cadre.
     var img = sheet.firstChild, h = Math.max(200, room(sheet) - 2);
@@ -728,6 +728,7 @@ function render() {
   if (['chants', 'favoris', 'chant', 'carnet', 'reglages', 'verifier'].indexOf(page) < 0) page = 'chants';
   var prev = state.song, was = state.paper;
   state.song = null;
+  if (!/^#\/?(chant|carnet)\/./.test(location.hash)) state.fiche = false;   // en revenant à la liste, on repart des notes
   // Le carnet papier et la version interactive sont la même application : seul le contenu de la page change.
   if (page === 'chant' || page === 'chants') state.paper = false;
   if (page === 'carnet') state.paper = true;
@@ -784,6 +785,8 @@ document.addEventListener('click', function (e) {
   if (el.matches('a[data-replace]')) { e.preventDefault(); go(el.getAttribute('href'), true); return; }
   if (d.section !== undefined) { state.section = d.section; q.value = ''; renderChips(); renderList(); list.scrollTop = 0; return; }
   if (d.mode) {
+    state.fiche = d.mode === 'fiche';
+    if (state.fiche) { renderSong(); return; }
     state.paper = d.mode === 'carnet'; store.set('papier', state.paper); state.zoom = 1;
     go(href(s), true); return;
   }
@@ -791,7 +794,6 @@ document.addEventListener('click', function (e) {
   if (d.filter) { checkFilter = d.filter; renderCheck(); return; }
   var line = el.closest('.check'), id = line && line.dataset.id;
   switch (d.act) {
-    case 'story': openStory(s); break;
     case 'fav':
       if (favs.has(s.id)) favs.delete(s.id); else favs.add(s.id);
       store.set('favoris', Array.from(favs)); el.setAttribute('aria-pressed', favs.has(s.id)); renderList(); break;
