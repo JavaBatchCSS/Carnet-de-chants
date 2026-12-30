@@ -18,5 +18,11 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(caches.open('carnet-pages').then((c) => c.match(e.request).then((hit) => hit || fetch(e.request).then((res) => { if (res.ok) c.put(e.request, res.clone()); return res; }))));
     return;
   }
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request)));
+  // Avec du réseau on prend toujours la dernière version ; la copie gardée sert hors connexion ou si le réseau traîne (3 s).
+  const kept = () => caches.match(e.request, { ignoreSearch: true });
+  e.respondWith(new Promise((done, fail) => {
+    const slow = setTimeout(() => kept().then((hit) => hit && done(hit)), 3000);
+    fetch(e.request.url, { cache: 'no-cache' }).then((res) => { if (!res.ok) throw new Error(res.status); clearTimeout(slow); done(res); })
+      .catch((err) => { clearTimeout(slow); kept().then((hit) => (hit ? done(hit) : fail(err))); });
+  }));
 });

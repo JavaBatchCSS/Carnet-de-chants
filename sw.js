@@ -1,5 +1,5 @@
 // Hors connexion : l'application et les paroles restent disponibles sans réseau (l'audio demande le réseau).
-const CACHE = 'carnet-a0d4e157ce';
+const CACHE = 'carnet-3b541a0f77';
 const FILES = ['./', 'index.html', 'assets/style.css', 'assets/app.js', 'data/carnet-data.js', 'assets/vendor/abcjs-basic-min.js', 'assets/img/fsggb.png', 'assets/img/icon-192.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
@@ -18,5 +18,11 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(caches.open('carnet-pages').then((c) => c.match(e.request).then((hit) => hit || fetch(e.request).then((res) => { if (res.ok) c.put(e.request, res.clone()); return res; }))));
     return;
   }
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request)));
+  // Avec du réseau on prend toujours la dernière version ; la copie gardée sert hors connexion ou si le réseau traîne (3 s).
+  const kept = () => caches.match(e.request, { ignoreSearch: true });
+  e.respondWith(new Promise((done, fail) => {
+    const slow = setTimeout(() => kept().then((hit) => hit && done(hit)), 3000);
+    fetch(e.request.url, { cache: 'no-cache' }).then((res) => { if (!res.ok) throw new Error(res.status); clearTimeout(slow); done(res); })
+      .catch((err) => { clearTimeout(slow); kept().then((hit) => (hit ? done(hit) : fail(err))); });
+  }));
 });
