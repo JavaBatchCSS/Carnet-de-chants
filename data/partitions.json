@@ -1037,5 +1037,23 @@
   "licence": "Musique : Juan Costa (1882-1942), « El novio de la muerte », 1921",
   "note": "Air seul, sans la dernière reprise : les paroles françaises sont écrites dessous.",
   "paroles": false
+ },
+ {
+  "page": 102,
+  "title": "Kyrie des gueux",
+  "file": "102-kyrie-des-gueux.abc",
+  "source_url": "https://archive.org/details/WerckmeisterDeutschesLautenliedAufl2Berlin1917",
+  "licence": "Air de lansquenets « Wir zogen in das Feld » (XVIe s., d'après Georg Forster, mort en 1568)",
+  "note": "Air allemand « Wir zogen in das Feld » (recueil de 1917), différent peut-être de la version française : à vérifier à l’oreille.",
+  "paroles": false
+ },
+ {
+  "page": 192,
+  "title": "L'Edelweiss",
+  "file": "192-l-edelweiss.abc",
+  "source_url": "https://www.legion-etrangere.com/chants/partitions/Edelweiss%20%28v2-Partition%20validation%29.pdf",
+  "licence": "Musique : Herms Niel (1888-1954)",
+  "note": "Seules les notes sont reprises du PDF de la Légion étrangère.",
+  "paroles": true
  }
 ]
