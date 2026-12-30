@@ -1028,5 +1028,14 @@
   "licence": "Musique : Ben Tayoux (1840-1918) ; paroles Villemer et Nazet, 1871",
   "note": "Recopiée d’un ancien recueil microfilmé.",
   "paroles": true
+ },
+ {
+  "page": 65,
+  "title": "Chant de Troupe",
+  "file": "65-chant-de-troupe.abc",
+  "source_url": "https://www.legion-etrangere.com/chants/partitions/El%20novio%20de%20la%20muerte%20(v3-Partition%20validation).pdf",
+  "licence": "Musique : Juan Costa (1882-1942), « El novio de la muerte », 1921",
+  "note": "Air seul, sans la dernière reprise : les paroles françaises sont écrites dessous.",
+  "paroles": false
  }
 ]
