@@ -226,6 +226,7 @@ function renderSong() {
     (tools ? '<div class="tools">' + tools + '</div>' : '') + arrow(n[1], 'next', 'Chant suivant') +
     (trackOf(s) && player.id && player.id !== s.id && player.playing ? '<button type="button" class="listen" data-act="listen">' + icon('play') + 'Écouter ce chant</button>' : '') +
     '</div>' + (mates.length > 1 ? '<nav class="mates" aria-label="Chants de la même page"><span>Sur cette page :</span>' + mates.map(function (x) { return '<a class="chip" href="' + href(x) + '" data-replace' + (x === s ? ' aria-current="page"' : '') + '>' + esc(x.title) + '</a>'; }).join('') + '</nav>' : '') + body + '</article>';
+  if (s.excerpt) view.querySelector('.shead').insertAdjacentHTML('afterend', '<p class="excerpt"><b>Extrait audio</b> ' + esc(s.excerpt) + '</p>');
   if (s.history) view.firstChild.insertAdjacentHTML('beforeend', '<section class="card story" id="story"><h2>Histoire du chant</h2><p>' + esc(s.history.text) + '</p><details><summary>Sources</summary><ul>' +
     s.history.sources.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nom) + '</a></li>'; }).join('') + '</ul></details></section>');
   var img = view.querySelector('.sheet img');
@@ -522,7 +523,7 @@ function renderPlayer() {
   if (!s) return;
   var v = trackOf(s), mine = player.id === s.id && player.cued === v;
   var title = $('p-title');
-  title.textContent = v ? s.title + (s.check && !s.mp3 && !(checks[s.id] && checks[s.id].ok) ? ' · piste à confirmer' : '') : 'Pas encore de piste pour ce chant';
+  title.textContent = v ? (s.excerpt ? 'Extrait · ' : '') + s.title + (s.check && !s.mp3 && !(checks[s.id] && checks[s.id].ok) ? ' · piste à confirmer' : '') : 'Pas encore de piste pour ce chant';
   title.href = href(s);
   var btn = $('p-play');
   btn.disabled = !v;

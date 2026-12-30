@@ -80,6 +80,7 @@ const index = win.songs_index_data.flatMap((e) => {
   return cut.chants.map((c) => ({ page: e.page, title: c.titre, group: cut.ensemble, html: `<div class="cols c2">${c.blocs.map((b) => blocks[b]).join('')}</div>` }));
 });
 const mp3s = new Map(json('data/audio-mp3.json').pistes.map((t) => [key(t.page, t.titre), t.fichier]));
+const excerpts = new Map(json('data/audio-mp3.json').pistes.filter((t) => t.extrait).map((t) => [key(t.page, t.titre), t.extrait]));
 const mp3Path = (file) => {
   const f = `data/audio/${file}`;
   if (!fs.existsSync(path.join(root, f))) problems.push(`fichier audio absent : ${f}`);
@@ -98,7 +99,10 @@ const songs = index.map((e) => {
   const yt = track && /^[\w-]{11}$/.test(track.youtubeId) ? track.youtubeId : '';
   const song = { id, page: String(page), base: page, title: e.title, section: partOf(page), html, text: toText(html) };
   if (e.group) song.group = e.group;
-  if (mp3s.has(key(page, e.title))) song.mp3 = mp3Path(mp3s.get(key(page, e.title)));
+  if (mp3s.has(key(page, e.title))) {
+    song.mp3 = mp3Path(mp3s.get(key(page, e.title)));
+    if (excerpts.has(key(page, e.title))) song.excerpt = excerpts.get(key(page, e.title));
+  }
   if (yt) song.yt = yt;
   if (yt && spare.has(key(page, e.title))) song.alt = spare.get(key(page, e.title));
   if (yt && toConfirm.has(key(page, e.title))) song.check = true;

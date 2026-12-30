@@ -1,10 +1,11 @@
 {
- "_doc": "Enregistrements MP3 déposés dans data/audio/ (seulement ceux qu'on a le droit de diffuser). Ils passent avant YouTube. Modèle : { \"page\": 18, \"titre\": \"Notre-Dame de la Paix\", \"fichier\": \"18-notre-dame-de-la-paix.mp3\" }",
+ "_doc": "Enregistrements MP3 déposés dans data/audio/ (seulement ceux qu'on a le droit de diffuser). Ils passent avant YouTube. Modèle : { \"page\": 18, \"titre\": \"Notre-Dame de la Paix\", \"fichier\": \"18-notre-dame-de-la-paix.mp3\" } « extrait » (facultatif) : phrase affichée quand l’enregistrement n’est pas le chant entier.",
  "pistes": [
   {
    "page": 65,
    "titre": "Chant de Troupe",
-   "fichier": "65-chant-de-troupe.mp3"
+   "fichier": "65-chant-de-troupe.mp3",
+   "extrait": "L’enregistrement n’est qu’un extrait : il commence vers la fin du dernier couplet et enchaîne sur le refrain."
   }
  ]
 }

@@ -253,3 +253,5 @@ body.on-home .view{grid-column:2/-1}
   .score{border:0;padding:0}.mates{display:none}.sheet{height:auto!important;overflow:visible}.sheet img{width:100%!important}
 }
 @media (prefers-reduced-motion:no-preference){.btn,.row,.listen{transition:background .12s}}
+.excerpt{margin:0 0 8px;padding:6px 10px;border-radius:8px;background:var(--gold-l);font-size:13px;line-height:1.35}
+.excerpt b{color:var(--gold-d);margin-right:4px}
