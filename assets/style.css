@@ -253,12 +253,23 @@ textarea{width:100%;min-height:140px;padding:10px;border:1px solid var(--line-2)
 .brace>b::before{content:'';align-self:stretch;width:.55em;margin-right:.35em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 40' preserveAspectRatio='none'%3E%3Cpath d='M1 1C7 1 4.500 7 4.500 13S6 19 9 20C6 21 4.500 23 4.500 27S7 39 1 39' fill='none' stroke='black' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 40' preserveAspectRatio='none'%3E%3Cpath d='M1 1C7 1 4.500 7 4.500 13S6 19 9 20C6 21 4.500 23 4.500 27S7 39 1 39' fill='none' stroke='black' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .fiche h3{margin:14px 0 6px;font:700 15px var(--serif);color:var(--accent)}
 .fiche .lvl{margin:6px 0 4px}
-.gauge{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
-.gauge i{height:10px;border-radius:3px;background:var(--line)}
-.gauge i.on{background:var(--gold)}
 .curve{display:block;width:100%;max-width:340px;margin:2px 0 4px}
 .curve path{fill:none;stroke:var(--muted);stroke-width:2}
 .curve circle{fill:var(--gold);stroke:var(--accent);stroke-width:2}
-.curve text{font:8px var(--ui);fill:var(--muted)}
+.curve text{font:7px var(--ui);fill:var(--muted)}
 .fiche{padding:14px 16px;margin-top:8px}
 .fiche h3:first-child{margin-top:0}
+.curve rect{fill:var(--line)}
+.curve rect.on{fill:var(--gold)}
+.curve line{stroke:var(--gold-d);stroke-width:1;stroke-dasharray:4 3}
+.tone{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.tone i{height:10px;border-radius:3px;background:var(--line)}
+.tone i.on{background:var(--accent)}
+.ends{display:flex;justify-content:space-between;margin:2px 0 8px;font-size:11px;color:var(--muted)}
+.know select,.sorts select{font:600 12px var(--ui);color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 4px;max-width:100%}
+.know.on select,.sorts select.on{color:var(--gold-d);background:var(--gold-l);border-color:var(--gold)}
+.sorts{display:grid;grid-template-columns:1.25fr 1.35fr .9fr;gap:5px;padding:6px 10px 0}
+.sorts select{min-width:0;width:100%}
+.row .tags .k{width:9px;height:9px;border-radius:50%;align-self:center;border:2px solid var(--gold-d)}
+.row .tags .k2{background:linear-gradient(90deg,var(--gold-d) 50%,transparent 50%)}
+.row .tags .k3{background:var(--gold-d)}

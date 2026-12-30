@@ -1,913 +1,1140 @@
 {
- "_doc": "Fiche « veillée » : « page|titre » : [intensité de 1 (recueillement) à 10 (tout le monde debout), moment sur la courbe : ouverture, montee, sommet, descente, cloture]. Premier classement proposé, à corriger librement.",
+ "_doc": "Fiche « veillée » : « page|titre » : [intensité 1 à 10, moment sur la courbe, ton : 1 triste, 2 plutôt triste, 3 sérieux, 4 gai, 5 drôle]. Premier classement proposé, à corriger librement.",
  "chants": {
   "6|Prière Scoute": [
    2,
-   "cloture"
+   "cloture",
+   3
   ],
   "7|Cœur de Jésus": [
    3,
-   "cloture"
+   "cloture",
+   3
   ],
   "8|Ô Jésus, reste avec nous !": [
    2,
-   "cloture"
+   "cloture",
+   3
   ],
   "9|Écoute la prière": [
    2,
-   "cloture"
+   "cloture",
+   3
   ],
   "9|Voguons au vent de mer": [
    3,
-   "descente"
+   "descente",
+   3
   ],
   "10|Chant de la promesse": [
    4,
-   "descente"
+   "descente",
+   3
   ],
   "11|Cantique des patrouilles": [
    2,
-   "cloture"
+   "cloture",
+   3
   ],
   "12|Miserere de la mer": [
    2,
-   "cloture"
+   "cloture",
+   2
   ],
   "13|À Jeanne d'Arc": [
    4,
-   "descente"
+   "descente",
+   3
   ],
   "13 bis|Rappelle-toi, Jeanne": [
    4,
-   "descente"
+   "descente",
+   3
   ],
   "14|Notre-Dame des Éclaireurs": [
    2,
-   "cloture"
+   "cloture",
+   3
   ],
   "15|Notre-Dame des Scouts marins": [
    3,
-   "cloture"
+   "cloture",
+   3
   ],
   "16|Avant d'aller dormir": [
    1,
-   "cloture"
+   "cloture",
+   3
   ],
   "17|Saint Georges": [
    5,
-   "montee"
+   "montee",
+   3
   ],
   "18|Notre-Dame de la Paix": [
    2,
-   "cloture"
+   "cloture",
+   3
   ],
   "19|Vierge des chemins de France": [
    3,
-   "descente"
+   "descente",
+   3
   ],
   "20|Pour être généreux": [
    2,
-   "cloture"
+   "cloture",
+   3
   ],
   "21|Mater Alma": [
    2,
-   "cloture"
+   "cloture",
+   3
   ],
   "22|Je mets ma confiance": [
    2,
-   "cloture"
+   "cloture",
+   3
   ],
   "23|Prière du Parachutiste": [
    3,
-   "descente"
+   "descente",
+   3
   ],
   "24|Ô Vierge immaculée": [
    2,
-   "cloture"
+   "cloture",
+   3
   ],
   "26|Ô ma troupe": [
    6,
-   "montee"
+   "montee",
+   4
   ],
   "27|La Croix des Scouts": [
    5,
-   "descente"
+   "descente",
+   3
   ],
   "28|Les grèves": [
    5,
-   "montee"
+   "montee",
+   4
   ],
   "29|Va, scout de France !": [
    8,
-   "montee"
+   "montee",
+   4
   ],
   "30|Les trois devises": [
    5,
-   "montee"
+   "montee",
+   3
   ],
   "31|Youkaïdi": [
    9,
-   "sommet"
+   "sommet",
+   5
   ],
   "32|L'appel de la Route": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "33|Quand le ciel est bleu": [
    7,
-   "ouverture"
+   "ouverture",
+   4
   ],
   "34|L'Espérance": [
    4,
-   "descente"
+   "descente",
+   3
   ],
   "35|La route est longue": [
    7,
-   "ouverture"
+   "ouverture",
+   4
   ],
   "36|Chef de patrouille": [
    8,
-   "sommet"
+   "sommet",
+   5
   ],
   "37|Chant des adieux": [
    2,
-   "cloture"
+   "cloture",
+   2
   ],
   "38|Je suis un peu fou": [
    7,
-   "montee"
+   "montee",
+   4
   ],
   "39|Souvenirs qui passent": [
    3,
-   "descente"
+   "descente",
+   2
   ],
   "40|Ils étaient trois garçons": [
    6,
-   "montee"
+   "montee",
+   4
   ],
   "41|Vagabonde": [
    5,
-   "descente"
+   "descente",
+   2
   ],
   "42|Vieux pèlerin": [
    3,
-   "descente"
+   "descente",
+   2
   ],
   "43|La Bohème": [
    8,
-   "montee"
+   "montee",
+   4
   ],
   "44|Le Chat noir": [
    8,
-   "sommet"
+   "sommet",
+   4
   ],
   "45|Sur les monts": [
    6,
-   "montee"
+   "montee",
+   4
   ],
   "46|L'appel scout": [
    7,
-   "sommet"
+   "sommet",
+   4
   ],
   "47|Au camp": [
    7,
-   "ouverture"
+   "ouverture",
+   4
   ],
   "48|On n'en finira donc jamais": [
    8,
-   "sommet"
+   "sommet",
+   5
   ],
   "49|La voix des petits": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "50|L'aventure": [
    4,
-   "descente"
+   "descente",
+   3
   ],
   "51|Le camp nous appelle": [
    8,
-   "ouverture"
+   "ouverture",
+   4
   ],
   "52|Être prêt": [
    5,
-   "montee"
+   "montee",
+   3
   ],
   "53|Chante au danger": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "54|Une fleur au chapeau": [
    7,
-   "ouverture"
+   "ouverture",
+   4
   ],
   "55|La loi scoute": [
    5,
-   "descente"
+   "descente",
+   3
   ],
   "56|Sur mon honneur": [
    3,
-   "cloture"
+   "cloture",
+   3
   ],
   "56|Notre Dame, Montjoie": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "57|L'alphabet scout": [
    9,
-   "sommet"
+   "sommet",
+   5
   ],
   "58|Sortie d'hiver": [
    7,
-   "montee"
+   "montee",
+   4
   ],
   "59|La marche au camp": [
    8,
-   "montee"
+   "montee",
+   4
   ],
   "60|Chantons nos montagnes": [
    5,
-   "descente"
+   "descente",
+   4
   ],
   "61|Le Foulard vert": [
    6,
-   "montee"
+   "montee",
+   4
   ],
   "62|Les cuistots": [
    9,
-   "sommet"
+   "sommet",
+   5
   ],
   "63|Il était une charrette": [
    8,
-   "montee"
+   "montee",
+   4
   ],
   "64|Marchons dans le vent": [
    7,
-   "ouverture"
+   "ouverture",
+   4
   ],
   "65|Chant de Troupe": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "66|La joie scoute": [
    8,
-   "ouverture"
+   "ouverture",
+   4
   ],
   "67|Les excuses de l'aspirant": [
    8,
-   "sommet"
+   "sommet",
+   5
   ],
   "68|Hé ! Garçon": [
    7,
-   "montee"
+   "montee",
+   4
   ],
   "70|Hardi les gars !": [
    8,
-   "montee"
+   "montee",
+   4
   ],
   "71|Et le premier c'est un marin": [
    8,
-   "sommet"
+   "sommet",
+   4
   ],
   "72|Le Capitaine de Saint-Malo": [
    8,
-   "montee"
+   "montee",
+   4
   ],
   "72 bis|Le corsaire de Saint-Malo": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "73|La Danaé": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "74|Le Corsaire le grand coureur": [
    8,
-   "sommet"
+   "sommet",
+   4
   ],
   "75|Au trente et un du mois d’août": [
    9,
-   "sommet"
+   "sommet",
+   4
   ],
   "76|Les trois marins de Groix": [
    5,
-   "descente"
+   "descente",
+   4
   ],
   "77|Les marins de Groix": [
    5,
-   "descente"
+   "descente",
+   2
   ],
   "78|Satanicles": [
    8,
-   "sommet"
+   "sommet",
+   4
   ],
   "79|Loguivy de la mer": [
    3,
-   "descente"
+   "descente",
+   2
   ],
   "80|Quinze marins": [
    7,
-   "montee"
+   "montee",
+   4
   ],
   "81|Matelots, puisqu’il fait bon vent": [
    6,
-   "ouverture"
+   "ouverture",
+   4
   ],
   "82|Santiano": [
    8,
-   "sommet"
+   "sommet",
+   4
   ],
   "83|Ceux qu’ont nommé les bancs": [
    4,
-   "descente"
+   "descente",
+   2
   ],
   "84|Le Galérien": [
    3,
-   "descente"
+   "descente",
+   1
   ],
   "85|Quand je suis parti de La Rochelle": [
    6,
-   "montee"
+   "montee",
+   2
   ],
   "86|Belle Virginie": [
    3,
-   "descente"
+   "descente",
+   2
   ],
   "87|Il était un petit navire": [
    8,
-   "sommet"
+   "sommet",
+   5
   ],
   "88|Allez les marins": [
    8,
-   "montee"
+   "montee",
+   4
   ],
   "89|Qui peut faire de la voile sans vent": [
    3,
-   "descente"
+   "descente",
+   2
   ],
   "90|Cruelle berceuse": [
    2,
-   "descente"
+   "descente",
+   1
   ],
   "91|Les cannibales": [
    8,
-   "sommet"
+   "sommet",
+   5
   ],
   "92|Brave marin": [
    4,
-   "descente"
+   "descente",
+   2
   ],
   "93|Chantons pour passer le temps": [
    6,
-   "montee"
+   "montee",
+   4
   ],
   "94|Guerre guerre, vente vent !": [
    7,
-   "montee"
+   "montee",
+   2
   ],
   "95|Chant des Corsaires": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "96|La triste vie du matelot": [
    6,
-   "montee"
+   "montee",
+   2
   ],
   "98|Monsieur de Charette": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "99|Chanson de Monsieur Henri": [
    5,
-   "descente"
+   "descente",
+   3
   ],
   "100|Les gars du Berry": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "101|Le petit Grégoire": [
    5,
-   "descente"
+   "descente",
+   2
   ],
   "102|Kyrie des gueux": [
    5,
-   "montee"
+   "montee",
+   3
   ],
   "103|La Marseillaise des Blancs": [
    8,
-   "sommet"
+   "sommet",
+   3
   ],
   "104|Les bleus sont là": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "105|La chasse aux loups": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "106|Chant du Bas-Poitou": [
    4,
-   "descente"
+   "descente",
+   2
   ],
   "107|La blanche hermine": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "108|Les mouchoirs de Cholet": [
    4,
-   "descente"
+   "descente",
+   2
   ],
   "109|Chanson de l'armée de Charette": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "110|Jean Cottereau": [
    5,
-   "descente"
+   "descente",
+   3
   ],
   "111|Les Chouans": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "112|La Catholique": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "114|La Saint Hubert": [
    5,
-   "montee"
+   "montee",
+   3
   ],
   "115|Claquez bannières de chrétienté": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "116|Les Chacals": [
    8,
-   "sommet"
+   "sommet",
+   3
   ],
   "117|Occident, en avant !": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "118|Au revoir camarade": [
    2,
-   "cloture"
+   "cloture",
+   2
   ],
   "118|Le Cor": [
    4,
-   "cloture"
+   "cloture",
+   3
   ],
   "119|Pelot d'Hennebont": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "120|Malbrough s'en va-t-en guerre": [
    7,
-   "montee"
+   "montee",
+   5
   ],
   "121|Frédéri": [
    6,
-   "montee"
+   "montee",
+   4
   ],
   "122|Le vieux Joe": [
    3,
-   "descente"
+   "descente",
+   1
   ],
   "123|Le vieux chalet": [
    4,
-   "descente"
+   "descente",
+   2
   ],
   "124|La bataille de Fontenoy": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "125|Fleur d'épine": [
    7,
-   "sommet"
+   "sommet",
+   4
   ],
   "126|La complainte de Mandrin": [
    5,
-   "descente"
+   "descente",
+   2
   ],
   "127|La Piémontaise": [
    5,
-   "descente"
+   "descente",
+   2
   ],
   "128|File la laine": [
    3,
-   "descente"
+   "descente",
+   2
   ],
   "129|Debout les gars": [
    7,
-   "ouverture"
+   "ouverture",
+   4
   ],
   "130|Le Roi Arthur": [
    9,
-   "sommet"
+   "sommet",
+   5
   ],
   "131|Le soldat belge": [
    4,
-   "descente"
+   "descente",
+   1
   ],
   "132|Pour Dieu et ma Patrie": [
    5,
-   "montee"
+   "montee",
+   3
   ],
   "133|Les gars de Locminé": [
    7,
-   "montee"
+   "montee",
+   4
   ],
   "134|La trompe sonne": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "135|Berceuse du petit Prince": [
    1,
-   "cloture"
+   "cloture",
+   3
   ],
   "136|Le Roy Louis": [
    5,
-   "descente"
+   "descente",
+   2
   ],
   "137|Saints de France": [
    4,
-   "descente"
+   "descente",
+   3
   ],
   "138|Russie libre": [
    5,
-   "descente"
+   "descente",
+   2
   ],
   "139|Le Seigneur appelle ses militants": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "140|Le cygne de Montfort": [
    7,
-   "sommet"
+   "sommet",
+   4
   ],
   "141|Honneur et Fidélité": [
    5,
-   "montee"
+   "montee",
+   3
   ],
   "142|Le Roy Renaud": [
    3,
-   "descente"
+   "descente",
+   1
   ],
   "143|La violette": [
    6,
-   "montee"
+   "montee",
+   4
   ],
   "144|Les Terres Saintes": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "145|Vive Henri IV": [
    8,
-   "sommet"
+   "sommet",
+   4
   ],
   "146|Marche des vagabonds": [
    6,
-   "ouverture"
+   "ouverture",
+   3
   ],
   "147|Silvestrick": [
    3,
-   "descente"
+   "descente",
+   2
   ],
   "148|Monsieur de Turenne": [
    7,
-   "montee"
+   "montee",
+   4
   ],
   "149|Réveillez-vous Picards": [
    8,
-   "montee"
+   "montee",
+   4
   ],
   "150|Les Lansquenets": [
    8,
-   "montee"
+   "montee",
+   3
   ],
   "151|Les Dragons de Noailles": [
    7,
-   "montee"
+   "montee",
+   4
   ],
   "152|Déjà mal mariée": [
    7,
-   "sommet"
+   "sommet",
+   4
   ],
   "153|Les Partisans blancs": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "154|La mort de Saint François": [
    2,
-   "cloture"
+   "cloture",
+   2
   ],
   "155|La légende de Saint Nicolas": [
    4,
-   "descente"
+   "descente",
+   3
   ],
   "156|Cadet Rousselle": [
    9,
-   "sommet"
+   "sommet",
+   5
   ],
   "157|La laine des moutons": [
    7,
-   "montee"
+   "montee",
+   4
   ],
   "158|Le sire de Framboisy": [
    7,
-   "sommet"
+   "sommet",
+   5
   ],
   "159|Kergariou": [
    4,
-   "descente"
+   "descente",
+   2
   ],
   "162|La Cavalcade": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "163|Les Africains": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "164|Le Combat de demain": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "165|Les Bérets verts": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "166|Les Commandos": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "167|Marche du 1er Commando de France": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "168|Les Cuirassiers": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "169|Sarie Mares": [
    6,
-   "montee"
+   "montee",
+   2
   ],
   "170|Alléluia !": [
    8,
-   "sommet"
+   "sommet",
+   4
   ],
   "171|Chant des marais": [
    3,
-   "descente"
+   "descente",
+   1
   ],
   "172|Marche de la 2ème DB": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "173|Les oies sauvages": [
    4,
-   "descente"
+   "descente",
+   2
   ],
   "174|La petite piste": [
    4,
-   "descente"
+   "descente",
+   2
   ],
   "175|Eugénie": [
    4,
-   "descente"
+   "descente",
+   2
   ],
   "176|La Cavalerie d'Afrique": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "177|Chant du 1er RHP": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "178|Adieu du bataillon de choc": [
    5,
-   "descente"
+   "descente",
+   2
   ],
   "179|Contre les Viets": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "180|Ceux du Liban": [
    5,
-   "descente"
+   "descente",
+   2
   ],
   "181|Debout les paras !": [
    8,
-   "ouverture"
+   "ouverture",
+   4
   ],
   "182|En passant par la portière": [
    8,
-   "sommet"
+   "sommet",
+   4
   ],
   "183|La Galette": [
    8,
-   "sommet"
+   "sommet",
+   4
   ],
   "184|Etre et durer": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "185|Chant du 2ème REP": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "186|Pour nos morts": [
    1,
-   "cloture"
+   "cloture",
+   1
   ],
   "187|Sous le soleil brûlant d'Afrique": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "188|Sidi-Brahim": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "189|Verdun ! On ne passe pas": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "190|L'Alsace et la Lorraine": [
    5,
-   "descente"
+   "descente",
+   2
   ],
   "191|Marche des tirailleurs": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "192|L'Edelweiss": [
    5,
-   "descente"
+   "descente",
+   3
   ],
   "193|Hymne à Saint Michel": [
    4,
-   "descente"
+   "descente",
+   3
   ],
   "194|Les adieux suisses": [
    3,
-   "descente"
+   "descente",
+   1
   ],
   "195|Chant du légionnaire tombé": [
    2,
-   "cloture"
+   "cloture",
+   1
   ],
   "196|Cravate verte et képi blanc": [
    7,
-   "montee"
+   "montee",
+   3
   ],
   "197|L'enfant de Strasbourg": [
    3,
-   "descente"
+   "descente",
+   1
   ],
   "198|Sur la route": [
    4,
-   "descente"
+   "descente",
+   2
   ],
   "199|Le clairon": [
    8,
-   "ouverture"
+   "ouverture",
+   4
   ],
   "202|La légende du feu": [
    4,
-   "ouverture"
+   "ouverture",
+   3
   ],
   "203|Ésaü": [
    8,
-   "sommet"
+   "sommet",
+   5
   ],
   "204|Le feu brille": [
    4,
-   "ouverture"
+   "ouverture",
+   3
   ],
   "205|La chèvre": [
    9,
-   "sommet"
+   "sommet",
+   5
   ],
   "206|Colchiques dans les prés": [
    3,
-   "descente"
+   "descente",
+   2
   ],
   "207|Dans les prisons de Nantes": [
    6,
-   "montee"
+   "montee",
+   3
   ],
   "208|Le petit âne gris": [
    3,
-   "descente"
+   "descente",
+   1
   ],
   "209|Les cosaques": [
    7,
-   "montee"
+   "montee",
+   4
   ],
   "210|Kazatchok": [
    9,
-   "sommet"
+   "sommet",
+   4
   ],
   "211|Plaine, ma plaine": [
    4,
-   "descente"
+   "descente",
+   2
   ],
   "212|L'homme de Cro-Magnon": [
    9,
-   "sommet"
+   "sommet",
+   5
   ],
   "213|Singing aye !": [
    9,
-   "sommet"
+   "sommet",
+   5
   ],
   "214|Se canto (Devant ma fenêtre)": [
    4,
-   "descente"
+   "descente",
+   4
   ],
   "215|La choupe aux choux": [
    9,
-   "sommet"
+   "sommet",
+   5
   ],
   "216|Les crocodiles": [
    9,
-   "sommet"
+   "sommet",
+   5
   ],
   "217|Cantique des étoiles": [
    2,
-   "cloture"
+   "cloture",
+   3
   ],
   "218|Ma Guadeloupe": [
    4,
-   "descente"
+   "descente",
+   2
   ],
   "219|Les cornemuses": [
    6,
-   "montee"
+   "montee",
+   4
   ],
   "219|Maudit sois-tu carillonneur": [
    7,
-   "sommet"
+   "sommet",
+   5
   ],
   "220|Les retrouvailles": [
    3,
-   "descente"
+   "descente",
+   2
   ],
   "221|Hegoak": [
    4,
-   "descente"
+   "descente",
+   2
   ],
   "221 bis|Bagare": [
    6,
-   "montee"
+   "montee",
+   4
   ],
   "222|La montagne": [
    3,
-   "descente"
+   "descente",
+   2
   ],
   "223|La jument de Michao": [
    8,
-   "sommet"
+   "sommet",
+   4
   ],
   "224|Je t'aime ô ma Patrie": [
    4,
-   "descente"
+   "descente",
+   3
   ],
   "225|L'enfant au cœur d'or": [
    3,
-   "descente"
+   "descente",
+   2
   ],
   "226|Ô douce France": [
    4,
-   "descente"
+   "descente",
+   2
   ],
   "227|Le jour au loin s'enfuit": [
    1,
-   "cloture"
+   "cloture",
+   3
   ],
   "228|Hymne à la joie": [
    6,
-   "montee"
+   "montee",
+   4
   ],
   "229|Canon du feu": [
    7,
-   "sommet"
+   "sommet",
+   4
   ],
   "229|Canon de la pluie": [
    6,
-   "montee"
+   "montee",
+   5
   ],
   "230|Le cheval de Thomas": [
    6,
-   "sommet"
+   "sommet",
+   5
   ],
   "230|Un gai luron des Flandres": [
    7,
-   "sommet"
+   "sommet",
+   5
   ],
   "230|J’entends les cornemuses": [
    6,
-   "montee"
+   "montee",
+   4
   ]
  }
 }

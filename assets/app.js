@@ -20,6 +20,9 @@ var store = {
   set: function (k, v) { try { localStorage.setItem('carnet.' + k, JSON.stringify(v)); } catch (e) { /* stockage indisponible */ } }
 };
 var favs = new Set(store.get('favoris', []).map(function (id) { return (resolve(id) || {}).id; }).filter(Boolean));
+var KNOW = ['Je ne le connais pas', 'Avec le carnet', 'En groupe, sans carnet', 'Par cœur, tout seul'];
+var known = store.get('connus', {});   // { id du chant : 1, 2 ou 3 }
+var sort = store.get('tri', { by: '', tone: '', know: '' });
 var checks = store.get('pistes', {});   // { id: { ok: true|false, yt: 'nouvel identifiant' } }
 var prefs = store.get('reglages', {});
 var state = { nav: 'chants', section: '', song: null, transpose: 0, zoom: 1, paper: store.get('papier', false) };
@@ -145,8 +148,29 @@ function row(s, hit, snip) {
   return '<a class="row" href="' + href(s) + '"' + (state.song === s ? ' aria-current="page"' : '') + '><span class="num">' + esc(pageNo(s)) + '</span><span class="t"><b>' + (hit ? mark(s.title, hit) : esc(s.title)) + '</b>' +
     (snip ? '<small>' + mark(snip, hit) + '</small>' : '') + '</span><span class="tags">' +
     (favs.has(s.id) ? '<span title="Favori">' + icon('star') + '</span>' : '') +
+    (known[s.id] ? '<span class="k k' + known[s.id] + '" role="img" aria-label="' + KNOW[known[s.id]] + '" title="' + KNOW[known[s.id]] + '"></span>' : '') +
     (s.score ? '<span class="has" role="img" aria-label="Avec partition" title="Avec partition">' + icon('score') + '</span>' : '<span class="has"></span>') +
     (trackOf(s) ? '<span class="has" role="img" aria-label="Avec audio" title="Avec audio">' + icon('audio') + '</span>' : '<span class="has"></span>') + '</span></a>';
+}
+
+// Tri et filtres de la liste (ton, intensité, ce que je connais).
+function toneOf(s) { return (s.veillee && s.veillee[2]) || 0; }
+function levelOf(s) { return (s.veillee && s.veillee[0]) || 0; }
+function keep(s) {
+  var t = toneOf(s);
+  if (sort.tone && !(t && (sort.tone === 'triste' ? t <= 2 : sort.tone === 'serieux' ? t === 3 : t >= 4))) return false;
+  if (sort.know !== '' && (s.section === 'Textes' || (known[s.id] || 0) !== +sort.know)) return false;
+  return true;
+}
+var SORTS = { '': null, fort: function (a, b) { return levelOf(b) - levelOf(a); }, calme: function (a, b) { return (levelOf(a) || 99) - (levelOf(b) || 99); },
+  triste: function (a, b) { return (toneOf(a) || 99) - (toneOf(b) || 99); }, drole: function (a, b) { return toneOf(b) - toneOf(a); }, titre: function (a, b) { return a.title.localeCompare(b.title, 'fr'); } };
+function sortBar() {
+  var sel = function (key, label, opts) {
+    return '<select data-sort="' + key + '" aria-label="' + label + '"' + (sort[key] !== '' ? ' class="on"' : '') + '>' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (sort[key] === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
+  };
+  return '<div class="sorts">' + sel('by', 'Trier', [['', 'Ordre du carnet'], ['fort', 'Les plus forts'], ['calme', 'Les plus calmes'], ['triste', 'Triste → drôle'], ['drole', 'Drôle → triste'], ['titre', 'De A à Z']]) +
+    sel('tone', 'Ton', [['', 'Tous les tons'], ['triste', 'Tristes'], ['serieux', 'Sérieux'], ['drole', 'Gais et drôles']]) +
+    sel('know', 'Ce que je connais', [['', 'Tous'], ['0', 'À apprendre'], ['1', 'Avec le carnet'], ['2', 'En groupe'], ['3', 'Par cœur']]) + '</div>';
 }
 
 function renderList() {
@@ -156,20 +180,23 @@ function renderList() {
   $('q-where').textContent = 'Rechercher dans les ' + SONGS.length + ' chants';
   if (res) {
     if (res.near && (res.titles.length || res.texts.length)) html += '<p class="hint">Orthographe approchée : voici ce qui ressemble le plus.</p>';
-    if (res.titles.length) html += '<h2>Dans les titres (' + res.titles.length + ')</h2>' + res.titles.map(function (s) { return row(s, res.hit); }).join('');
-    if (res.texts.length) html += '<h2>Dans les paroles (' + res.texts.length + ')</h2>' + res.texts.map(function (s) { return row(s, res.hit, snippet(s, res.hit)); }).join('');
+    if (res.titles.filter(keep).length) html += '<h2>Dans les titres (' + res.titles.filter(keep).length + ')</h2>' + res.titles.filter(keep).map(function (s) { return row(s, res.hit); }).join('');
+    if (res.texts.filter(keep).length) html += '<h2>Dans les paroles (' + res.texts.filter(keep).length + ')</h2>' + res.texts.filter(keep).map(function (s) { return row(s, res.hit, snippet(s, res.hit)); }).join('');
     if (!html) html = '<p class="empty">Aucun chant trouvé. Essayez un seul mot du titre ou des paroles, ou le numéro de la page.</p>';
   } else {
     var items = state.nav === 'favoris' ? favItems() : pool().filter(function (s) { return !state.section || s.section === state.section; });
-    var last = null;
+    var total = items.length, by = SORTS[sort.by], last = null;
+    items = items.filter(keep);
+    if (by) items = items.slice().sort(by);   // trié autrement que le carnet : plus de titres de partie
     items.forEach(function (s) {
-      if (s.section !== last) { last = s.section; html += '<h2>' + esc(last) + '</h2>'; }
+      if (!by && s.section !== last) { last = s.section; html += '<h2>' + esc(last) + '</h2>'; }
       html += row(s);
     });
-    if (!items.length) html = '<p class="empty">Aucun favori pour le moment. Touchez l’étoile en haut d’un chant pour le retrouver ici (par exemple pour préparer une veillée).</p>';
+    if (!items.length) html = total ? '<p class="empty">Aucun chant avec ces réglages.</p>' : '<p class="empty">Aucun favori pour le moment. Touchez l’étoile en haut d’un chant pour le retrouver ici (par exemple pour préparer une veillée).</p>';
   }
   // Une légende dit ce que veulent dire les deux petits dessins.
   if (html.indexOf('class="row"') >= 0) html = '<p class="legend"><span>' + icon('score') + 'Partition</span><span>' + icon('audio') + 'Audio</span></p>' + html;
+  html = sortBar() + html;
   list.innerHTML = html;
 }
 
@@ -188,14 +215,25 @@ function placeIn(l, s) {
 function neighbours(s) { var l = pages(s), i = placeIn(l, s); return [l[i - 1], l[i + 1]]; }
 
 /* La fiche du chant : pour la veillée (intensité, moment) et son histoire. */
-// La courbe monte doucement et redescend plus vite : le sommet est aux deux tiers.
-var MOMENTS = { ouverture: ['Ouverture', 24, 49], montee: ['Montée', 84, 28], sommet: ['Sommet', 155, 8], descente: ['Descente', 190, 29], cloture: ['Clôture', 228, 49] };
+var TONS = ['', 'Triste', 'Plutôt triste', 'Sérieux', 'Gai', 'Drôle'];
+// La courbe monte doucement et redescend plus vite. L'intensité est une hauteur : la ligne coupe la courbe à la montée et à la descente.
+var CURVE = [[[30, 56], [94, 54], [124, 8], [179, 8]], [[179, 8], [204, 8], [220, 56], [258, 56]]];
+function cross(seg, y) {
+  var lo = 0, hi = 1, at = function (t, i) { var u = 1 - t; return u * u * u * seg[0][i] + 3 * u * u * t * seg[1][i] + 3 * u * t * t * seg[2][i] + t * t * t * seg[3][i]; };
+  var up = seg[3][1] < seg[0][1];
+  for (var i = 0; i < 30; i++) { var t = (lo + hi) / 2; if ((at(t, 1) > y) === up) lo = t; else hi = t; }
+  return Math.round(at(lo, 0) * 10) / 10;
+}
 function veilleeHtml(v) {
-  var m = MOMENTS[v[1]], bar = '';
-  for (var i = 1; i <= 10; i++) bar += '<i' + (i <= v[0] ? ' class="on"' : '') + '></i>';
-  return '<h3>Pour la veillée</h3><p class="lvl">Intensité <b>' + v[0] + '/10</b></p><div class="gauge" aria-hidden="true">' + bar + '</div>' +
-    '<p class="lvl">Moment <b>' + m[0] + '</b></p><svg class="curve" viewBox="0 0 240 62" role="img" aria-label="Place du chant sur la courbe de veillée : ' + m[0] + '">' +
-    '<path d="M6 50C70 48 100 8 155 8C180 8 196 50 234 50"/><circle cx="' + m[1] + '" cy="' + m[2] + '" r="6"/><text x="2" y="61">ouverture</text><text x="238" y="61" text-anchor="end">clôture</text></svg>' +
+  var y = 56 - 4.8 * v[0], ticks = '', tone = '';
+  for (var i = 1; i <= 10; i++) ticks += '<rect' + (i <= v[0] ? ' class="on"' : '') + ' x="4" y="' + (56 - 4.8 * i + .6) + '" width="10" height="3.8" rx="1"/>';
+  for (var t = 1; t <= 5; t++) tone += '<i' + (t === v[2] ? ' class="on"' : '') + '></i>';
+  return '<h3>Pour la veillée</h3><p class="lvl">Intensité <b>' + v[0] + '/10</b></p>' +
+    '<svg class="curve" viewBox="0 0 262 68" role="img" aria-label="Intensité ' + v[0] + ' sur 10 : le chant se place à cette hauteur, à la montée ou à la descente de la veillée">' + ticks +
+    '<path d="M30 56C94 54 124 8 179 8C204 8 220 56 258 56"/><line x1="17" x2="258" y1="' + y + '" y2="' + y + '"/>' +
+    '<circle cx="' + cross(CURVE[0], y) + '" cy="' + y + '" r="4.5"/><circle cx="' + cross(CURVE[1], y) + '" cy="' + y + '" r="4.5"/>' +
+    '<text x="30" y="66">ouverture</text><text x="258" y="66" text-anchor="end">clôture</text></svg>' +
+    (v[2] ? '<p class="lvl">Ton <b>' + TONS[v[2]] + '</b></p><div class="tone" aria-hidden="true">' + tone + '</div><p class="ends"><span>triste</span><span>sérieux</span><span>drôle</span></p>' : '') +
     '<p class="note">Premier classement proposé : à corriger selon la façon dont la troupe le chante.</p>';
 }
 function ficheHtml(s) {
@@ -243,7 +281,8 @@ function renderSong() {
 
   view.innerHTML = '<article class="page song' + (scored ? ' notes' : '') + '"><header class="shead">' +
     '<a class="ibtn back" href="' + home() + '" aria-label="Retour à la liste">' + icon('back') + '</a>' +
-    '<div class="h"><h1>' + esc(s.title) + '</h1><p>' + (s.page ? 'Page ' + esc(pageNo(s)) + ' · ' : '') + '<span class="sec">' + esc(s.section) + '</span>' + '</p></div>' +
+    '<div class="h"><h1>' + esc(s.title) + '</h1><p>' + (s.page ? 'Page ' + esc(pageNo(s)) + ' · ' : '') + '<span class="sec">' + esc(s.section) + '</span>' + (s.plain || s.section === 'Textes' ? '' : ' <label class="know' + (known[s.id] ? ' on' : '') + '"><select data-know aria-label="Est-ce que je connais ce chant ?">' +
+      KNOW.map(function (k, i) { return '<option value="' + i + '"' + ((known[s.id] || 0) === i ? ' selected' : '') + '>' + k + '</option>'; }).join('') + '</select></label>') + '</p></div>' +
     (s.plain ? '' : '<button type="button" class="ibtn" data-act="fav" aria-pressed="' + favs.has(s.id) + '" aria-label="Favori">' + icon('star') + '</button>') +
     '<button type="button" class="ibtn phone" data-act="search" aria-label="Rechercher un chant">' + icon('search') + '</button>' +
     '<button type="button" class="ibtn opt2" data-act="share" aria-label="Partager">' + icon('share') + '</button>' +
@@ -776,6 +815,15 @@ function render() {
 function go(hash, replace) {
   if (replace) { history.replaceState(history.state, '', hash); render(); } else location.hash = hash;
 }
+
+document.addEventListener('change', function (e) {
+  var d = e.target.dataset;
+  if (d.sort) { sort[d.sort] = e.target.value; store.set('tri', sort); renderList(); list.scrollTop = 0; }
+  else if (d.know !== undefined && state.song) {
+    if (+e.target.value) known[state.song.id] = +e.target.value; else delete known[state.song.id];
+    store.set('connus', known); e.target.parentNode.classList.toggle('on', +e.target.value > 0); renderList();
+  }
+});
 
 document.addEventListener('click', function (e) {
   if (e.target.closest('a[data-nav],a.brand')) q.value = '';   // on change d'endroit : la liste redevient entière
