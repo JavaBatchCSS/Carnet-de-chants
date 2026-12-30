@@ -140,11 +140,12 @@ function snippet(s, hit) {
 }
 
 function row(s, hit, snip) {
-  return '<a class="row" href="' + href(s) + '"' + (state.song === s ? ' aria-current="page"' : '') + '><span class="num">' + esc(s.page) + '</span><span class="t"><b>' + (hit ? mark(s.title, hit) : esc(s.title)) + '</b>' +
+  return '<a class="row" href="' + href(s) + '"' + (state.song === s ? ' aria-current="page"' : '') + '><span class="num">' + esc(s.page).replace(/\s*(bis|ter|quater)$/i, '<small>$1</small>') + '</span><span class="t"><b>' + (hit ? mark(s.title, hit) : esc(s.title)) + '</b>' +
     (snip ? '<small>' + mark(snip, hit) + '</small>' : '') + '</span><span class="tags">' +
     (s.annexe ? '<span class="badge">Annexe</span>' : '') +
     (favs.has(s.id) ? '<span title="Favori">' + icon('star') + '</span>' : '') +
-    (trackOf(s) ? '<span title="Avec audio">' + icon('music') + '</span>' : '') + '</span></a>';
+    (s.score ? '<span class="has" role="img" aria-label="Avec partition" title="Avec partition">' + icon('score') + '</span>' : '<span class="has"></span>') +
+    (trackOf(s) ? '<span class="has" role="img" aria-label="Avec audio" title="Avec audio">' + icon('audio') + '</span>' : '<span class="has"></span>') + '</span></a>';
 }
 
 function renderList() {
@@ -166,6 +167,8 @@ function renderList() {
     });
     if (!items.length) html = '<p class="empty">Aucun favori pour le moment. Touchez l’étoile en haut d’un chant pour le retrouver ici (par exemple pour préparer une veillée).</p>';
   }
+  // Une légende dit ce que veulent dire les deux petits dessins.
+  if (html.indexOf('class="row"') >= 0) html = '<p class="legend"><span>' + icon('score') + 'Partition</span><span>' + icon('audio') + 'Audio</span></p>' + html;
   list.innerHTML = html;
 }
 
