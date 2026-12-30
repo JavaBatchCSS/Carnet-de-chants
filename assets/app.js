@@ -23,8 +23,7 @@ var favs = new Set(store.get('favoris', []).map(function (id) { return (resolve(
 var KNOW = ['Je ne le connais pas', 'Avec le carnet', 'En groupe, sans carnet', 'Par cœur, tout seul'];
 var known = store.get('connus', {});   // { id du chant : 1, 2 ou 3 }
 var sort = store.get('tri', { by: '', tone: '', know: '' });
-var checks = store.get('pistes', {});
-var STATS = window.STATS_URL || '', stats = {};   // statistiques anonymes de la troupe (vide : désactivées)   // { id: { ok: true|false, yt: 'nouvel identifiant' } }
+var checks = store.get('pistes', {});   // { id: { ok: true|false, yt: 'nouvel identifiant' } }
 var prefs = store.get('reglages', {});
 var state = { nav: 'chants', section: '', song: null, transpose: 0, zoom: 1, paper: store.get('papier', false) };
 
@@ -159,7 +158,7 @@ function toneOf(s) { return (s.veillee && s.veillee[2]) || 0; }
 function levelOf(s) { return (s.veillee && s.veillee[0]) || 0; }
 function keep(s) {
   var t = toneOf(s);
-  if (sort.tone && !(t && (sort.tone === 'triste' ? t <= 2 : sort.tone === 'serieux' ? t === 3 : t >= 4))) return false;
+  if (sort.tone && !(t && (sort.tone === 'triste' ? t <= 2 : sort.tone === 'gai' ? t === 3 : t >= 4))) return false;
   if (sort.know !== '' && (s.section === 'Textes' || (known[s.id] || 0) !== +sort.know)) return false;
   return true;
 }
@@ -170,7 +169,7 @@ function sortBar() {
     return '<select data-sort="' + key + '" aria-label="' + label + '"' + (sort[key] !== '' ? ' class="on"' : '') + '>' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (sort[key] === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
   };
   return '<div class="sorts">' + sel('by', 'Trier', [['', 'Ordre du carnet'], ['fort', 'Les plus forts'], ['calme', 'Les plus calmes'], ['triste', 'Triste → drôle'], ['drole', 'Drôle → triste'], ['titre', 'De A à Z']]) +
-    sel('tone', 'Ton', [['', 'Tous les tons'], ['triste', 'Tristes'], ['serieux', 'Sérieux'], ['drole', 'Gais et drôles']]) +
+    sel('tone', 'Ton', [['', 'Tous les tons'], ['triste', 'Tristes et graves'], ['gai', 'Gais'], ['drole', 'Drôles']]) +
     sel('know', 'Ce que je connais', [['', 'Tous'], ['0', 'À apprendre'], ['1', 'Avec le carnet'], ['2', 'En groupe'], ['3', 'Par cœur']]) + '</div>';
 }
 
@@ -216,7 +215,7 @@ function placeIn(l, s) {
 function neighbours(s) { var l = pages(s), i = placeIn(l, s); return [l[i - 1], l[i + 1]]; }
 
 /* La fiche du chant : pour la veillée (intensité, moment) et son histoire. */
-var TONS = ['', 'Triste', 'Plutôt triste', 'Sérieux', 'Gai', 'Drôle'];
+var TONS = ['', 'Triste', 'Grave', 'Gai', 'Drôle', 'Très drôle'];
 // La courbe monte doucement et redescend plus vite. L'intensité est une hauteur : la ligne coupe la courbe à la montée et à la descente.
 var CURVE = [[[30, 56], [94, 54], [124, 8], [179, 8]], [[179, 8], [204, 8], [220, 56], [258, 56]]];
 function cross(seg, y) {
@@ -234,30 +233,11 @@ function veilleeHtml(v) {
     '<path d="M30 56C94 54 124 8 179 8C204 8 220 56 258 56"/><line x1="17" x2="258" y1="' + y + '" y2="' + y + '"/>' +
     '<circle cx="' + cross(CURVE[0], y) + '" cy="' + y + '" r="4.5"/><circle cx="' + cross(CURVE[1], y) + '" cy="' + y + '" r="4.5"/>' +
     '<text x="30" y="66">ouverture</text><text x="258" y="66" text-anchor="end">clôture</text></svg>' +
-    (v[2] ? '<p class="lvl">Ton <b>' + TONS[v[2]] + '</b></p><div class="tone" aria-hidden="true">' + tone + '</div><p class="ends"><span>triste</span><span>sérieux</span><span>drôle</span></p>' : '') +
+    (v[2] ? '<p class="lvl">Ton <b>' + TONS[v[2]] + '</b></p><div class="tone" aria-hidden="true">' + tone + '</div><p class="ends"><span>triste</span><span>gai</span><span>très drôle</span></p>' : '') +
     '<p class="note">Premier classement proposé : à corriger selon la façon dont la troupe le chante.</p>';
 }
-// Envoie « Je connais » sous un numéro tiré au hasard : ni nom ni compte.
-function sendKnown(id, level) {
-  if (!STATS) return;
-  var me = store.get('appareil', '');
-  if (!me) { me = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (o) { return (o < 16 ? '0' : '') + o.toString(16); }).join(''); store.set('appareil', me); }
-  fetch(STATS + '/connu', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ appareil: me, chant: id, niveau: level }) }).then(loadStats, function () { /* hors connexion : la réponse reste sur l'appareil */ });
-}
-function loadStats() {
-  if (!STATS) return;
-  fetch(STATS + '/stats').then(function (r) { return r.json(); }).then(function (d) {
-    stats = d.chants || {};
-    if (state.fiche && state.song) renderSong();
-  }).catch(function () { /* hors connexion */ });
-}
-function statsHtml(s) {
-  if (!STATS) return '';
-  var n = stats[s.id] || [0, 0, 0];
-  return '<h3>Dans la troupe</h3><p>' + [1, 2, 3].map(function (i) { return KNOW[i] + ' : <b>' + n[i - 1] + '</b>'; }).join('<br>') + '</p><p class="note">Réponses anonymes, une par appareil.</p>';
-}
 function ficheHtml(s) {
-  return '<div class="card fiche">' + (s.veillee ? veilleeHtml(s.veillee) : '') + statsHtml(s) +
+  return '<div class="card fiche">' + (s.veillee ? veilleeHtml(s.veillee) : '') +
     (s.history ? '<h3>Histoire</h3><p>' + esc(s.history.text) + '</p><details><summary>Sources</summary><ul>' +
       s.history.sources.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nom) + '</a></li>'; }).join('') + '</ul></details>' : '') + '</div>';
 }
@@ -841,7 +821,7 @@ document.addEventListener('change', function (e) {
   if (d.sort) { sort[d.sort] = e.target.value; store.set('tri', sort); renderList(); list.scrollTop = 0; }
   else if (d.know !== undefined && state.song) {
     if (+e.target.value) known[state.song.id] = +e.target.value; else delete known[state.song.id];
-    store.set('connus', known); sendKnown(state.song.id, +e.target.value); e.target.parentNode.classList.toggle('on', +e.target.value > 0); renderList();
+    store.set('connus', known); e.target.parentNode.classList.toggle('on', +e.target.value > 0); renderList();
   }
 });
 
@@ -993,5 +973,4 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     document.addEventListener('visibilitychange', function () { if (!document.hidden) reg.update().catch(function () {}); });
   }).catch(function () {});
 }
-loadStats();
 })();

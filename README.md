@@ -49,7 +49,3 @@ Pistes de secours : `data/audio-secours.json`, jouées seulement si YouTube refu
 Défilement : un geste tourne toujours une seule page ; des gestes vifs enchaînés accélèrent peu à peu (`PACE` dans `assets/app.js`), toucher l'écran arrête.
 
 Recherche : orthographe exacte d'abord, puis une ou deux fautes par mot (`search`, `near`).
-
-## Statistiques « Je connais »
-
-Serveur anonyme dans `stats/` (mode d’emploi dans `stats/wrangler.jsonc`), adresse à mettre dans `data/stats.js`. Test : `node --experimental-sqlite tools/tests/stats.mjs`.
