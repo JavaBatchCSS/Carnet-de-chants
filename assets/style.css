@@ -256,3 +256,4 @@ dialog.story .of{font-weight:700;margin:0 0 8px}
 .legend .ic{width:14px;height:14px}
 .num small{display:block;font-size:9px;font-weight:600;color:var(--gold-d)}
 .row[aria-current] .num small{color:var(--gold)}
+.rep{display:inline-block;vertical-align:.12em;margin-left:.45em;padding:0 .5em;border-radius:999px;background:var(--gold-l);color:var(--gold-d);font:700 .62em/1.6 var(--ui);font-style:normal;letter-spacing:.04em;white-space:nowrap}

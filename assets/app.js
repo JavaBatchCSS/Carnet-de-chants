@@ -197,6 +197,9 @@ function openStory(s) {
 }
 window.addEventListener('hashchange', function () { var d = $('story'); if (d && d.open) d.close(); });
 
+// « (bis) » et « (ter) » deviennent une petite pastille à la fin du vers.
+function reps(html) { return html.replace(/\s*\(\s*(bis|ter|quater)\s*\)/gi, function (m, w) { return '<span class="rep">' + w.toLowerCase() + '</span>'; }); }
+
 function renderSong() {
   var s = state.song, n = neighbours(s);
   // Deux façons de voir un chant : la page du carnet imprimé, ou les paroles avec la partition.
@@ -223,8 +226,8 @@ function renderSong() {
   } else {
     var link = !s.score && s.scoreLink ? '<p class="linked"><a class="btn" target="_blank" rel="noopener" href="' + esc(s.scoreLink.url) + '">' + icon('ext') + esc(s.scoreLink.nom || 'Voir la partition') + '</a></p>' : '';
     body = (state.paper ? '<p class="note">Ce chant a été ajouté après l’impression : il n’a pas de page dans le carnet papier.</p>' : '') + (scored
-      ? '<div class="sing"><div class="score">' + (s.score.images ? s.score.images.map(function (x) { return '<img src="' + esc(x) + '" alt="Partition de ' + esc(s.title) + '">'; }).join('') : '<div id="score"><p class="note">Chargement de la partition…</p></div>') + '</div><div class="lyrics rest" id="rest">' + s.html + '</div></div><p class="note">Source : <a href="' + esc(s.score.source) + '" target="_blank" rel="noopener">voir la partition d’origine</a> · ' + esc(s.score.licence) + (s.score.note ? '<br>' + esc(s.score.note) : '') + '</p>'
-      : link + '<div class="lyrics' + (s.center ? ' center' : '') + '">' + s.html + '</div>');
+      ? '<div class="sing"><div class="score">' + (s.score.images ? s.score.images.map(function (x) { return '<img src="' + esc(x) + '" alt="Partition de ' + esc(s.title) + '">'; }).join('') : '<div id="score"><p class="note">Chargement de la partition…</p></div>') + '</div><div class="lyrics rest" id="rest">' + reps(s.html) + '</div></div><p class="note">Source : <a href="' + esc(s.score.source) + '" target="_blank" rel="noopener">voir la partition d’origine</a> · ' + esc(s.score.licence) + (s.score.note ? '<br>' + esc(s.score.note) : '') + '</p>'
+      : link + '<div class="lyrics' + (s.center ? ' center' : '') + '">' + reps(s.html) + '</div>');
   }
 
   view.innerHTML = '<article class="page song' + (scored ? ' notes' : '') + '"><header class="shead">' +
