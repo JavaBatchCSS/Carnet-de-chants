@@ -4,7 +4,7 @@ Application web (et installable sur téléphone) du carnet de chants : paroles, 
 
 ## La référence
 
-`Carnet chants version déf 2024.pdf` fait foi : numéros de page (page imprimée = page du PDF − 2), ordre, parties et découpage des paragraphes. L'accueil propose deux entrées : les chants (version interactive) et le carnet papier. C'est la même interface (`state.paper` dans `assets/app.js`) : dans le carnet papier, l'image de la page (`data/carnet/N.webp`, une par page du PDF) remplace le texte, et les pages sans chant (couverture, tables…) s'ajoutent à la liste.
+`Carnet chants version déf 2024.pdf` fait foi : numéros de page (page imprimée = page du PDF − 2), ordre, parties et découpage des paragraphes. L'appli s'ouvre directement sur la liste des chants ; chaque chant se voit en « Partition » ou en « Carnet » (page imprimée), au choix à tout moment. C'est la même interface (`state.paper` dans `assets/app.js`) : dans le carnet papier, l'image de la page (`data/carnet/N.webp`, une par page du PDF) remplace le texte, et les pages sans chant (couverture, tables…) s'ajoutent à la liste.
 
 ## Construire
 

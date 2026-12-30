@@ -7,11 +7,11 @@ const { chromium } = require('playwright'); const assert=require('assert');
     const errs=[]; p.on('pageerror',e=>errs.push(e.message));
     await p.route(/youtube|ytimg|googlevideo|fonts\./, r=>r.abort());
     const U='http://localhost:8765/'; const W=()=>p.waitForTimeout(250);
-    await p.goto(U); await W(); assert.equal(await p.locator('.door').count(),2,'accueil');
+    await p.goto(U); await W(); assert.equal(await p.locator('.door').count(),0,'pas de page d accueil'); assert(await p.locator('#list .row').count()>200,'on arrive sur la liste');
     // carnet papier : même interface, la page imprimée à la place du texte
     const h1=()=>p.textContent('.shead h1'), hash=()=>p.evaluate(()=>location.hash), tient=()=>p.evaluate(()=>document.querySelector('.sheet').getBoundingClientRect().bottom-document.querySelector('.view').getBoundingClientRect().bottom);
     const image=()=>p.waitForFunction(()=>{const i=document.querySelector('.sheet img');return i&&i.complete&&i.naturalWidth>0&&i.style.width});
-    await p.click('[href="#/carnet"].door'); await W(); assert.equal(await p.locator('#list .row').count(),254,'liste du carnet papier'); if (n==='pc') await image();
+    await p.goto(U+'#/carnet'); await W(); assert.equal(await p.locator('#list .row').count(),254,'liste du carnet papier'); if (n==='pc') await image();
     await p.fill('#q','82'); await p.press('#q','Enter'); await W(); await image(); assert.equal(await hash(),'#/carnet/82-santiano'); assert.equal(await h1(),'Santiano');
     assert((await p.getAttribute('.sheet img','src')).endsWith('/84.webp'),'bonne page'); assert(await tient()<=1,'la page tient à l écran '+await tient()); assert(await p.isVisible('#p-play'),'lecteur aussi dans le carnet papier');
     const large=()=>p.evaluate(()=>document.querySelector('.sheet img').offsetWidth); const l0=await large(); await p.click('.sheet'); assert(await large()>l0*1.9,'agrandir'); await p.click('.sheet'); assert.equal(await large(),l0,'réduire');

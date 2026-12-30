@@ -179,17 +179,6 @@ textarea{width:100%;min-height:140px;padding:10px;border:1px solid var(--line-2)
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;max-width:min(92vw,460px);padding:11px 16px;border-radius:11px;background:var(--navy);color:#fff;box-shadow:var(--shadow-l);z-index:20;font-size:14px;text-align:center}
 
 /* Accueil : deux portes d'entrée. */
-body.on-home .panel{display:none}
-body.on-home .view{grid-column:2/-1}
-.home{text-align:center;padding-top:clamp(16px,6vh,64px)}
-.home h1{margin:8px 0 0;font:700 clamp(28px,4vw,40px) var(--serif);color:var(--accent)}
-.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
-.door{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);color:var(--muted);text-decoration:none}
-.door:hover{border-color:var(--gold)}
-.door b{font-size:19px;color:var(--accent)}
-.d-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:var(--navy);color:#fff}
-.d-ic.gold{background:var(--gold);color:#000761}
-.d-ic .ic{width:28px;height:28px}
 .ibtn.phone{display:none}
 
 @media (max-width:1023px){
@@ -206,7 +195,6 @@ body.on-home .view{grid-column:2/-1}
   .rail a[data-nav=reglages]{margin-top:0}
   .player{order:2;gap:8px}
   body.reading .menubar,body.reading .panel,body.reading .rail{display:none}
-  body.on-home .view{display:block}
   .ibtn.phone{display:inline-grid}
   body.reading .view{display:block}
   body.reading .view{padding-top:env(safe-area-inset-top)}

@@ -527,7 +527,7 @@ function fmt(t) { t = Math.floor(t || 0); return Math.floor(t / 60) + ':' + Stri
 
 function renderPlayer() {
   var s = barSong(), bar = $('player');
-  bar.hidden = !s || (state.song && state.song.plain && !player.playing) || (document.body.classList.contains('on-home') && !player.playing);
+  bar.hidden = !s || (state.song && state.song.plain && !player.playing);
   if (!s) return;
   var v = trackOf(s), mine = player.id === s.id && player.cued === v;
   var title = $('p-title');
@@ -654,21 +654,14 @@ function report() {
   else box.select();
 }
 
-/* ---------- Accueil et carnet papier ---------- */
+/* ---------- Carnet papier ---------- */
 
 var PAGES = 246;   // pages du PDF ; la page imprimée N est la page N + 2 du fichier
 var PDF = 'Carnet chants version déf 2024.pdf';
 
-function renderHome() {
-  view.innerHTML = '<div class="page home"><img src="assets/img/fsggb.png" alt="" width="72" height="72"><h1>Carnet de chants</h1><p class="note">Que voulez-vous ouvrir ?</p><div class="doors">' +
-    '<a class="door" href="#/chants"><span class="d-ic">' + icon('music') + '</span><b>Les chants</b><span>Les paroles à l’écran, avec l’audio et les partitions.</span></a>' +
-    '<a class="door" href="#/carnet"><span class="d-ic gold">' + icon('book') + '</span><b>Le carnet papier</b><span>Les pages imprimées, avec le même lecteur et la même recherche.</span></a></div>' +
-    '<button type="button" class="btn" data-act="search">' + icon('search') + 'Rechercher un chant</button></div>';
-}
-
 function openSearch() {
   // Tout se fait dans le même geste, sinon le téléphone n'ouvre pas le clavier.
-  document.body.classList.remove('reading', 'on-home');
+  document.body.classList.remove('reading');
   if (state.nav !== 'favoris') state.nav = 'chants';
   q.value = ''; renderChips(); renderList(); q.focus();
   if (phone() || !state.song) { var to = home(); if (location.hash !== to) location.hash = to; }
@@ -712,8 +705,10 @@ function flowStep(d) {
 
 function render() {
   clearTimeout(flow.timer); flow.list = null; $('flow').hidden = true;
-  var parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent), page = parts[0] || 'accueil';
-  if (['accueil', 'chants', 'favoris', 'chant', 'carnet', 'reglages', 'verifier'].indexOf(page) < 0) page = 'chants';
+  var parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent), page = parts[0];
+  // Pas de page d'accueil : on arrive sur la liste, dans la vue utilisée la dernière fois.
+  if (!page || page === 'accueil') page = state.paper ? 'carnet' : 'chants';
+  if (['chants', 'favoris', 'chant', 'carnet', 'reglages', 'verifier'].indexOf(page) < 0) page = 'chants';
   var prev = state.song, was = state.paper;
   state.song = null;
   // Le carnet papier et la version interactive sont la même application : seul le contenu de la page change.
@@ -731,15 +726,13 @@ function render() {
 
   var body = document.body.classList;
   body.toggle('reading', !!state.song || page === 'reglages' || page === 'verifier');
-  body.toggle('on-home', page === 'accueil');
   document.querySelector('[data-nav=chants]').href = state.paper ? '#/carnet' : '#/chants';
   document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.dataset.nav === state.nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 
   if (state.song !== prev) { state.transpose = 0; state.forced = null; state.zoom = 1; }
   renderChips(); renderList();
 
-  if (page === 'accueil') renderHome();
-  else if (page === 'reglages') renderSettings();
+  if (page === 'reglages') renderSettings();
   else if (page === 'verifier') renderCheck();
   else {
     // Sur grand écran, on ouvre directement un chant plutôt qu'une page vide.
@@ -767,7 +760,7 @@ function go(hash, replace) {
 }
 
 document.addEventListener('click', function (e) {
-  if (e.target.closest('a[data-nav],a.door,a.brand')) q.value = '';   // on change d'endroit : la liste redevient entière
+  if (e.target.closest('a[data-nav],a.brand')) q.value = '';   // on change d'endroit : la liste redevient entière
   var el = e.target.closest('[data-section],[data-mode],[data-act],[data-set],[data-filter],a[data-replace]');
   if (!el) return;
   var s = state.song, d = el.dataset;
