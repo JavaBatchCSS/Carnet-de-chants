@@ -27,6 +27,8 @@ node tools/tests/defilement.js   # défilement au doigt et au clavier
 | une parole qui diffère du PDF | `data/corrections.json` |
 | un chant ajouté hors carnet | `data/annexes.json` |
 | l'histoire d'un chant (avec ses sources) | `data/histoires.json` |
+| la fiche veillée (intensité 1 à 10, moment) | `data/veillee.json` |
+| les accolades « } bis » du carnet | `data/accolades.json` |
 | une partition | `data/partitions.json` + `data/partitions/` (mélodie `.abc` dans `file`, ou images d'une partition libre dans `images`) |
 | un lien vers une partition protégée | `data/partitions-liens.json` |
 | l'interface | `index.html`, `assets/app.js`, `assets/style.css` |

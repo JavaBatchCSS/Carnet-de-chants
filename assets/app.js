@@ -96,7 +96,7 @@ function search(query) {
   var all = nq.split(' '), long = all.filter(function (w) { return w.length > 2; }), words = long.length ? long : all;
   var tight = nq.replace(/ /g, ''), out = { titles: [], texts: [], near: false, hit: null };
   if (/^\d+( [a-z]+)?$/.test(nq)) {
-    out.titles = pool().filter(function (s) { return norm(s.page).indexOf(nq) === 0; })
+    out.titles = pool().filter(function (s) { return norm(s.page).indexOf(nq) === 0 || norm(pageNo(s)).indexOf(nq) === 0; })
       .sort(function (a, b) { return (b.base === parseInt(nq, 10)) - (a.base === parseInt(nq, 10)) || a.i - b.i; });
     out.hit = function () { return false; };
     if (out.titles.length) return out;
@@ -139,10 +139,11 @@ function snippet(s, hit) {
   return best;
 }
 
+var ADDED = { bis: 1, ter: 2, quater: 3, quinquies: 4, sexies: 5, septies: 6, octies: 7, nonies: 8, decies: 9 };
+function pageNo(s) { return String(s.page).replace(/\s*([a-z]+)$/i, function (m, w) { return ADDED[w] ? '.' + ADDED[w] : m; }); }
 function row(s, hit, snip) {
-  return '<a class="row" href="' + href(s) + '"' + (state.song === s ? ' aria-current="page"' : '') + '><span class="num">' + esc(s.page).replace(/\s*(bis|ter|quater)$/i, '<small>$1</small>') + '</span><span class="t"><b>' + (hit ? mark(s.title, hit) : esc(s.title)) + '</b>' +
+  return '<a class="row" href="' + href(s) + '"' + (state.song === s ? ' aria-current="page"' : '') + '><span class="num">' + esc(pageNo(s)) + '</span><span class="t"><b>' + (hit ? mark(s.title, hit) : esc(s.title)) + '</b>' +
     (snip ? '<small>' + mark(snip, hit) + '</small>' : '') + '</span><span class="tags">' +
-    (s.annexe ? '<span class="badge">Annexe</span>' : '') +
     (favs.has(s.id) ? '<span title="Favori">' + icon('star') + '</span>' : '') +
     (s.score ? '<span class="has" role="img" aria-label="Avec partition" title="Avec partition">' + icon('score') + '</span>' : '<span class="has"></span>') +
     (trackOf(s) ? '<span class="has" role="img" aria-label="Avec audio" title="Avec audio">' + icon('audio') + '</span>' : '<span class="has"></span>') + '</span></a>';
@@ -186,19 +187,29 @@ function placeIn(l, s) {
 }
 function neighbours(s) { var l = pages(s), i = placeIn(l, s); return [l[i - 1], l[i + 1]]; }
 
-/* L'histoire du chant, à part : une fiche qui s'ouvre par-dessus et se ferme sans quitter le chant. */
+/* La fiche du chant, à part : pour la veillée (intensité, moment) et son histoire. Elle se ferme sans quitter le chant. */
+var MOMENTS = { ouverture: ['Ouverture', 12, 46], montee: ['Montée', 62, 30], sommet: ['Sommet', 120, 8], descente: ['Descente', 178, 30], cloture: ['Clôture', 228, 46] };
+function veilleeHtml(v) {
+  var m = MOMENTS[v[1]], bar = '';
+  for (var i = 1; i <= 10; i++) bar += '<i' + (i <= v[0] ? ' class="on"' : '') + '></i>';
+  return '<h3>Pour la veillée</h3><p class="lvl">Intensité <b>' + v[0] + '/10</b></p><div class="gauge" aria-hidden="true">' + bar + '</div>' +
+    '<p class="lvl">Moment <b>' + m[0] + '</b></p><svg class="curve" viewBox="0 0 240 62" role="img" aria-label="Place du chant sur la courbe de veillée : ' + m[0] + '">' +
+    '<path d="M6 48C50 46 80 8 120 8s70 38 114 40"/><circle cx="' + m[1] + '" cy="' + m[2] + '" r="6"/><text x="2" y="61">ouverture</text><text x="238" y="61" text-anchor="end">clôture</text></svg>' +
+    '<p class="note">Premier classement proposé : à corriger selon la façon dont la troupe le chante.</p>';
+}
 function openStory(s) {
   var d = $('story') || document.body.appendChild(document.createElement('dialog'));
   d.id = 'story'; d.className = 'card story';
-  d.innerHTML = '<form method="dialog"><button class="ibtn" aria-label="Fermer">×</button></form><h2>Histoire du chant</h2><p class="of">' + esc(s.title) + '</p><p>' + esc(s.history.text) + '</p><details><summary>Sources</summary><ul>' +
-    s.history.sources.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nom) + '</a></li>'; }).join('') + '</ul></details>';
+  d.innerHTML = '<form method="dialog"><button class="ibtn" aria-label="Fermer">×</button></form><h2>Fiche du chant</h2><p class="of">' + esc(s.title) + '</p>' + (s.veillee ? veilleeHtml(s.veillee) : '') +
+    (s.history ? '<h3>Histoire</h3><p>' + esc(s.history.text) + '</p><details><summary>Sources</summary><ul>' +
+      s.history.sources.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nom) + '</a></li>'; }).join('') + '</ul></details>' : '');
   d.onclick = function (e) { if (e.target === d) d.close(); };
   d.showModal();
 }
 window.addEventListener('hashchange', function () { var d = $('story'); if (d && d.open) d.close(); });
 
-// « (bis) » et « (ter) » deviennent une petite pastille à la fin du vers.
-function reps(html) { return html.replace(/\s*\(\s*(bis|ter|quater)\s*\)/gi, function (m, w) { return '<span class="rep">' + w.toLowerCase() + '</span>'; }); }
+// « (bis) » et « (ter) » en gras, comme une consigne de chant.
+function reps(html) { return html.replace(/\(\s*(bis|ter|quater)\s*\)/gi, '<b class="rep">($1)</b>'); }
 
 function renderSong() {
   var s = state.song, n = neighbours(s);
@@ -232,7 +243,7 @@ function renderSong() {
 
   view.innerHTML = '<article class="page song' + (scored ? ' notes' : '') + '"><header class="shead">' +
     '<a class="ibtn back" href="' + home() + '" aria-label="Retour à la liste">' + icon('back') + '</a>' +
-    '<div class="h"><h1>' + esc(s.title) + '</h1><p>' + (s.annexe ? '<span class="badge">Annexe</span> ' : '') + (s.page ? 'Page ' + esc(s.page) + ' · ' : '') + '<span class="sec">' + esc(s.section) + '</span>' + (s.history ? ' <button type="button" class="about" data-act="story" aria-haspopup="dialog">Histoire</button>' : '') + '</p></div>' +
+    '<div class="h"><h1>' + esc(s.title) + '</h1><p>' + (s.page ? 'Page ' + esc(pageNo(s)) + ' · ' : '') + '<span class="sec">' + esc(s.section) + '</span>' + (s.veillee || s.history ? ' <button type="button" class="about" data-act="story" aria-haspopup="dialog">Fiche' + (s.veillee ? ' · ' + s.veillee[0] + '/10' : '') + '</button>' : '') + '</p></div>' +
     (s.plain ? '' : '<button type="button" class="ibtn" data-act="fav" aria-pressed="' + favs.has(s.id) + '" aria-label="Favori">' + icon('star') + '</button>') +
     '<button type="button" class="ibtn phone" data-act="search" aria-label="Rechercher un chant">' + icon('search') + '</button>' +
     '<button type="button" class="ibtn opt2" data-act="share" aria-label="Partager">' + icon('share') + '</button>' +

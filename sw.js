@@ -1,5 +1,5 @@
 // Hors connexion : l'application et les paroles restent disponibles sans réseau (l'audio demande le réseau).
-const CACHE = 'carnet-78530d7295';
+const CACHE = 'carnet-39f83b127c';
 const FILES = ['./', 'index.html', 'assets/style.css', 'assets/app.js', 'data/carnet-data.js', 'assets/vendor/abcjs-basic-min.js', 'assets/img/fsggb.png', 'assets/img/icon-192.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {

@@ -143,6 +143,19 @@ for (const a of json('data/annexes.json').chants) {
   extras(song);
   songs.splice(songs.findLastIndex((s) => s.base <= a.apres) + 1, 0, song);
 }
+// Accolades « } bis » du carnet : les vers qu'elles entourent sont réunis, et le « (bis) » recopié à la fin du vers disparaît.
+const rx = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+for (const a of json('data/accolades.json').accolades) {
+  const line = (t) => `${rx(t)}(?:\\s*\\((?:bis|BIS|Bis)\\))?`;
+  const re = new RegExp(`(${a.vers.map(line).join('\\s*<br\\s*/?>\\s*')})(?:\\s*<br\\s*/?>)?`);
+  const song = songs.find((s) => key(s.page, s.title) === key(a.page, a.titre) && re.test(s.html));
+  if (!song) { problems.push(`accolade sans vers : page ${a.page} « ${a.vers[0]} »`); continue; }
+  song.html = song.html.replace(re, (m, lines) => `<span class="brace"><span>${lines.replace(/\s*\(bis\)/gi, '')}</span><b>bis</b></span>`);
+}
+// Fiche « veillée » : intensité de 1 à 10 et moment sur la courbe.
+const veillee = json('data/veillee.json').chants;
+for (const k of Object.keys(veillee)) if (!songs.some((s) => `${s.page}|${s.title}` === k)) problems.push(`veillée sans chant : ${k}`);
+for (const s of songs) if (veillee[`${s.page}|${s.title}`]) s.veillee = veillee[`${s.page}|${s.title}`];
 for (const [name, map] of [['mp3', mp3s], ['histoire', histories], ['piste de secours', spare], ['partition', scores], ['lien de partition', scoreLinks]]) {
   for (const k of map.keys()) if (!songs.some((s) => key(s.page, s.title) === k)) problems.push(`${name} sans chant : ${k}`);
 }

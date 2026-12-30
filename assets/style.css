@@ -52,7 +52,7 @@ a{color:var(--accent)}
 .row{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 8px;border-radius:10px;color:var(--ink);text-decoration:none}
 .row:hover{background:var(--navy-3)}
 .row[aria-current]{background:var(--navy);color:#fff}
-.num{flex:none;width:34px;line-height:1.05;text-align:right;font:600 13px var(--ui);color:var(--muted);font-variant-numeric:tabular-nums}
+.num{flex:none;width:38px;text-align:right;font:600 13px var(--ui);color:var(--muted);font-variant-numeric:tabular-nums}
 .row[aria-current] .num{color:var(--gold)}
 .row .t{flex:1;min-width:0;display:flex;flex-direction:column}
 .row .t b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -70,7 +70,7 @@ a{color:var(--accent)}
 .shead .h{flex:1;min-width:0}
 .shead h1{margin:0;font:700 clamp(22px,2.4vw,30px)/1.15 var(--serif);color:var(--accent);overflow-wrap:anywhere}
 .shead p{margin:2px 0 0;font-size:13px;color:var(--muted)}
-.song .shead p{display:flex;align-items:center;gap:0 .3em;white-space:nowrap}
+.song .shead p{display:flex;flex-wrap:wrap;align-items:center;gap:0 .3em;white-space:nowrap}
 .shead .sec{overflow:hidden;text-overflow:ellipsis}
 .ibtn{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--muted);text-decoration:none}
 .ibtn:hover{background:var(--navy-3);color:var(--accent)}
@@ -254,6 +254,19 @@ dialog.story .of{font-weight:700;margin:0 0 8px}
 .legend{display:flex;justify-content:flex-end;gap:12px;margin:0;padding:6px 12px 0;font-size:11px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:4px}
 .legend .ic{width:14px;height:14px}
-.num small{display:block;font-size:9px;font-weight:600;color:var(--gold-d)}
-.row[aria-current] .num small{color:var(--gold)}
-.rep{display:inline-block;vertical-align:.12em;margin-left:.45em;padding:0 .5em;border-radius:999px;background:var(--gold-l);color:var(--gold-d);font:700 .62em/1.6 var(--ui);font-style:normal;letter-spacing:.04em;white-space:nowrap}
+.rep{font-weight:700;font-style:normal}
+/* Accolade du carnet : les vers, puis « } bis ». */
+.brace{display:flex;align-items:center;width:max-content;max-width:100%}
+.center .brace{margin:0 auto}
+.brace>span{min-width:0}
+.brace>b{flex:none;align-self:stretch;display:flex;align-items:center;margin-left:.45em;font-style:normal}
+.brace>b::before{content:'';align-self:stretch;width:.55em;margin-right:.35em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 40' preserveAspectRatio='none'%3E%3Cpath d='M1 1C7 1 4.500 7 4.500 13S6 19 9 20C6 21 4.500 23 4.500 27S7 39 1 39' fill='none' stroke='black' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 40' preserveAspectRatio='none'%3E%3Cpath d='M1 1C7 1 4.500 7 4.500 13S6 19 9 20C6 21 4.500 23 4.500 27S7 39 1 39' fill='none' stroke='black' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+dialog.story h3{margin:14px 0 6px;font:700 15px var(--serif);color:var(--accent)}
+dialog.story .lvl{margin:6px 0 4px}
+.gauge{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.gauge i{height:10px;border-radius:3px;background:var(--line)}
+.gauge i.on{background:var(--gold)}
+.curve{display:block;width:100%;max-width:340px;margin:2px 0 4px}
+.curve path{fill:none;stroke:var(--muted);stroke-width:2}
+.curve circle{fill:var(--gold);stroke:var(--accent);stroke-width:2}
+.curve text{font:8px var(--ui);fill:var(--muted)}
