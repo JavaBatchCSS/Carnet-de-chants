@@ -1,7 +1,7 @@
 // Avis de la troupe (data/avis.txt) : une ligne « CARNET1 appareil {json} » par envoi.
-// La note affichée est celle « du milieu » : le classement de départ compte pour 15 voix (un quart d'une troupe d'environ 60),
-// chaque appareil pour 1. Il faut donc plus de 15 personnes d'accord pour faire basculer une note.
-const DEPART = 15;
+// La note affichée est celle « du milieu » : le classement de départ compte pour 4 voix,
+// chaque personne pour 1. Il faut donc 5 personnes d'accord pour faire basculer une note.
+const DEPART = 4;
 
 function lire(texte) {
   const appareils = new Map();   // le dernier envoi d'un appareil remplace les précédents
