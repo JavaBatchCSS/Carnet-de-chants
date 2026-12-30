@@ -52,4 +52,4 @@ Recherche : orthographe exacte d'abord, puis une ou deux fautes par mot (`search
 
 ## Avis de la troupe
 
-Chacun donne son avis dans la fiche d’un chant puis l’envoie à un responsable. Le responsable colle la ligne `CARNET1 …` dans `data/avis.txt` (sur GitHub), sans nom. La publication recalcule les notes (`tools/avis.js`, test `node tools/tests/avis.js`).
+L’application envoie les avis au script Google `gas/Avis.gs` (mise en service décrite en tête du fichier), qui garde tout dans un tableur privé et écrit `data/avis.txt` toutes les heures, sans nom. La publication recalcule les notes (`tools/avis.js`). Tests : `node tools/tests/avis.js` et `node tools/tests/avis-gas.js`.

@@ -1,2 +1,1 @@
-# Avis envoyés par la troupe. Coller ici la ligne qui commence par CARNET1 (elle seule : pas de nom, ce fichier est public).
-# Un appareil ne compte qu'une fois : son dernier envoi remplace les précédents. Les totaux se recalculent à la publication.
+# Fichier écrit automatiquement par gas/Avis.gs : ne pas modifier à la main.
