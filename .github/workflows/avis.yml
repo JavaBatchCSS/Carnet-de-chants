@@ -1,9 +1,8 @@
-# Quand un responsable ajoute des avis dans data/avis.txt, les notes sont recalculées et le site republié.
+# Toutes les heures : lit les avis sur le site de la troupe (sans aucun nom), recalcule les notes et republie si besoin.
 name: Avis de la troupe
 on:
-  push:
-    branches: [master]
-    paths: [data/avis.txt]
+  schedule:
+    - cron: '23 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,6 +16,11 @@ jobs:
         with: { ref: master }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Lire les avis (en cas d'échec, l'ancien fichier est gardé)
+        continue-on-error: true
+        run: |
+          curl -fsSL --retry 3 --max-time 60 -o "$RUNNER_TEMP/avis.txt" 'https://script.google.com/macros/s/AKfycbw2ZbmN4o1EO5kfj5MLHtzgPXwTEWYU1s3n37ew2WzuGEDtRcXn-jXjxEbi2U0cUI-z/exec?api=avis'
+          node tools/avis.js "$RUNNER_TEMP/avis.txt"
       - run: node tools/tests/avis.js && node tools/build-app.js
       - name: Publier
         env: { GH_TOKEN: '${{ github.token }}' }

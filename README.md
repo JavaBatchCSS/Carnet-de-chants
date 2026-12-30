@@ -52,4 +52,4 @@ Recherche : orthographe exacte d'abord, puis une ou deux fautes par mot (`search
 
 ## Avis de la troupe
 
-L’application envoie les avis au script Google `gas/Avis.gs` (mise en service décrite en tête du fichier), qui garde tout dans un tableur privé et écrit `data/avis.txt` toutes les heures, sans nom. La publication recalcule les notes (`tools/avis.js`). Tests : `node tools/tests/avis.js` et `node tools/tests/avis-gas.js`.
+L’application envoie les avis (`AVIS_URL` dans `assets/app.js`) au site de la troupe, qui garde tout dans son tableur privé. Toutes les heures, `.github/workflows/avis.yml` y lit la liste sans aucun nom (`…/exec?api=avis`), la contrôle, la met dans `data/avis.txt`, recalcule les notes (`tools/avis.js`) et republie si quelque chose a changé. Si la lecture échoue, l’ancien fichier est gardé. Le code du serveur est dans le site de la troupe, pas ici. Test : `node tools/tests/avis.js`.

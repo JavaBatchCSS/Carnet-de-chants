@@ -33,4 +33,27 @@ function appliquer(songs, texte) {
     if (nb) { s.veillee = [note(0, 10), s.veillee[1], note(2, 6)]; s.avis = nb; }
   }
 }
-module.exports = { lire, milieu, appliquer };
+// Contrôle du fichier reçu du site de la troupe : une ligne #, puis uniquement des lignes CARNET1 bien formées.
+function valide(texte) {
+  const [tete, ...lignes] = texte.replace(/\n$/, '').split('\n');
+  const objet = (o) => o && typeof o === 'object' && !Array.isArray(o);
+  const cle = (k) => /^[0-9a-z-]{1,80}$/.test(k);
+  const nombre = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
+  return texte.length < 5e6 && tete.startsWith('#') && lignes.every((l) => {
+    const m = /^CARNET1 [a-f0-9]{32} (\{.*\})$/.exec(l);
+    if (!m) return false;
+    let o; try { o = JSON.parse(m[1]); } catch { return false; }
+    return Object.keys(o).every((k) => (k === 'a' || k === 'c') && objet(o[k])) &&
+      Object.entries(o.a || {}).every(([k, v]) => cle(k) && Array.isArray(v) && v.length === 2 && nombre(v[0], 0, 10) && nombre(v[1], 0, 6)) &&
+      Object.entries(o.c || {}).every(([k, v]) => cle(k) && nombre(v, 1, 3));
+  });
+}
+module.exports = { lire, milieu, appliquer, valide };
+
+// node tools/avis.js fichier : remplace data/avis.txt par ce fichier s'il est correct, sinon garde l'ancien.
+if (require.main === module) {
+  const fs = require('fs'), path = require('path');
+  const texte = fs.readFileSync(process.argv[2], 'utf8');
+  if (!valide(texte)) { console.error('Avis reçus illisibles : ancien fichier gardé.'); process.exit(1); }
+  fs.writeFileSync(path.join(__dirname, '../data/avis.txt'), texte);
+}

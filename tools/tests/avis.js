@@ -1,5 +1,5 @@
 const assert = require('assert');
-const { milieu, appliquer } = require('../avis');
+const { milieu, appliquer, valide } = require('../avis');
 const n = (k, v) => Array(k).fill(v);
 assert.equal(milieu(3, n(1, 6)), 3, 'le premier avis ne change rien');
 assert.equal(milieu(3, n(15, 6)), 3, 'égalité : on reste au départ');
@@ -12,4 +12,7 @@ let txt = ''; for (let i = 0; i < 20; i++) txt += `CARNET1 ${id(i)} {"a":{"x":[9
 txt += `CARNET1 ${id(0)} {"a":{"x":[9,6]},"c":{"x":1}}\nCARNET1 ${id(99)} abîmé\n`;
 appliquer(songs, txt);
 assert.deepEqual(songs[0].veillee, [9, 'sommet', 6]); assert.equal(songs[0].avis, 20); assert.deepEqual(songs[0].connus, [1, 0, 19]);
+const l = (j, n = id(1)) => `# ok\nCARNET1 ${n} ${j}\n`;
+assert(valide('# vide\n')); assert(valide(l('{"a":{"82-santiano":[9,0]},"c":{"82-santiano":2}}')));
+for (const t of ['', '<html>', l('{"a":{"x":[11,1]}}'), l('{"c":{"x":4}}'), l('{"nom":"x"}'), l('{'), l('{}', 'abc'), l('{}') + 'autre\n']) assert(!valide(t), t);
 console.log('avis OK');

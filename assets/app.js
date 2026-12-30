@@ -24,7 +24,8 @@ var KNOW = ['Je ne le connais pas', 'Avec le carnet', 'En groupe, sans carnet', 
 var known = store.get('connus', {});   // { id du chant : 1, 2 ou 3 }
 var sort = store.get('tri', { by: '', tone: '', know: '' });
 var checks = store.get('pistes', {});
-var AVIS_URL = '';                     // adresse du script Google qui reçoit les avis (gas/Avis.gs) ; vide : pas encore branché
+// Adresse du site de la troupe qui reçoit les avis (vide : envoi désactivé).
+var AVIS_URL = 'https://script.google.com/macros/s/AKfycbw2ZbmN4o1EO5kfj5MLHtzgPXwTEWYU1s3n37ew2WzuGEDtRcXn-jXjxEbi2U0cUI-z/exec';
 var who = store.get('moi', { nom: '', prenom: '' });
 var mine = store.get('avis', {});       // mon avis : { id du chant : [intensité, paroles] }, 0 = comme affiché   // { id: { ok: true|false, yt: 'nouvel identifiant' } }
 var prefs = store.get('reglages', {});
@@ -265,12 +266,18 @@ function statsHtml(s) {
 var sending = null;
 function sendOpinions() {
   clearTimeout(sending);
+  store.set('avis-attente', true);   // reste vrai tant que le serveur n'a pas répondu : renvoyé à la prochaine ouverture
   if (!AVIS_URL || who.nom.trim().length < 2 || who.prenom.trim().length < 2) return;
   sending = setTimeout(function () {
     var me = store.get('appareil', '');
     if (!me) { me = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (o) { return (o < 16 ? '0' : '') + o.toString(16); }).join(''); store.set('appareil', me); }
     fetch(AVIS_URL, { method: 'POST', body: JSON.stringify({ nom: who.nom, prenom: who.prenom, appareil: me, a: mine, c: known }) })
-      .catch(function () { toast('Avis gardé sur l’appareil : il partira au prochain changement, avec du réseau.'); });
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) { toast('Avis refusé : vérifie ton nom et ton prénom dans la fiche.'); return; }
+        store.set('avis-attente', false); toast('Avis enregistré.');
+      })
+      .catch(function () { toast('Avis gardé sur l’appareil : il partira à la prochaine ouverture, avec du réseau.'); });
   }, 4000);
 }
 function ficheHtml(s) {
@@ -1017,4 +1024,5 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     document.addEventListener('visibilitychange', function () { if (!document.hidden) reg.update().catch(function () {}); });
   }).catch(function () {});
 }
+if (store.get('avis-attente', false)) sendOpinions();
 })();
