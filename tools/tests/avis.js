@@ -1,0 +1,15 @@
+const assert = require('assert');
+const { milieu, appliquer } = require('../avis');
+const n = (k, v) => Array(k).fill(v);
+assert.equal(milieu(3, n(1, 6)), 3, 'le premier avis ne change rien');
+assert.equal(milieu(3, n(15, 6)), 3, 'égalité : on reste au départ');
+assert.equal(milieu(3, n(16, 6)), 6);
+assert.equal(milieu(3, n(75, 6)), 6);
+assert.equal(milieu(3, [...n(10, 1), ...n(10, 6)]), 3, 'avis opposés');
+const id = (i) => i.toString(16).padStart(32, '0');
+const songs = [{ id: 'x', veillee: [3, 'sommet', 3] }];
+let txt = ''; for (let i = 0; i < 20; i++) txt += `CARNET1 ${id(i)} {"a":{"x":[9,6]},"c":{"x":3}}\n`;
+txt += `CARNET1 ${id(0)} {"a":{"x":[9,6]},"c":{"x":1}}\nCARNET1 ${id(99)} abîmé\n`;
+appliquer(songs, txt);
+assert.deepEqual(songs[0].veillee, [9, 'sommet', 6]); assert.equal(songs[0].avis, 20); assert.deepEqual(songs[0].connus, [1, 0, 19]);
+console.log('avis OK');

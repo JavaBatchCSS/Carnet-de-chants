@@ -273,3 +273,6 @@ textarea{width:100%;min-height:140px;padding:10px;border:1px solid var(--line-2)
 .row .tags .k{width:9px;height:9px;border-radius:50%;align-self:center;border:2px solid var(--gold-d)}
 .row .tags .k2{background:linear-gradient(90deg,var(--gold-d) 50%,transparent 50%)}
 .row .tags .k3{background:var(--gold-d)}
+.fiche .warn{margin:4px 0 8px;padding:8px 10px;border-radius:10px;background:var(--gold-l);color:var(--gold-d);font-size:13px;font-weight:600}
+.fiche .field select{font:600 13px var(--ui);color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 8px}
+.fiche .field select.on{color:var(--gold-d);background:var(--gold-l);border-color:var(--gold)}

@@ -49,3 +49,7 @@ Pistes de secours : `data/audio-secours.json`, jouées seulement si YouTube refu
 Défilement : un geste tourne toujours une seule page ; des gestes vifs enchaînés accélèrent peu à peu (`PACE` dans `assets/app.js`), toucher l'écran arrête.
 
 Recherche : orthographe exacte d'abord, puis une ou deux fautes par mot (`search`, `near`).
+
+## Avis de la troupe
+
+Chacun donne son avis dans la fiche d’un chant puis l’envoie à un responsable. Le responsable colle la ligne `CARNET1 …` dans `data/avis.txt` (sur GitHub), sans nom. La publication recalcule les notes (`tools/avis.js`, test `node tools/tests/avis.js`).

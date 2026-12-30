@@ -156,6 +156,7 @@ for (const a of json('data/accolades.json').accolades) {
 const veillee = json('data/veillee.json').chants;
 for (const k of Object.keys(veillee)) if (!songs.some((s) => `${s.page}|${s.title}` === k)) problems.push(`veillée sans chant : ${k}`);
 for (const s of songs) if (veillee[`${s.page}|${s.title}`]) s.veillee = veillee[`${s.page}|${s.title}`];
+require('./avis').appliquer(songs, fs.readFileSync(path.join(root, 'data/avis.txt'), 'utf8'));
 for (const [name, map] of [['mp3', mp3s], ['histoire', histories], ['piste de secours', spare], ['partition', scores], ['lien de partition', scoreLinks]]) {
   for (const k of map.keys()) if (!songs.some((s) => key(s.page, s.title) === k)) problems.push(`${name} sans chant : ${k}`);
 }

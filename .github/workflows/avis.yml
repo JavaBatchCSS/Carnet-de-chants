@@ -1,0 +1,29 @@
+# Quand un responsable ajoute des avis dans data/avis.txt, les notes sont recalculées et le site republié.
+name: Avis de la troupe
+on:
+  push:
+    branches: [master]
+    paths: [data/avis.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: avis
+jobs:
+  recalculer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: master }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/tests/avis.js && node tools/build-app.js
+      - name: Publier
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Avis de la troupe pris en compte"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

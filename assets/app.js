@@ -23,7 +23,8 @@ var favs = new Set(store.get('favoris', []).map(function (id) { return (resolve(
 var KNOW = ['Je ne le connais pas', 'Avec le carnet', 'En groupe, sans carnet', 'Par cœur, tout seul'];
 var known = store.get('connus', {});   // { id du chant : 1, 2 ou 3 }
 var sort = store.get('tri', { by: '', tone: '', know: '' });
-var checks = store.get('pistes', {});   // { id: { ok: true|false, yt: 'nouvel identifiant' } }
+var checks = store.get('pistes', {});
+var mine = store.get('avis', {});       // mon avis : { id du chant : [intensité, paroles] }, 0 = comme affiché   // { id: { ok: true|false, yt: 'nouvel identifiant' } }
 var prefs = store.get('reglages', {});
 var state = { nav: 'chants', section: '', song: null, transpose: 0, zoom: 1, paper: store.get('papier', false) };
 
@@ -238,10 +239,38 @@ function veilleeHtml(v) {
     '<circle cx="' + cross(CURVE[0], y) + '" cy="' + y + '" r="4.5"/><circle cx="' + cross(CURVE[1], y) + '" cy="' + y + '" r="4.5"/>' +
     '<text x="30" y="66">ouverture</text><text x="258" y="66" text-anchor="end">clôture</text></svg>' +
     (v[2] ? '<p class="lvl">Ce que disent les paroles : <b>' + TONS[v[2]] + '</b></p>' + bar(v[2], 6, 'triste', 'très drôle') : '') +
-    '<p class="note">Premier classement proposé : à corriger selon la façon dont la troupe le chante.</p>';
+    '';
+}
+// « Mon avis » : gardé sur l'appareil, puis envoyé à un responsable (aucun compte, aucun serveur).
+function opinionHtml(s) {
+  if (!s.veillee) return '';
+  var m = mine[s.id] || [0, 0];
+  var sel = function (i, label, names) {
+    return '<div class="field"><span>' + label + '</span><select data-avis="' + i + '" aria-label="' + label + '"' + (m[i] ? ' class="on"' : '') + '><option value="0">Comme affiché</option>' +
+      names.map(function (n, k) { return '<option value="' + (k + 1) + '"' + (m[i] === k + 1 ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></div>';
+  };
+  return '<p class="note">' + (s.avis ? s.avis + ' avis de la troupe pris en compte.' : 'Premier classement proposé.') + '</p><h3>Ton avis</h3>' +
+    '<p class="warn">C’est sérieux : ton avis peut changer ce que toute la troupe voit. Ne réponds pas n’importe quoi. Une seule réponse par appareil, et le responsable voit qui l’envoie.</p>' +
+    sel(0, 'Intensité', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return n + '/10'; })) + sel(1, 'Paroles', TONS.slice(1)) +
+    '<button type="button" class="btn" data-act="send">Envoyer mes avis à un responsable</button>';
+}
+function statsHtml(s) {
+  return s.connus ? '<h3>Dans la troupe</h3><p>' + s.connus.map(function (n, i) { return KNOW[i + 1] + ' : <b>' + n + '</b>'; }).join('<br>') + '</p>' : '';
+}
+// Un seul message avec tous mes avis et ce que je connais. Le numéro d'appareil, tiré au hasard, évite les réponses en double.
+function sendOpinions() {
+  if (!Object.keys(mine).length && !Object.keys(known).length) { toast('Donnez d’abord un avis, ou indiquez un chant que vous connaissez.'); return; }
+  var me = store.get('appareil', '');
+  if (!me) { me = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (o) { return (o < 16 ? '0' : '') + o.toString(16); }).join(''); store.set('appareil', me); }
+  var text = 'Carnet de chants : mes avis\nCARNET1 ' + me + ' ' + JSON.stringify({ a: mine, c: known });
+  var copy = function () {
+    var fail = function () { window.prompt('Copiez ce message et envoyez-le à un responsable :', text); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast('Message copié : collez-le dans un message à un responsable.'); }, fail); else fail();
+  };
+  if (navigator.share) navigator.share({ text: text }).catch(function (e) { if (e.name !== 'AbortError') copy(); }); else copy();
 }
 function ficheHtml(s) {
-  return '<div class="card fiche">' + (s.veillee ? veilleeHtml(s.veillee) : '') +
+  return '<div class="card fiche">' + (s.veillee ? veilleeHtml(s.veillee) : '') + opinionHtml(s) + statsHtml(s) +
     (s.history ? '<h3>Histoire</h3><p>' + esc(s.history.text) + '</p><details><summary>Sources</summary><ul>' +
       s.history.sources.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nom) + '</a></li>'; }).join('') + '</ul></details>' : '') + '</div>';
 }
@@ -658,6 +687,7 @@ function renderSettings() {
     '<div class="card"><h2>Affichage</h2><div class="field"><span>Thème</span><span>' + opt('theme', 'auto', 'Automatique') + ' ' + opt('theme', 'light', 'Clair') + ' ' + opt('theme', 'dark', 'Sombre (veillée)') + '</span></div>' +
     '<div class="field"><span>Taille des paroles : ' + Math.round((prefs.size || 1) * 100) + ' %</span><span><button type="button" class="btn" data-act="smaller">A−</button> <button type="button" class="btn" data-act="bigger">A+</button></span></div>' +
     (navigator.wakeLock ? '<div class="field"><span>Garder l’écran allumé</span><button type="button" class="btn" data-act="awake" aria-pressed="' + !!prefs.awake + '">' + (prefs.awake ? 'Activé' : 'Désactivé') + '</button></div>' : '') + '</div>' +
+    '<div class="card"><h2>Mes avis</h2><p class="note">Vos avis et les chants que vous connaissez restent sur cet appareil tant que vous ne les envoyez pas à un responsable.</p><button type="button" class="btn" data-act="send">Envoyer mes avis à un responsable</button></div>' +
     '<div class="card"><h2>Pistes audio</h2><p class="note">Écoutez les chants, signalez les mauvaises pistes et proposez un meilleur lien.</p><a class="btn" href="#/verifier">' + icon('music') + 'Vérifier les pistes</a></div>' +
     '<div class="card"><h2>Hors connexion</h2><p class="note">Après une première visite, les paroles et les partitions s’ouvrent sans réseau. L’audio demande internet. Pour installer le carnet : menu du navigateur, puis « Ajouter à l’écran d’accueil » ou « Installer ».</p>' + (window.caches ? '<button type="button" class="btn" data-act="offline">Enregistrer le carnet papier (environ 10 Mo)</button> ' : '') + '<a class="btn" href="' + encodeURI(PDF) + '" target="_blank" rel="noopener">' + icon('ext') + 'Ouvrir le PDF</a>' + '</div></article>';
 }
@@ -822,7 +852,13 @@ function go(hash, replace) {
 
 document.addEventListener('change', function (e) {
   var d = e.target.dataset;
-  if (d.sort) { sort[d.sort] = e.target.value; store.set('tri', sort); renderList(); list.scrollTop = 0; }
+  if (d.avis !== undefined && state.song) {
+    var m = mine[state.song.id] || [0, 0];
+    m[+d.avis] = +e.target.value;
+    if (m[0] || m[1]) mine[state.song.id] = m; else delete mine[state.song.id];
+    store.set('avis', mine); e.target.classList.toggle('on', +e.target.value > 0);
+  }
+  else if (d.sort) { sort[d.sort] = e.target.value; store.set('tri', sort); renderList(); list.scrollTop = 0; }
   else if (d.know !== undefined && state.song) {
     if (+e.target.value) known[state.song.id] = +e.target.value; else delete known[state.song.id];
     store.set('connus', known); e.target.parentNode.classList.toggle('on', +e.target.value > 0); renderList();
@@ -876,6 +912,7 @@ document.addEventListener('click', function (e) {
     case 'good': case 'bad':
       checks[id] = Object.assign({}, checks[id], { ok: d.act === 'good' }); store.set('pistes', checks); renderCheck(); break;
     case 'report': report(); break;
+    case 'send': sendOpinions(); break;
   }
 });
 
