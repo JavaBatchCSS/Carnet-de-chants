@@ -29,15 +29,15 @@ const { chromium } = require('playwright'); const assert=require('assert');
     await p.fill('#q','82'); assert.equal(await p.textContent('#list .row b'),'Santiano');
     await p.press('#q','Enter'); await W(); assert.equal(await p.textContent('.shead h1'),'Santiano');
     assert(await p.isVisible('#player'),'lecteur présent');
-    assert.deepEqual(await p.locator('.seg button').allTextContents(),['Paroles','Carnet','Partition'],'commutateurs');
-    for (const m of ['partition','carnet','paroles']) { await p.click(`[data-mode=${m}]`); await W(); assert.equal(await p.getAttribute(`[data-mode=${m}]`,'aria-selected'),'true',m); 
+    assert.deepEqual(await p.locator('.seg button').allTextContents(),['Partition','Carnet'],'commutateurs');
+    for (const m of ['carnet','chant']) { await p.click(`[data-mode=${m}]`); await W(); assert.equal(await p.getAttribute(`[data-mode=${m}]`,'aria-selected'),'true',m); 
       const over = await p.evaluate(()=>document.querySelector('.view').scrollWidth - document.querySelector('.view').clientWidth); assert(over<=1,n+' déborde en '+m+' '+over);
     }
-    assert.equal(await hash(),'#/chant/82-santiano'); for (const m of ['partition','carnet','paroles']) { await p.click(`[data-mode=${m}]`); await W(); assert.equal(await p.locator('#story').count(),1,'histoire sous '+m); } if (n!=='mini') assert(await p.evaluate(()=>document.querySelector('#story h2').getBoundingClientRect().top<document.querySelector('.view').getBoundingClientRect().bottom),'titre de l histoire visible sans défiler');
+    assert.equal(await hash(),'#/chant/82-santiano'); await p.click('.shead [data-act=story]'); assert(await p.isVisible('dialog#story'),'histoire à part'); await p.click('dialog#story form button'); assert(!(await p.isVisible('dialog#story')),'histoire fermée');
     if (n!=='pc') { await p.click('.shead [data-act=search]'); await W(); assert(await p.isVisible('#q'),'bouton recherche'); assert.equal(await p.evaluate(()=>document.activeElement.id),'q'); await p.goto(U+'#/chant/82-santiano'); await W(); }
-    for (const id of ['75-au-trente-et-un-du-mois-d-aout','142-le-roy-renaud','228-hymne-a-la-joie']) { await p.goto(U+'#/chant/'+id); await p.click('[data-mode=partition]'); await p.waitForSelector('#score svg'); await W();
+    for (const id of ['75-au-trente-et-un-du-mois-d-aout','142-le-roy-renaud','228-hymne-a-la-joie']) { await p.goto(U+'#/chant/'+id); await p.click('[data-mode=chant]'); await p.waitForSelector('#score svg'); await W();
       const d=await p.evaluate(()=>{const b=document.getElementById('score').getBoundingClientRect();return Math.max(...[...document.querySelectorAll('#score svg *')].filter(e=>e.getBBox).map(e=>e.getBoundingClientRect().right))-b.right}); assert(d<=0,n+' partition coupée '+id+' '+d); assert(await p.locator('#score .abcjs-lyric').count()>20,'paroles sous les notes '+id); }
-    await p.goto(U+'#/chant/82-santiano'); await p.click('[data-mode=paroles]'); await W();
+    await p.goto(U+'#/chant/82-santiano'); await p.click('[data-mode=chant]'); await W();
     await p.click('[data-act=fav]'); await p.goto(U+'#/favoris'); await W(); assert.equal(await p.locator('#list .row').count(),1,'favoris');
     await p.goto(U+'#/verifier'); await W(); assert.equal(await p.locator('.check').count(),require('../../data/audio-a-confirmer.json').pistes.length,'pistes à confirmer');
     assert(await p.evaluate(()=>{const v=document.querySelector('.view');return v.scrollWidth-v.clientWidth})<=1,'vérification déborde');

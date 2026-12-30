@@ -255,3 +255,9 @@ body.on-home .view{grid-column:2/-1}
 @media (prefers-reduced-motion:no-preference){.btn,.row,.listen{transition:background .12s}}
 .excerpt{margin:0 0 8px;padding:6px 10px;border-radius:8px;background:var(--gold-l);font-size:13px;line-height:1.35}
 .excerpt b{color:var(--gold-d);margin-right:4px}
+button.about{font:inherit;font-size:12px;font-weight:600;color:var(--gold-d);background:var(--gold-l);border:0;border-radius:999px;padding:2px 10px;margin-left:4px;cursor:pointer}
+dialog.story{width:min(520px,calc(100vw - 24px));max-height:80vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:auto;color:inherit}
+dialog.story::backdrop{background:rgba(0,0,30,.55)}
+dialog.story form{float:right;margin:-6px -8px 0 8px}
+dialog.story .of{font-weight:700;margin:0 0 8px}
+.linked{margin:0 0 8px}
