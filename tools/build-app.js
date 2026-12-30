@@ -175,7 +175,7 @@ const out = `// Généré par tools/build-app.js — ne pas modifier à la main.
 fs.writeFileSync(path.join(root, 'data/carnet-data.js'), out);
 
 // La version du cache hors connexion change dès qu'un fichier de l'application change.
-const files = ['index.html', 'assets/style.css', 'assets/app.js', 'data/carnet-data.js', 'assets/vendor/abcjs-basic-min.js', 'manifest.webmanifest'];
+const files = ['index.html', 'assets/style.css', 'assets/app.js', 'data/carnet-data.js', 'data/stats.js', 'assets/vendor/abcjs-basic-min.js', 'manifest.webmanifest'];
 const version = crypto.createHash('sha1').update(files.map(read).join('\0')).digest('hex').slice(0, 10);
 fs.writeFileSync(path.join(root, 'sw.js'), read('tools/src/sw.js').replace('__VERSION__', version));
 

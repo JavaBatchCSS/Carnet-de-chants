@@ -23,7 +23,8 @@ var favs = new Set(store.get('favoris', []).map(function (id) { return (resolve(
 var KNOW = ['Je ne le connais pas', 'Avec le carnet', 'En groupe, sans carnet', 'Par cœur, tout seul'];
 var known = store.get('connus', {});   // { id du chant : 1, 2 ou 3 }
 var sort = store.get('tri', { by: '', tone: '', know: '' });
-var checks = store.get('pistes', {});   // { id: { ok: true|false, yt: 'nouvel identifiant' } }
+var checks = store.get('pistes', {});
+var STATS = window.STATS_URL || '', stats = {};   // statistiques anonymes de la troupe (vide : désactivées)   // { id: { ok: true|false, yt: 'nouvel identifiant' } }
 var prefs = store.get('reglages', {});
 var state = { nav: 'chants', section: '', song: null, transpose: 0, zoom: 1, paper: store.get('papier', false) };
 
@@ -236,8 +237,27 @@ function veilleeHtml(v) {
     (v[2] ? '<p class="lvl">Ton <b>' + TONS[v[2]] + '</b></p><div class="tone" aria-hidden="true">' + tone + '</div><p class="ends"><span>triste</span><span>sérieux</span><span>drôle</span></p>' : '') +
     '<p class="note">Premier classement proposé : à corriger selon la façon dont la troupe le chante.</p>';
 }
+// Envoie « Je connais » sous un numéro tiré au hasard : ni nom ni compte.
+function sendKnown(id, level) {
+  if (!STATS) return;
+  var me = store.get('appareil', '');
+  if (!me) { me = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (o) { return (o < 16 ? '0' : '') + o.toString(16); }).join(''); store.set('appareil', me); }
+  fetch(STATS + '/connu', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ appareil: me, chant: id, niveau: level }) }).then(loadStats, function () { /* hors connexion : la réponse reste sur l'appareil */ });
+}
+function loadStats() {
+  if (!STATS) return;
+  fetch(STATS + '/stats').then(function (r) { return r.json(); }).then(function (d) {
+    stats = d.chants || {};
+    if (state.fiche && state.song) renderSong();
+  }).catch(function () { /* hors connexion */ });
+}
+function statsHtml(s) {
+  if (!STATS) return '';
+  var n = stats[s.id] || [0, 0, 0];
+  return '<h3>Dans la troupe</h3><p>' + [1, 2, 3].map(function (i) { return KNOW[i] + ' : <b>' + n[i - 1] + '</b>'; }).join('<br>') + '</p><p class="note">Réponses anonymes, une par appareil.</p>';
+}
 function ficheHtml(s) {
-  return '<div class="card fiche">' + (s.veillee ? veilleeHtml(s.veillee) : '') +
+  return '<div class="card fiche">' + (s.veillee ? veilleeHtml(s.veillee) : '') + statsHtml(s) +
     (s.history ? '<h3>Histoire</h3><p>' + esc(s.history.text) + '</p><details><summary>Sources</summary><ul>' +
       s.history.sources.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.nom) + '</a></li>'; }).join('') + '</ul></details>' : '') + '</div>';
 }
@@ -821,7 +841,7 @@ document.addEventListener('change', function (e) {
   if (d.sort) { sort[d.sort] = e.target.value; store.set('tri', sort); renderList(); list.scrollTop = 0; }
   else if (d.know !== undefined && state.song) {
     if (+e.target.value) known[state.song.id] = +e.target.value; else delete known[state.song.id];
-    store.set('connus', known); e.target.parentNode.classList.toggle('on', +e.target.value > 0); renderList();
+    store.set('connus', known); sendKnown(state.song.id, +e.target.value); e.target.parentNode.classList.toggle('on', +e.target.value > 0); renderList();
   }
 });
 
@@ -973,4 +993,5 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     document.addEventListener('visibilitychange', function () { if (!document.hidden) reg.update().catch(function () {}); });
   }).catch(function () {});
 }
+loadStats();
 })();
