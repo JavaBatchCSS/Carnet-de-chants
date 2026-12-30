@@ -1,4 +1,10 @@
 {
  "_doc": "Enregistrements MP3 déposés dans data/audio/ (seulement ceux qu'on a le droit de diffuser). Ils passent avant YouTube. Modèle : { \"page\": 18, \"titre\": \"Notre-Dame de la Paix\", \"fichier\": \"18-notre-dame-de-la-paix.mp3\" }",
- "pistes": []
+ "pistes": [
+  {
+   "page": 65,
+   "titre": "Chant de Troupe",
+   "fichier": "65-chant-de-troupe.mp3"
+  }
+ ]
 }
