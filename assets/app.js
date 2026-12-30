@@ -860,6 +860,11 @@ function go(hash, replace) {
   if (replace) { history.replaceState(history.state, '', hash); render(); } else location.hash = hash;
 }
 
+// Nom et prénom : pris en compte pendant la frappe (envoi 4 secondes après la dernière lettre).
+document.addEventListener('input', function (e) {
+  var k = e.target.dataset.who;
+  if (k) { who[k] = e.target.value.trim(); store.set('moi', who); sendOpinions(); }
+});
 document.addEventListener('change', function (e) {
   var d = e.target.dataset;
   if (d.avis !== undefined && state.song) {
@@ -868,7 +873,6 @@ document.addEventListener('change', function (e) {
     if (m[0] || m[1]) mine[state.song.id] = m; else delete mine[state.song.id];
     store.set('avis', mine); e.target.classList.toggle('on', +e.target.value > 0); sendOpinions();
   }
-  else if (d.who) { who[d.who] = e.target.value.trim(); store.set('moi', who); sendOpinions(); }
   else if (d.sort) { sort[d.sort] = e.target.value; store.set('tri', sort); renderList(); list.scrollTop = 0; }
   else if (d.know !== undefined && state.song) {
     if (+e.target.value) known[state.song.id] = +e.target.value; else delete known[state.song.id];
