@@ -262,7 +262,7 @@ textarea{width:100%;min-height:140px;padding:10px;border:1px solid var(--line-2)
 .curve rect{fill:var(--line)}
 .curve rect.on{fill:var(--gold)}
 .curve line{stroke:var(--gold-d);stroke-width:1;stroke-dasharray:4 3}
-.tone{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.tone{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
 .tone i{height:10px;border-radius:3px;background:var(--line)}
 .tone i.on{background:var(--accent)}
 .ends{display:flex;justify-content:space-between;margin:2px 0 8px;font-size:11px;color:var(--muted)}

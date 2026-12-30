@@ -158,7 +158,7 @@ function toneOf(s) { return (s.veillee && s.veillee[2]) || 0; }
 function levelOf(s) { return (s.veillee && s.veillee[0]) || 0; }
 function keep(s) {
   var t = toneOf(s);
-  if (sort.tone && !(t && (sort.tone === 'triste' ? t <= 2 : sort.tone === 'gai' ? t === 3 : t >= 4))) return false;
+  if (sort.tone && !(t && (sort.tone === 'triste' ? t <= 2 : sort.tone === 'serieux' ? t === 3 : sort.tone === 'gai' ? t === 4 : t >= 5))) return false;
   if (sort.know !== '' && (s.section === 'Textes' || (known[s.id] || 0) !== +sort.know)) return false;
   return true;
 }
@@ -169,7 +169,7 @@ function sortBar() {
     return '<select data-sort="' + key + '" aria-label="' + label + '"' + (sort[key] !== '' ? ' class="on"' : '') + '>' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (sort[key] === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
   };
   return '<div class="sorts">' + sel('by', 'Trier', [['', 'Ordre du carnet'], ['fort', 'Les plus forts'], ['calme', 'Les plus calmes'], ['triste', 'Triste → drôle'], ['drole', 'Drôle → triste'], ['titre', 'De A à Z']]) +
-    sel('tone', 'Ton', [['', 'Tous les tons'], ['triste', 'Tristes et graves'], ['gai', 'Gais'], ['drole', 'Drôles']]) +
+    sel('tone', 'Les paroles', [['', 'Toutes paroles'], ['triste', 'Tristes et graves'], ['serieux', 'Sérieux'], ['gai', 'Gais'], ['drole', 'Drôles']]) +
     sel('know', 'Ce que je connais', [['', 'Tous'], ['0', 'À apprendre'], ['1', 'Avec le carnet'], ['2', 'En groupe'], ['3', 'Par cœur']]) + '</div>';
 }
 
@@ -215,9 +215,14 @@ function placeIn(l, s) {
 function neighbours(s) { var l = pages(s), i = placeIn(l, s); return [l[i - 1], l[i + 1]]; }
 
 /* La fiche du chant : pour la veillée (intensité, moment) et son histoire. */
-var TONS = ['', 'Triste', 'Grave', 'Gai', 'Drôle', 'Très drôle'];
+var TONS = ['', 'Triste', 'Grave', 'Sérieux', 'Gai', 'Drôle', 'Très drôle'];
 // La courbe monte doucement et redescend plus vite. L'intensité est une hauteur : la ligne coupe la courbe à la montée et à la descente.
 var CURVE = [[[30, 56], [94, 54], [124, 8], [179, 8]], [[179, 8], [204, 8], [220, 56], [258, 56]]];
+function bar(value, n, first, last) {
+  var cells = '';
+  for (var t = 1; t <= n; t++) cells += '<i' + (t === value ? ' class="on"' : '') + '></i>';
+  return '<div class="tone" style="grid-template-columns:repeat(' + n + ',1fr)" aria-hidden="true">' + cells + '</div><p class="ends"><span>' + first + '</span><span>' + last + '</span></p>';
+}
 function cross(seg, y) {
   var lo = 0, hi = 1, at = function (t, i) { var u = 1 - t; return u * u * u * seg[0][i] + 3 * u * u * t * seg[1][i] + 3 * u * t * t * seg[2][i] + t * t * t * seg[3][i]; };
   var up = seg[3][1] < seg[0][1];
@@ -225,15 +230,14 @@ function cross(seg, y) {
   return Math.round(at(lo, 0) * 10) / 10;
 }
 function veilleeHtml(v) {
-  var y = 56 - 4.8 * v[0], ticks = '', tone = '';
+  var y = 56 - 4.8 * v[0], ticks = '';
   for (var i = 1; i <= 10; i++) ticks += '<rect' + (i <= v[0] ? ' class="on"' : '') + ' x="4" y="' + (56 - 4.8 * i + .6) + '" width="10" height="3.8" rx="1"/>';
-  for (var t = 1; t <= 5; t++) tone += '<i' + (t === v[2] ? ' class="on"' : '') + '></i>';
-  return '<h3>Pour la veillée</h3><p class="lvl">Intensité <b>' + v[0] + '/10</b></p>' +
+  return '<h3>Pour la veillée</h3><p class="lvl">Façon de le chanter : intensité <b>' + v[0] + '/10</b></p>' +
     '<svg class="curve" viewBox="0 0 262 68" role="img" aria-label="Intensité ' + v[0] + ' sur 10 : le chant se place à cette hauteur, à la montée ou à la descente de la veillée">' + ticks +
     '<path d="M30 56C94 54 124 8 179 8C204 8 220 56 258 56"/><line x1="17" x2="258" y1="' + y + '" y2="' + y + '"/>' +
     '<circle cx="' + cross(CURVE[0], y) + '" cy="' + y + '" r="4.5"/><circle cx="' + cross(CURVE[1], y) + '" cy="' + y + '" r="4.5"/>' +
     '<text x="30" y="66">ouverture</text><text x="258" y="66" text-anchor="end">clôture</text></svg>' +
-    (v[2] ? '<p class="lvl">Ton <b>' + TONS[v[2]] + '</b></p><div class="tone" aria-hidden="true">' + tone + '</div><p class="ends"><span>triste</span><span>gai</span><span>très drôle</span></p>' : '') +
+    (v[2] ? '<p class="lvl">Ce que disent les paroles : <b>' + TONS[v[2]] + '</b></p>' + bar(v[2], 6, 'triste', 'très drôle') : '') +
     '<p class="note">Premier classement proposé : à corriger selon la façon dont la troupe le chante.</p>';
 }
 function ficheHtml(s) {
